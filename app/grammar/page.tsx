@@ -1,7 +1,6 @@
 'use client';
 
-// Grammar bible: TOC + sections. Ported from legacy grammarpage.js.
-import { useEffect, useState } from 'react';
+// Grammar bible: wiki-style category index + sections. Ported from legacy grammarpage.js.
 import { useT } from '@/lib/i18n';
 import { GRAMMAR } from '@/data/grammar.ts';
 import type { GrammarBlock } from '@/data/types';
@@ -22,28 +21,7 @@ function wrapLao(text: string): string {
 
 export default function GrammarPage() {
   const { t, lang } = useT();
-  const [activeId, setActiveId] = useState<string | null>(null);
-
-  // Scrollspy: highlight the TOC entry of the topmost section visible below
-  // the sticky header (top offset matches .toc-sticky's `top: 84px`).
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('section.doc-section'));
-    if (sections.length === 0) return;
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) visible.add(e.target.id);
-          else visible.delete(e.target.id);
-        }
-        const current = sections.find((s) => visible.has(s.id));
-        setActiveId(current ? current.id : null);
-      },
-      { rootMargin: '-84px 0px 0px 0px' },
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
+  const fr = lang === 'fr';
 
   return (
     <>
@@ -51,32 +29,25 @@ export default function GrammarPage() {
         <h1>{t('grammar_title')}</h1>
         <p className="section-sub">{t('grammar_sub')}</p>
       </div>
-      <div className="doc-layout">
-        <aside className="doc-aside">
-          <div className="toc-sticky">
-            <strong>{t('grammar_toc')}</strong>
-            <nav className="toc">
-              {GRAMMAR.map((g) => (
-                <a
-                  key={g.id}
-                  href={`#g-${g.id}`}
-                  className={`toc-link${activeId === `g-${g.id}` ? ' active' : ''}`}
-                  aria-current={activeId === `g-${g.id}` ? 'true' : undefined}
-                >
-                  {g.icon} {lang === 'fr' ? g.titleFr : g.title}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </aside>
-        <div className="doc-content">
-          {GRAMMAR.map((g) => (
-            <section key={g.id} className="doc-section card" id={`g-${g.id}`}>
-              <h2>{g.icon} {lang === 'fr' ? g.titleFr : g.title}</h2>
-              {g.blocks.map((b, i) => <GrammarBlockView key={i} b={b} fr={lang === 'fr'} />)}
-            </section>
-          ))}
-        </div>
+
+      <nav className="cat-grid" aria-label={t('grammar_toc')}>
+        {GRAMMAR.map((g, i) => (
+          <a key={g.id} href={`#g-${g.id}`} className="cat-card">
+            <span className="cat-num">{i + 1}</span>
+            <span className="cat-icon">{g.icon}</span>
+            <span className="cat-label">{fr ? g.titleFr : g.title}</span>
+          </a>
+        ))}
+      </nav>
+
+      <div className="doc-content">
+        {GRAMMAR.map((g) => (
+          <section key={g.id} className="doc-section card" id={`g-${g.id}`}>
+            <h2>{g.icon} {fr ? g.titleFr : g.title}</h2>
+            {g.blocks.map((b, i) => <GrammarBlockView key={i} b={b} fr={fr} />)}
+            <a className="back-to-cats" href="#header">{t('grammar_back_to_cats')}</a>
+          </section>
+        ))}
       </div>
     </>
   );

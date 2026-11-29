@@ -411,18 +411,21 @@ body.in-lesson #header, body.in-lesson #footer { display: none; }
 .empty { text-align: center; color: var(--muted); }
 
 /* ---------- docs (grammar & culture) ---------- */
-.doc-layout { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: start; }
-/* grid children may contain wide tables/Lao strings: let them shrink instead
-   of blowing out the column past the viewport (mobile overflow fix) */
-.doc-layout > * { min-width: 0; }
-/* stretch the aside to the full row height so .toc-sticky has room to stick
-   (the grid's align-items: start would otherwise size the aside to its content) */
-.doc-aside { align-self: stretch; }
 .doc-content { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
-.toc-sticky { position: sticky; top: 84px; display: flex; flex-direction: column; gap: .35rem; }
-.toc-link { text-decoration: none; font-weight: 600; color: var(--muted); padding: .3rem .5rem; border-radius: 8px; }
-.toc-link:hover { background: #f3efe4; color: var(--ink); }
-.toc-link.active { color: #2c6602; background: #e9f9d9; }
+/* wiki-style category index: card grid instead of the old sticky left TOC */
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .7rem; margin: 0 0 1.5rem; }
+.cat-card {
+  display: flex; flex-direction: column; gap: .3rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: .8rem .9rem; text-decoration: none;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.cat-card:hover { transform: translateY(-2px); border-color: var(--brand); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.cat-num { font-size: .7rem; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+.cat-icon { font-size: 1.4rem; line-height: 1; }
+.cat-label { font-weight: 600; font-size: .95rem; color: var(--ink); line-height: 1.25; }
+.back-to-cats { display: inline-block; margin-top: 1rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+.back-to-cats:hover { text-decoration: underline; }
 /* keep hash-jumped section headings clear of the sticky header */
 .doc-section { scroll-margin-top: 84px; margin-bottom: 1.5rem; padding: 1.5rem; }
 .doc-section h2 { font-size: 1.4rem; margin-bottom: .75rem; }
@@ -515,8 +518,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hero-text { text-align: center; }
   .hero-ctas, .hero-stats { justify-content: center; }
   .illu-frame img { max-width: 240px; }
-  .doc-layout { grid-template-columns: 1fr; }
-  .toc-sticky { position: static; flex-direction: row; flex-wrap: wrap; }
+  .cat-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
   .options { grid-template-columns: 1fr; gap: .6rem; }
   .option-card { min-height: 60px; font-size: 1.1rem; }
   .match-grid { grid-template-columns: 1fr 1fr; gap: .5rem; }
@@ -625,8 +627,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 [data-theme="dark"] .lesson-node, [data-theme="dark"] .badge-card, [data-theme="dark"] .type-input,
 [data-theme="dark"] .search-input, [data-theme="dark"] .unit-chip, [data-theme="dark"] .btn-ghost,
 [data-theme="dark"] .lang-btn { background: #1c1f2b; color: var(--ink); border-color: var(--line); }
-[data-theme="dark"] .option-card:hover, [data-theme="dark"] .tile:hover, [data-theme="dark"] .nav-link:hover, [data-theme="dark"] .toc-link:hover { background: #232736; }
-[data-theme="dark"] .toc-link.active { background: #17290f; color: #b3f28a; }
+[data-theme="dark"] .option-card:hover, [data-theme="dark"] .tile:hover, [data-theme="dark"] .nav-link:hover { background: #232736; }
+[data-theme="dark"] .cat-card:hover { background: #232736; border-color: var(--brand); }
 [data-theme="dark"] .option-card.selected { background: #12314a; }
 [data-theme="dark"] .ex-row, [data-theme="dark"] th { background: #232736; }
 [data-theme="dark"] table { background: #1c1f2b; }
