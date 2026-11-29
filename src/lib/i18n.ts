@@ -358,11 +358,28 @@ const dict: Record<Lang, Record<string, string>> = {
 export const LANGS: Record<Lang, string> = { en: "EN", fr: "FR", la: "LA" };
 
 // ---- module state + tiny subscription store ----
+// First visit: pick the browser's preferred language (fr -> French, lo -> Lao),
+// else English. A saved choice in localStorage always wins.
+function detectBrowserLang(): Lang {
+  if (typeof navigator === 'undefined') return 'en';
+  const candidates = (navigator.languages && navigator.languages.length > 0)
+    ? navigator.languages
+    : [navigator.language];
+  for (const tag of candidates) {
+    const base = (tag || '').toLowerCase().split('-')[0];
+    if (base === 'fr') return 'fr';
+    if (base === 'lo') return 'la';
+  }
+  return 'en';
+}
+
 let lang: Lang = 'en';
 try {
   const saved = localStorage.getItem('hianlao-lang') as Lang | null;
-  if (saved && dict[saved]) lang = saved;
-} catch { /* ignore */ }
+  lang = saved && dict[saved] ? saved : detectBrowserLang();
+} catch {
+  lang = detectBrowserLang();
+}
 
 const listeners = new Set<() => void>();
 function emit() { for (const l of listeners) l(); }
