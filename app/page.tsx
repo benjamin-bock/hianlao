@@ -3,7 +3,7 @@
 // Home: hero, features, path preview, CTA. Ported from legacy home.js.
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { useT } from '@/lib/i18n';
+import { useT, pf, def } from '@/lib/i18n';
 import { getState, totalDone } from '@/lib/store';
 import { SpeakButton } from '@/components/SpeakButton';
 import { H } from '@/components/H';
@@ -47,12 +47,12 @@ export default function Home() {
         </div>
         <div className="hero-art">
           <div className="illu-frame">
-            <img src="/img/illu/online-learning.svg" alt="Illustration of learning Lao online" />
+            <img src="/img/illu/online-learning.svg" alt={t('alt_hero')} />
           </div>
           <div className="hero-word-card card">
             <div className="word-lao lao">ສະບາຍດີ</div>
             <div className="word-tr">sa-bai-dii</div>
-            <div className="word-en">Hello</div>
+            <div className="word-en">{def(VOCAB_BY_ID.hello) || 'Hello'}</div>
             {VOCAB_BY_ID.hello ? <SpeakButton item={VOCAB_BY_ID.hello} /> : null}
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function Home() {
           {UNITS.map((u) => (
             <Link key={u.id} className="unit-chip" href="/learn" style={{ ['--unit-color' as string]: u.color }}>
               <span className="unit-icon"><UnitIcon id={u.id} /></span>
-              <span className="unit-title">{u.num}. {u.title}</span>
+              <span className="unit-title">{u.num}. {pf(u, 'title')}</span>
             </Link>
           ))}
         </div>

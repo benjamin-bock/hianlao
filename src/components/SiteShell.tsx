@@ -71,6 +71,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const langNow = useI18n(); // subscribing makes the whole shell follow language switches
   const active = activeFromPath(usePathname() || '/');
 
+  useEffect(() => {
+    document.documentElement.lang = langNow === 'fr' ? 'fr' : langNow === 'la' ? 'lo' : 'en';
+  }, [langNow]);
+
   return (
     <ShellContext.Provider value={{ user, setUser, pingStats }}>
       <FxLayer />
@@ -90,9 +94,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="header-stats">
-            <span className="pill xp-pill" title="XP earned"><Zap size={14} strokeWidth={2.6} /> {stats.xp}</span>
-            <span className="pill streak-pill" title="Daily streak"><Flame size={14} strokeWidth={2.4} /> {stats.streak}</span>
-            <Link id="auth-chip" className={`pill auth-chip${user ? ' signed-in' : ''}`} href="/account" title="Account & progress sync">
+            <span className="pill xp-pill" title={t('title_xp')}><Zap size={14} strokeWidth={2.6} /> {stats.xp}</span>
+            <span className="pill streak-pill" title={t('title_streak')}><Flame size={14} strokeWidth={2.4} /> {stats.streak}</span>
+            <Link id="auth-chip" className={`pill auth-chip${user ? ' signed-in' : ''}`} href="/account" title={t('title_account')}>
               <UserRound size={15} strokeWidth={2.4} /> <span className="auth-label">{user ? (user.displayName || user.username) : t('sign_in')}</span>
             </Link>
             <button
@@ -108,8 +112,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <button
               id="theme-toggle"
               className="icon-btn"
-              title="Toggle dark theme"
-              aria-label="Toggle dark theme"
+              title={t('title_theme')}
+              aria-label={t('title_theme')}
               onClick={() => setDark(toggleTheme() === 'dark')}
             >
               {dark ? <Sun /> : <Moon />}
@@ -134,9 +138,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <div>
               <strong>HianLao</strong>
               <p>
-                Free &amp; open-source Lao learning for the diaspora, everywhere.{' '}
+                {t('footer_tagline')}{' '}
                 <span className="lao">ຮຽນພາສາລາວ ຟຣີ</span>
-                <span className="lao-roman"> hian pha-sa Lao</span> — for everyone.
+                <span className="lao-roman"> hian pha-sa Lao</span> {t('footer_everyone')}
               </p>
             </div>
           </div>
@@ -145,8 +149,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <a href="https://github.com/benjamin-bock/hianlao" target="_blank" rel="noopener"><FaGithub style={{ verticalAlign: '-.12em', marginRight: '.25em' }} />GitHub</a>
           </div>
           <p className="footer-note">
-            MIT licensed · {VOCAB.length}+ words · {Object.keys(LESSON_BY_ID).length} lessons · {GRAMMAR.length} grammar guides · made with <Heart size={13} style={{ verticalAlign: '-.1em', color: 'var(--lao-red)', fill: 'var(--lao-red)' }} /> for{' '}
-            <span className="lao">ຄົນລາວ</span> <span className="lao-roman">khon Lao</span> worldwide
+            {t('footer_mit')} · {VOCAB.length}+ {t('footer_words')} · {Object.keys(LESSON_BY_ID).length} {t('footer_lessons')} · {GRAMMAR.length} {t('footer_grammar_guides')} · {t('footer_made')} <Heart size={13} style={{ verticalAlign: '-.1em', color: 'var(--lao-red)', fill: 'var(--lao-red)' }} /> {t('footer_for')}{' '}
+            <span className="lao">ຄົນລາວ</span> <span className="lao-roman">khon Lao</span> {t('footer_worldwide')}
           </p>
         </div>
       </footer>
