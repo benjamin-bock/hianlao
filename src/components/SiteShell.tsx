@@ -26,6 +26,8 @@ const NAV = [
   { page: 'words', href: '/words', key: 'nav_words' },
   { page: 'grammar', href: '/grammar', key: 'nav_grammar' },
   { page: 'culture', href: '/culture', key: 'nav_culture' },
+  { page: 'tones', href: '/tones', key: 'nav_tones' },
+  { page: 'numbers', href: '/numbers', key: 'nav_numbers' },
 ];
 
 interface ShellCtx {

@@ -1057,3 +1057,41 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 @media (prefers-reduced-motion: reduce) {
   .start-bubble, .hearts .heart-empty { animation: none !important; }
 }
+
+/* ---- Tone & number trainers (/tones, /numbers) ---- */
+.tone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.tone-card { padding: 1rem; }
+.tone-card-head { display: flex; gap: .9rem; align-items: center; margin-bottom: .6rem; }
+.tone-contour { width: 96px; height: 48px; flex: none; background: var(--card-2, rgba(127,127,127,.08)); border-radius: .5rem; }
+.tone-axis { stroke: rgba(127,127,127,.35); stroke-width: 1; }
+.tone-name { font-weight: 800; font-size: 1.02rem; display: flex; align-items: center; gap: .45rem; }
+.tone-mark { color: var(--brand); font-size: 1.25rem; line-height: 1; }
+.tone-hint { font-size: .8rem; color: var(--muted); line-height: 1.35; margin-top: .2rem; }
+.tone-examples { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.tone-examples li { display: grid; grid-template-columns: auto 1fr auto; gap: .15rem .6rem; align-items: center; padding: .3rem .5rem; border-radius: .5rem; background: rgba(127,127,127,.07); }
+.tone-ex-lao { font-size: 1.25rem; grid-row: span 2; }
+.tone-ex-roman { font-size: .8rem; color: var(--muted); }
+.tone-ex-en { font-size: .82rem; }
+.tone-examples .speak-btn { grid-row: span 2; width: 34px; height: 34px; }
+.tone-quiz { padding: 1.25rem; }
+.tone-quiz-head { display: flex; gap: .5rem; margin-bottom: .9rem; }
+.tone-quiz-word { font-size: 1.1rem; }
+.tone-options { grid-template-columns: repeat(3, 1fr); }
+.tone-option { justify-content: center; font-weight: 700; }
+.num-converter { padding: 1.25rem; }
+.num-label { display: block; font-weight: 700; margin-bottom: .4rem; }
+.num-input { width: 100%; margin-bottom: 1rem; }
+.num-out { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: start; }
+.num-caption { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: .25rem; }
+.num-value { font-size: 1.7rem; line-height: 1.25; overflow-wrap: anywhere; }
+.num-max-hint { font-size: .78rem; color: var(--muted); margin: .8rem 0 0; }
+.num-digits { padding: 1rem; overflow-x: auto; }
+.num-digits table { border-collapse: collapse; }
+.num-digits th { text-align: left; padding: .4rem .8rem .4rem 0; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.num-digits td { padding: .35rem .8rem; font-size: 1.25rem; text-align: center; }
+.num-quiz-value { font-size: 2.2rem; }
+.num-quiz-words { font-size: 1.1rem; }
+@media (max-width: 640px) {
+  .tone-options { grid-template-columns: repeat(2, 1fr); }
+  .num-out { grid-template-columns: 1fr; }
+}
