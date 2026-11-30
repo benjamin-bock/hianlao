@@ -122,7 +122,7 @@ export const GRAMMAR: GrammarDoc[] = [
           ["໋","mai chattawa","—","très rare"],
           ["໌","signe d’annulation","ຈັນທຣ໌ chan","lundi — orthographe ancienne de ຈັນ (moderne : ວັນຈັນ)"],
         ] },
-      { t: "note", html: "Tip: on HianLao, press the 🔊 button on any word to <b>hear the tone</b>. Train your ear every day — 5 minutes of listening beats an hour of reading about tones.", htmlFr: "Astuce : sur HianLao, appuie sur le bouton 🔊 de n’importe quel mot pour <b>entendre le ton</b>. Entraîne ton oreille chaque jour — 5 minutes d’écoute valent mieux qu’une heure de lecture sur les tons." },
+      { t: "note", html: "Tip: on HianLao, press the 🔊 button on any word to <b>hear the tone</b> — and open the <a href=\"/tones\">Tone trainer</a> to drill your ear with the 6 tone contours and a listening quiz. 5 minutes of listening beats an hour of reading about tones.", htmlFr: "Astuce : sur HianLao, appuie sur le bouton 🔊 de n’importe quel mot pour <b>entendre le ton</b> — et ouvre l’<a href=\"/tones\">entraîneur de tons</a> pour travailler ton oreille avec les 6 courbes de tons et un quiz d’écoute. 5 minutes d’écoute valent mieux qu’une heure de lecture sur les tons." },
     ],
   },
   {

@@ -7,6 +7,8 @@ No accounts. No paywall. No ads. Your progress stays on your device, and the sit
 ## ✨ What's inside
 
 - **🎯 Learning path** — 13 units / 39 bite-size lessons with Duolingo-style exercises: multiple choice, typing, matching pairs, **listening** (🔊 text-to-speech), **word tiles**, and **speaking practice** (🎤 microphone) — including Unit 12 with famous Lao **proverbs in context** 💬 and Unit 13 with **everyday dialogues** 🗣️. XP ⚡, hearts ❤️ and daily streaks 🔥 keep you motivated.
+- **🎵 Tone trainer** (`/tones`) — the 6 tones of Lao with pitch-contour charts, the famous *same-letters-different-meaning* minimal pairs (khao = rice / white, kao = old / nine…), and a listen-and-identify ear-training quiz that earns XP.
+- **🔢 Numbers trainer** (`/numbers`) — type any number up to 99,999,999 and instantly get the Lao numerals (໑໒໓) and the full spoken form (ສາມພັນສີ່ຮ້ອຍ…) with audio, a digit reference table, and a number-reading quiz.
 - **📖 Grammar bible** — the Lao script, the 6 tones, sentence structure, verb particles, negation, questions, classifiers, politeness, telling time, ordering food, directions… explained simply, always with Lao script + transliteration + English.
 - **🧺 Words & phrases** — a searchable dictionary of 200+ words and real-life phrases (greetings, food, family, numbers, travel, colors…) with a listen button on every word.
 - **🇱🇦 Culture** — Laos at a glance, festivals (Pi Mai, Boun That Luang, rocket festival), food (larb, tam mak hoong, khao piak sen, sticky rice…), etiquette (the nop, head & feet rules), and the story of the Lao diaspora.

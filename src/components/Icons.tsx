@@ -2,6 +2,7 @@
 // categories, achievements) to Lucide icons, so no raw emoji remains in the
 // UI chrome. Data files keep plain ids; the visual layer lives here.
 import {
+  AudioLines,
   BadgeCheck,
   BookOpen,
   BookOpenText,
@@ -110,6 +111,8 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   words: BookOpenText,
   grammar: GraduationCap,
   culture: Landmark,
+  tones: AudioLines,
+  numbers: Hash,
 };
 
 export function UnitIcon({ id, ...props }: { id: string } & React.ComponentProps<LucideIcon>) {
