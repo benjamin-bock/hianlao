@@ -47,6 +47,7 @@
   --lao-text: #002868;  /* --lao-blue, but overridden light-on-dark for text */
   --btn-ink: #002b0a;   /* dark ink for text on bright green/blue candy buttons */
   --gold: #ffc800;
+  --gold-text: #8f7300; /* darker gold that passes WCAG AA on light cards */
   --ink: #3c3c3c;
   --muted: #666;
   --blue-ink: #15679d;  /* readable link-blue on light paper */
@@ -70,8 +71,12 @@ body {
   background-image:
     radial-gradient(1100px 480px at 85% -8%, rgba(43, 71, 196, .09), transparent 62%),
     radial-gradient(820px 420px at -12% -4%, rgba(206, 17, 38, .06), transparent 58%);
-  background-attachment: fixed;
   line-height: 1.55;
+}
+/* Fixed gradients force a full-viewport repaint on every scroll frame on
+   mobile — scroll with the page there, pin only on desktop pointers. */
+@media (pointer: fine) and (min-width: 981px) {
+  body { background-attachment: fixed; }
 }
 .lao, .word-lao, .ex-lao { font-family: var(--lao-font), var(--font); }
 
@@ -289,7 +294,7 @@ body { -webkit-tap-highlight-color: transparent; }
   background: linear-gradient(145deg, #ffc800, #ff9600); color: #fff;
 }
 .ach-toast-icon svg { width: 24px; height: 24px; }
-.ach-toast strong { display: block; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--gold); }
+.ach-toast strong { display: block; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--gold-text); }
 .ach-toast-name { display: block; font-weight: 800; color: var(--lao-text); }
 .ach-toast p { margin: 0; font-size: .84rem; color: var(--muted); }
 @keyframes hl-toast-in { from { opacity: 0; transform: translateX(40px) scale(.85); } to { opacity: 1; transform: translateX(0) scale(1); } }
@@ -458,7 +463,7 @@ body.in-lesson #header, body.in-lesson #footer { display: none; }
   opacity: 0; animation: hl-row-in .45s ease forwards;
 }
 .xp-row strong { color: var(--lao-text); font-variant-numeric: tabular-nums; }
-.xp-row.perfect strong { color: var(--gold); }
+.xp-row.perfect strong { color: var(--gold-text); }
 .xp-row.mult strong { color: var(--brand, #58cc02); }
 .xp-row.total { border-top: 1px solid var(--line); margin-top: .25rem; padding-top: .5rem; }
 .xp-row.total strong { font-size: 1.25rem; color: var(--brand, #58cc02); }
@@ -674,7 +679,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .badge-icon svg { width: 22px; height: 22px; }
 .word-cat svg, .chip svg { width: .95em; height: .95em; vertical-align: -.12em; }
 .badge-card p { margin: 0; font-size: .85rem; color: var(--muted); }
-.badge-progress { margin-top: .25rem !important; font-weight: 700; color: var(--gold); }
+.badge-progress { margin-top: .25rem !important; font-weight: 700; color: var(--gold-text); }
 .summary-badges { margin-top: 1.5rem; text-align: left; }
 .summary-badges h3 { text-align: center; }
 
@@ -692,6 +697,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 [data-theme="dark"] {
   --paper: #14161f; --card: #1c1f2b; --ink: #e9e6dc; --muted: #9aa0ae; --line: #2e3242;
   --lao-text: #9db8ff;
+  --gold-text: #ffd84d;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px -20px rgba(0, 0, 0, .7);
   color-scheme: dark;
 }
@@ -706,6 +712,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 [data-theme="dark"] .nudge-icon { background: #232736; color: #9db8ff; }
 [data-theme="dark"] .nudge-weak .nudge-icon { background: #33261a; color: #ffb066; }
 [data-theme="dark"] .badge-icon { background: #3a3212; color: #e8d48a; }
+/* Brand navy is unreadable on dark cards — use the light lao-blue family. */
+[data-theme="dark"] :is(.xp-row.mult strong, .xp-row.total strong, .practice-ico, .faq-item summary::after) { color: #8ea6ff; }
+[data-theme="dark"] .xp-fly { text-shadow: 0 1px 0 rgba(0, 0, 0, .55); }
 [data-theme="dark"] .feedback-icon { background: rgba(0, 0, 0, .22); }
 [data-theme="dark"] .feature-icon { box-shadow: 0 3px 0 rgba(0, 0, 0, .45); }
 [data-theme="dark"] :is(.hero-kicker, .hero h1 .accent, .brand-lao, .cta .lao, .summary-lao) { color: #ff7080; }
