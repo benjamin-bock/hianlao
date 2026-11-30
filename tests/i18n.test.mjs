@@ -4,7 +4,7 @@
 // LAO mode because a Lao prompt would leak the answer).
 import assert from 'node:assert/strict';
 
-const { pf, def, noteOf, setLang, t } = await import('../src/lib/i18n.ts');
+const { pf, def, noteOf, setLang, t, DICT } = await import('../src/lib/i18n.ts');
 
 const lesson = { title: 'Hello & goodbye', titleFr: 'Bonjour et au revoir', titleLa: 'ສະບາຍດີ ແລະ ລາກ່ອນ' };
 const word = { en: 'Hello', fr: 'Bonjour', la: 'ຄຳທັກທາຍ' };
@@ -37,5 +37,14 @@ check('pf en resolves the base field', pf(lesson, 'title') === 'Hello & goodbye'
 check('def en resolves the English meaning', def(word) === 'Hello');
 check('noteOf en resolves the English note', noteOf(noted) === noted.note);
 check('t() returns the EN dict value', t('done_title') === 'Lesson complete!');
+
+// Every UI string must exist in all three languages — no missing FR/LAO keys.
+const enKeys = Object.keys(DICT.en);
+const missingFr = enKeys.filter((k) => !(k in DICT.fr));
+const missingLa = enKeys.filter((k) => !(k in DICT.la));
+check(`all ${enKeys.length} EN keys exist in FR (missing: ${missingFr.join(', ') || 'none'})`, missingFr.length === 0);
+check(`all ${enKeys.length} EN keys exist in LAO (missing: ${missingLa.join(', ') || 'none'})`, missingLa.length === 0);
+check('no empty-string translations', [...enKeys, ...Object.keys(DICT.fr), ...Object.keys(DICT.la)]
+  .every((k) => DICT.en[k] !== '' && DICT.fr[k] !== '' && DICT.la[k] !== ''));
 
 console.log(`\nI18N TESTS PASSED ✔ (${passed} assertions)`);

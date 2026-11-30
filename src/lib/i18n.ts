@@ -406,6 +406,8 @@ const dict: Record<Lang, Record<string, string>> = {
     see_result: 'ເບິ່ງຜົນລັບ',
   },
 };
+// Exposed for the parity test: every EN key must exist in FR and LAO too.
+export const DICT = dict;
 export const LANGS: Record<Lang, string> = { en: "EN", fr: "FR", la: "LA" };
 
 // ---- module state + tiny subscription store ----
