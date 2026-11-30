@@ -6,7 +6,7 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { useT } from '@/lib/i18n';
-import { pop, shake } from '@/lib/fx';
+import { pop, shake, tweenNumber } from '@/lib/fx';
 import { speakItem } from '@/lib/speech';
 import { VOCAB_BY_ID } from '@/data/vocab.ts';
 import { BadgeIcon } from '@/components/Icons';
@@ -90,8 +90,39 @@ export function FailScreen({ correct, total, lessonHref }: { correct: number; to
 
 interface Stat { strong: string; span: string }
 export interface Badge { id: string; icon: string; name: string; desc: string }
+export interface XpBreakdown { base: number; completion: number; perfect: number; mult: number; total: number }
 
-export function SummaryScreen({ icon, laoHtml, body, stats, nextId, missedCount, lessonHref, showReplay, badges, onStartPractice }: {
+// Line-by-line payout: correct answers, completion bonus, perfect bonus and
+// the streak multiplier — each row slides in a beat after the previous one and
+// the total counts up, so the learner sees exactly where the XP came from.
+function XpBreakdownCard({ bd }: { bd: XpBreakdown }) {
+  const { t, lang } = useT();
+  const totalRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => { tweenNumber(totalRef.current, bd.total - Math.round(bd.total * 0.4), bd.total, 900); }, [bd.total]);
+  const fmtMult = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US').format(bd.mult);
+  const rows: Array<{ key: string; label: string; value: string; cls?: string }> = [
+    { key: 'base', label: t('xp_base'), value: `+${bd.base}` },
+    { key: 'completion', label: t('xp_completion'), value: `+${bd.completion}` },
+  ];
+  if (bd.perfect > 0) rows.push({ key: 'perfect', label: t('xp_perfect'), value: `+${bd.perfect}`, cls: 'perfect' });
+  if (bd.mult > 1) rows.push({ key: 'mult', label: t('xp_streak_mult'), value: `×${fmtMult}`, cls: 'mult' });
+  return (
+    <div className="xp-breakdown" role="list" aria-label={t('xp_breakdown_title')}>
+      {rows.map((r, i) => (
+        <div className={`xp-row${r.cls ? ` ${r.cls}` : ''}`} role="listitem" key={r.key} style={{ animationDelay: `${i * 140}ms` }}>
+          <span>{r.label}</span>
+          <strong>{r.value}</strong>
+        </div>
+      ))}
+      <div className="xp-row total" style={{ animationDelay: `${rows.length * 140}ms` }}>
+        <span>{t('xp_total')}</span>
+        <strong><span ref={totalRef}>{bd.total}</span> XP</strong>
+      </div>
+    </div>
+  );
+}
+
+export function SummaryScreen({ icon, laoHtml, body, stats, nextId, missedCount, lessonHref, showReplay, badges, breakdown, onStartPractice }: {
   icon: string;
   laoHtml?: string;
   body: string;
@@ -100,6 +131,7 @@ export function SummaryScreen({ icon, laoHtml, body, stats, nextId, missedCount,
   missedCount: number;
   lessonHref: string;
   showReplay: boolean;
+  breakdown: XpBreakdown | null;
   badges: Badge[];
   onStartPractice: () => void;
 }) {
@@ -118,6 +150,7 @@ export function SummaryScreen({ icon, laoHtml, body, stats, nextId, missedCount,
             <div className="stat" key={s.span}><strong>{s.strong}</strong><span>{s.span}</span></div>
           ))}
         </div>
+        {breakdown ? <XpBreakdownCard bd={breakdown} /> : null}
         <div className="summary-actions">
           {nextId
             ? <Link className="btn btn-primary btn-lg" href={`/lesson?id=${nextId}`}>{t('next_lesson')}</Link>

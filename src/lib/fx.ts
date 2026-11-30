@@ -128,6 +128,20 @@ export function shake(node: HTMLElement | null) { if (!reducedMotion()) restart(
 export function pop(node: HTMLElement | null) { if (!reducedMotion()) restart(node, 'pop'); }
 export function pulse(node: HTMLElement | null) { if (!reducedMotion()) restart(node, 'pulse'); }
 
+/** Tween a number in an element from -> to (reduced motion: jump straight). */
+export function tweenNumber(node: HTMLElement | null, from: number, to: number, dur = 650) {
+  if (!node) return;
+  if (reducedMotion() || from === to) { node.textContent = String(to); return; }
+  const t0 = performance.now();
+  const step = (now: number) => {
+    const p = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    node.textContent = String(Math.round(from + (to - from) * eased));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 export function xpFly(text: string, x: number, y: number) {
   if (reducedMotion()) return;
   const s = document.createElement('span');

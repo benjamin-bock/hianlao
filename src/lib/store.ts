@@ -124,6 +124,30 @@ export function isDone(lessonId: string): boolean { return !!load().done[lessonI
 
 export function totalDone(): number { return Object.keys(load().done).length; }
 
+// ---- XP bonuses & streak multiplier ----
+// Finishing a lesson pays a completion bonus, a flawless run pays a perfect
+// bonus, and the day streak multiplies the whole payout:
+// ≥3 days ×1.1, ≥7 days ×1.25, ≥30 days ×1.5 (Duolingo-style motivation).
+export const XP_PER_CORRECT = 10;
+export const XP_COMPLETION_BONUS = 15;
+export const XP_PERFECT_BONUS = 10;
+
+export function streakMultiplier(streak: number): number {
+  if (streak >= 30) return 1.5;
+  if (streak >= 7) return 1.25;
+  if (streak >= 3) return 1.1;
+  return 1;
+}
+
+/** The streak value once today's XP is recorded (a day counts when XP is earned). */
+export function streakAfterXpToday(s: Progress): number {
+  const today = todayStr();
+  if (s.lastVisit === today) return s.streak;
+  const y = new Date(Date.now() - 86400000);
+  const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+  return s.lastVisit === yStr ? s.streak + 1 : 1;
+}
+
 // Call once per page visit: updates the daily streak.
 export function touchStreak(): Progress {
   const s = load();

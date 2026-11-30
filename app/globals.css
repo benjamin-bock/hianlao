@@ -383,6 +383,23 @@ body.in-lesson #header, body.in-lesson #footer { display: none; }
 .summary-icon svg { width: 44px; height: 44px; }
 .summary-lao { font-size: 1.8rem; color: var(--lao-red); }
 .summary-stats { display: flex; justify-content: center; gap: 2.5rem; margin: 1.25rem 0; flex-wrap: wrap; }
+/* XP breakdown: one row per payout source, sliding in beat by beat */
+.xp-breakdown {
+  max-width: 380px; margin: 0 auto 1rem; text-align: left;
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
+  border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1.1rem;
+}
+.xp-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: .3rem 0; color: var(--muted);
+  opacity: 0; animation: hl-row-in .45s ease forwards;
+}
+.xp-row strong { color: var(--lao-text); font-variant-numeric: tabular-nums; }
+.xp-row.perfect strong { color: var(--gold); }
+.xp-row.mult strong { color: var(--brand, #58cc02); }
+.xp-row.total { border-top: 1px solid var(--line); margin-top: .25rem; padding-top: .5rem; }
+.xp-row.total strong { font-size: 1.25rem; color: var(--brand, #58cc02); }
+@keyframes hl-row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .summary-actions { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
 .error-card { text-align: center; }
 
@@ -472,7 +489,8 @@ td .lao { font-size: 1.15rem; color: var(--lao-text); }
   animation-name: hl-confetti-fall; animation-timing-function: linear; animation-fill-mode: forwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  .shake, .pop, .pulse, .xp-fly, .confetti, .feedback, .ripple, .burst { animation: none !important; }
+  .shake, .pop, .pulse, .xp-fly, .confetti, .feedback, .ripple, .burst, .xp-row { animation: none !important; }
+  .xp-row { opacity: 1; }
   .trace-guide-line, .trace-guide-start, .trace-guide-start-ring, .trace-guide-tracer, .trace-dot.cur { animation: none !important; }
   .trace-guide-tracer { display: none !important; }
   .fx-stage *, .hero-art img, .progress-fill::after, .speak-btn.playing, .play-btn.playing,
