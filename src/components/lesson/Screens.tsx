@@ -10,6 +10,7 @@ import { pop, shake, tweenNumber } from '@/lib/fx';
 import { speakItem } from '@/lib/speech';
 import { VOCAB_BY_ID } from '@/data/vocab.ts';
 import { BadgeIcon } from '@/components/Icons';
+import { Elephant } from '@/components/Elephant';
 import { CircleCheck, CircleX, HeartCrack, ShieldCheck, Trophy, Volume2 } from 'lucide-react';
 
 export const esc = (s: string): string =>
@@ -142,6 +143,7 @@ export function SummaryScreen({ icon, laoHtml, body, stats, nextId, missedCount,
   return (
     <div className="lesson-stage fx-stage">
       <div className={`summary card${perfect ? ' perfect' : ''}`}>
+        <Elephant perfect={perfect} />
         <div className="summary-icon" ref={iconRef}>{icon === '🏆' ? <Trophy /> : <ShieldCheck />}</div>
         <h1>{perfect ? t('perfect_title') : t('done_title')}</h1>
         {laoHtml ? <p className="summary-lao" dangerouslySetInnerHTML={{ __html: laoHtml }} /> : null}

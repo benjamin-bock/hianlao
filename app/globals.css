@@ -409,9 +409,34 @@ body.in-lesson #header, body.in-lesson #footer { display: none; }
 .btn-mic { align-self: center; min-width: 240px; }
 .speak-status { text-align: center; min-height: 1.4em; }
 
-.summary { text-align: center; padding: 2.5rem 1.5rem; }
+.summary { text-align: center; padding: 2.5rem 1.5rem; position: relative; }
 .summary.perfect { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 200, 0, .2), var(--shadow); }
 .summary.perfect .summary-icon { background: linear-gradient(145deg, #ffd84d, #ffb300); box-shadow: 0 4px 0 #c77700, 0 0 26px rgba(255, 200, 0, .55); }
+/* Elephant mascot peeks over the top-right corner of the summary card. */
+.elephant {
+  position: absolute; top: -26px; right: 12px; width: 88px; height: auto;
+  animation: hl-mascot-in .55s cubic-bezier(.34, 1.56, .64, 1) both;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .08));
+}
+.elephant .trunk-up { visibility: hidden; }
+.elephant.celebrate { animation: hl-mascot-in .55s cubic-bezier(.34, 1.56, .64, 1) both, hl-mascot-cheer 1.15s ease-in-out .55s 2; }
+.elephant.celebrate .trunk-down { visibility: hidden; }
+.elephant.celebrate .trunk-up {
+  visibility: visible; transform-box: view-box; transform-origin: 111px 50px;
+  animation: hl-trunk-wave 1.3s ease-in-out infinite;
+}
+.elephant .spark { transform-box: fill-box; transform-origin: center; animation: hl-sparkle 1.5s ease-in-out infinite; }
+.elephant .spark:nth-of-type(2) { animation-delay: .25s; }
+.elephant .spark:nth-of-type(3) { animation-delay: .5s; }
+@keyframes hl-mascot-in { 0% { transform: translateY(18px) scale(.5); opacity: 0; } 65% { transform: translateY(-3px) scale(1.05); opacity: 1; } 100% { transform: translateY(0) scale(1); } }
+@keyframes hl-mascot-cheer {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-9px) rotate(2.5deg); }
+  55% { transform: translateY(0) rotate(0deg); }
+  80% { transform: translateY(-4px) rotate(-2deg); }
+}
+@keyframes hl-trunk-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+@keyframes hl-sparkle { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
 .summary-icon {
   width: 88px; height: 88px; margin: 0 auto .9rem; border-radius: 26px;
   display: grid; place-items: center; color: #fff;
@@ -532,6 +557,7 @@ td .lao { font-size: 1.15rem; color: var(--lao-text); }
 @media (prefers-reduced-motion: reduce) {
   .shake, .pop, .pulse, .bump, .xp-fly, .confetti, .feedback, .ripple, .burst, .xp-row { animation: none !important; }
   .lesson-node.done .lesson-circle, .lesson-node.next .lesson-circle, .combo.big svg, .combo.huge svg { animation: none !important; }
+  .elephant, .elephant .trunk-up, .elephant .spark { animation: none !important; }
   .xp-row { opacity: 1; }
   .trace-guide-line, .trace-guide-start, .trace-guide-start-ring, .trace-guide-tracer, .trace-dot.cur { animation: none !important; }
   .trace-guide-tracer { display: none !important; }
@@ -559,6 +585,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .pill { padding: .3rem .55rem; font-size: .8rem; }
   .brand-name { font-size: 1.1rem; }
   .brand-lao { font-size: .88rem; }
+  .elephant { width: 72px; top: -20px; right: 8px; }
   .brand-logo { width: 32px; height: 32px; }
   .icon-btn { width: 38px; height: 38px; }
   .lang-btn { padding: .15rem .35rem; }
