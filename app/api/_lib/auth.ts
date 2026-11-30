@@ -24,6 +24,16 @@ export interface ServerProgress {
   lastVisit: string | null;
   goal: number;
   reviews: Record<string, ProgressEntry>;
+  /** ISO week key of the last consumed streak-freeze (client parity). */
+  lastFreezeWeek: string | null;
+  /** achievement ids already announced (unlock toasts fire once, across devices) */
+  achievementsSeen: string[];
+  /** lessons finished without a single mistake */
+  perfectLessons: number;
+  /** XP earned in the current ISO week (weekly leaderboard score) */
+  xpWeek: number;
+  /** week key xpWeek belongs to (e.g. 2026-W46) — null = nothing earned this week */
+  weekStart: string | null;
 }
 
 export const DEFAULT_GOAL = 20;
@@ -87,7 +97,7 @@ export async function destroySession(token: string | undefined): Promise<void> {
   if (token) await kv('DEL', `session:${token}`);
 }
 
-const EMPTY: ServerProgress = { xp: 0, done: {}, streak: 0, lastVisit: null, goal: DEFAULT_GOAL, reviews: {} };
+const EMPTY: ServerProgress = { xp: 0, done: {}, streak: 0, lastVisit: null, goal: DEFAULT_GOAL, reviews: {}, lastFreezeWeek: null, achievementsSeen: [], perfectLessons: 0, xpWeek: 0, weekStart: null };
 
 export function validateProgress(p: unknown): ServerProgress {
   if (!p || typeof p !== 'object') return { ...EMPTY };
@@ -95,6 +105,18 @@ export function validateProgress(p: unknown): ServerProgress {
   const xp = Number.isInteger(o.xp) && (o.xp as number) >= 0 && (o.xp as number) <= 1e7 ? (o.xp as number) : 0;
   const streak = Number.isInteger(o.streak) && (o.streak as number) >= 0 && (o.streak as number) <= 3650 ? (o.streak as number) : 0;
   const lastVisit = typeof o.lastVisit === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.lastVisit) ? o.lastVisit : null;
+  const lastFreezeWeek = typeof o.lastFreezeWeek === 'string' && /^\d{4}-W\d{2}$/.test(o.lastFreezeWeek) ? o.lastFreezeWeek : null;
+  const perfectLessons = Number.isInteger(o.perfectLessons) && (o.perfectLessons as number) >= 0 && (o.perfectLessons as number) <= 10000 ? (o.perfectLessons as number) : 0;
+  const xpWeek = Number.isInteger(o.xpWeek) && (o.xpWeek as number) >= 0 && (o.xpWeek as number) <= 1e6 ? (o.xpWeek as number) : 0;
+  const weekStart = typeof o.weekStart === 'string' && /^\d{4}-W\d{2}$/.test(o.weekStart) ? o.weekStart : null;
+  const achievementsSeen: string[] = [];
+  if (Array.isArray(o.achievementsSeen)) {
+    for (const id of o.achievementsSeen) {
+      if (typeof id === 'string' && /^[a-z0-9-]{2,40}$/.test(id) && !achievementsSeen.includes(id) && achievementsSeen.length < 200) {
+        achievementsSeen.push(id);
+      }
+    }
+  }
   const goal = Number.isInteger(o.goal) && (o.goal as number) >= 10 && (o.goal as number) <= 500 ? (o.goal as number) : DEFAULT_GOAL;
   const done: Record<string, number> = {};
   if (o.done && typeof o.done === 'object') {
@@ -111,7 +133,7 @@ export function validateProgress(p: unknown): ServerProgress {
       }
     }
   }
-  return { xp, done, streak, lastVisit, goal, reviews };
+  return { xp, done, streak, lastVisit, lastFreezeWeek, achievementsSeen, perfectLessons, xpWeek, weekStart, goal, reviews };
 }
 
 export function mergeProgress(a: unknown, b: unknown): ServerProgress {
@@ -121,11 +143,22 @@ export function mergeProgress(a: unknown, b: unknown): ServerProgress {
   for (const [k, v] of Object.entries(y.reviews)) {
     reviews[k] = !reviews[k] || reviews[k].due < v.due ? v : reviews[k];
   }
+  // weekly leaderboard bucket: same week -> max; different weeks -> newest wins
+  const weekStart = [x.weekStart, y.weekStart].filter(Boolean).sort().pop() || null;
+  const xpWeek = x.weekStart === y.weekStart
+    ? Math.max(x.xpWeek, y.xpWeek)
+    : (x.weekStart === weekStart ? x.xpWeek : y.xpWeek);
   return {
     xp: Math.max(x.xp, y.xp),
     done: { ...x.done, ...y.done },
     streak: Math.max(x.streak, y.streak),
     lastVisit: [x.lastVisit, y.lastVisit].filter(Boolean).sort().pop() || null,
+    // a freeze consumed on any device this week is consumed everywhere
+    lastFreezeWeek: [x.lastFreezeWeek, y.lastFreezeWeek].filter(Boolean).sort().pop() || null,
+    achievementsSeen: [...new Set([...x.achievementsSeen, ...y.achievementsSeen])].slice(-200),
+    perfectLessons: Math.max(x.perfectLessons, y.perfectLessons),
+    weekStart,
+    xpWeek,
     goal: y.goal || x.goal,
     reviews,
   };
@@ -133,7 +166,7 @@ export function mergeProgress(a: unknown, b: unknown): ServerProgress {
 
 export async function getProgress(username: string): Promise<ServerProgress> {
   const raw = await kv('GET', `progress:${username.toLowerCase()}`);
-  if (!raw) return { xp: 0, done: {}, streak: 0, lastVisit: null, goal: DEFAULT_GOAL, reviews: {} };
+  if (!raw) return { ...EMPTY };
   try {
     return validateProgress(JSON.parse(raw));
   } catch {
@@ -157,7 +190,11 @@ export async function saveProgress(username: string, progress: unknown): Promise
   const clean = validateProgress(progress);
   await kv('SET', `progress:${username.toLowerCase()}`, JSON.stringify(clean));
   await kv('ZADD', 'lb:xp', String(clean.xp), username.toLowerCase());
-  await kv('ZADD', `lb:xp:w${weekKey()}`, String(clean.xp), username.toLowerCase());
+  // the weekly leaderboard ranks XP earned this week — only records whose
+  // week bucket is the current one belong in this week's sorted set
+  if (clean.weekStart === weekKey()) {
+    await kv('ZADD', `lb:xp:w${weekKey()}`, String(clean.xpWeek), username.toLowerCase());
+  }
   return clean;
 }
 

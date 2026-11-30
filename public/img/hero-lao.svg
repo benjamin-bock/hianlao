@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-labelledby="hlHero">
+  <title id="hlHero">That Luang, lotus and sticky rice</title>
+  <defs>
+    <linearGradient id="hl-gold" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffc800"/>
+    </linearGradient>
+    <linearGradient id="hl-gold-deep" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffc800"/>
+      <stop offset="1" stop-color="#d97c00"/>
+    </linearGradient>
+    <linearGradient id="hl-lotus" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ff9db8"/>
+      <stop offset="1" stop-color="#ce1126"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sun + birds -->
+  <circle cx="338" cy="56" r="34" fill="#ffd84d" opacity=".25"/>
+  <circle cx="338" cy="56" r="24" fill="#ffd84d"/>
+  <path d="M300 92 q4 -4 8 0 q4 -4 8 0" fill="none" stroke="#002868" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+  <path d="M282 74 q3.4 -3.4 6.8 0 q3.4 -3.4 6.8 0" fill="none" stroke="#002868" stroke-width="2.2" stroke-linecap="round" opacity=".35"/>
+
+  <!-- Mekong-side hills -->
+  <path d="M0 292 Q 90 262 200 284 T 400 274 V 320 H 0 Z" fill="#58cc02"/>
+  <path d="M0 306 Q 140 286 260 300 T 400 296 V 320 H 0 Z" fill="#46a302"/>
+
+  <!-- That Luang stupa -->
+  <g>
+    <line x1="200" y1="72" x2="200" y2="54" stroke="#ce1126" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="200" cy="49" r="5" fill="#ce1126"/>
+    <polygon points="200,72 206,94 200,112 194,94" fill="url(#hl-gold)"/>
+    <polygon points="200,112 212,138 200,162 188,138" fill="url(#hl-gold)"/>
+    <polygon points="200,162 218,190 200,214 182,190" fill="url(#hl-gold)"/>
+    <path d="M164 226 a36 34 0 0 1 72 0 z" fill="url(#hl-gold)"/>
+    <path d="M200 192 a36 34 0 0 1 36 34 h-36 z" fill="#002868" opacity=".14"/>
+    <rect x="152" y="226" width="96" height="12" rx="5" fill="url(#hl-gold-deep)"/>
+    <rect x="138" y="238" width="124" height="13" rx="5" fill="#ce1126"/>
+    <rect x="152" y="251" width="96" height="12" rx="5" fill="url(#hl-gold-deep)"/>
+    <rect x="124" y="263" width="152" height="14" rx="6" fill="#002868"/>
+    <rect x="124" y="263" width="152" height="5" rx="2.5" fill="#ce1126" opacity=".9"/>
+  </g>
+
+  <!-- lotus -->
+  <g transform="translate(62,244)">
+    <ellipse cx="0" cy="17" rx="36" ry="9" fill="#2e7d0f" opacity=".35"/>
+    <ellipse cx="0" cy="14" rx="34" ry="9" fill="#58cc02"/>
+    <ellipse cx="-2" cy="12" rx="26" ry="7" fill="#79d831"/>
+    <path d="M-4 15 C -22 11 -28 3 -26 -5 C -16 -1 -8 -1 -4 15 Z" fill="#ce1126"/>
+    <path d="M4 15 C 22 11 28 3 26 -5 C 16 -1 8 -1 4 15 Z" fill="#ce1126"/>
+    <path d="M-2 15 C -14 7 -20 -3 -14 -11 C -8 -5 -4 -1 -2 15 Z" fill="#ff9db8"/>
+    <path d="M2 15 C 14 7 20 -3 14 -11 C 8 -5 4 -1 2 15 Z" fill="#ff9db8"/>
+    <path d="M0 15 C -6 4 -6 -8 0 -17 C 6 -8 6 4 0 15 Z" fill="url(#hl-lotus)"/>
+  </g>
+
+  <!-- sticky-rice basket (thip) -->
+  <g transform="translate(326,246)">
+    <path d="M-26 2 h52 l-8 26 h-36 z" fill="#d9a066"/>
+    <path d="M-24 10 h48" stroke="#ce1126" stroke-width="5"/>
+    <path d="M-25 17 h50" stroke="#b47b45" stroke-width="2.6"/>
+    <path d="M-22 23 h44" stroke="#b47b45" stroke-width="2.6"/>
+    <path d="M-25 9 h50" stroke="#b47b45" stroke-width="2.6"/>
+    <rect x="-27" y="-2" width="54" height="7" rx="3.5" fill="#fff"/>
+    <circle cx="-11" cy="-6" r="8" fill="#fff"/>
+    <circle cx="3" cy="-10" r="10" fill="#fff"/>
+    <circle cx="16" cy="-4" r="7" fill="#fff"/>
+  </g>
+</svg>

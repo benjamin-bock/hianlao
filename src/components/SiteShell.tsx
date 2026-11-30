@@ -4,14 +4,15 @@
 'use client';
 
 import Link from 'next/link';
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { t, useI18n, setLang, LANGS, type Lang } from '@/lib/i18n';
 import { applyTheme, getTheme, toggleTheme } from '@/lib/theme';
-import { fxEnabled, setFxEnabled, sfx } from '@/lib/fx';
+import { fxEnabled, setFxEnabled, sfx, tweenNumber, bump } from '@/lib/fx';
 import { FxLayer } from '@/components/FxLayer';
+import { AchievementToaster } from '@/components/AchievementToaster';
 import { NAV_ICONS } from '@/components/Icons';
-import { getState, touchStreak, getUser, initAuth, type ApiUser } from '@/lib/store';
+import { getState, touchDay, getUser, initAuth, type ApiUser } from '@/lib/store';
 import { VOCAB } from '@/data/vocab.ts';
 import { UNITS, LESSON_BY_ID } from '@/data/units.ts';
 import { GRAMMAR } from '@/data/grammar.ts';
@@ -50,12 +51,26 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [fxOn, setFxOn] = useState(true);
   const [stats, setStats] = useState({ xp: 0, streak: 0 });
   const [user, setUserState] = useState<ApiUser | null>(null);
+  // bumps whenever progress changes — drives the achievement-unlock check
+  const [achTick, setAchTick] = useState(0);
+  const prevStats = useRef({ xp: 0, streak: 0 });
+  const xpNumRef = useRef<HTMLSpanElement>(null);
+  const streakNumRef = useRef<HTMLSpanElement>(null);
+
+  // update the header pills: tween-count the numbers and bump them on change
+  const applyStats = useCallback((next: { xp: number; streak: number }) => {
+    const prev = prevStats.current;
+    prevStats.current = next;
+    setStats(next);
+    if (next.xp !== prev.xp) { tweenNumber(xpNumRef.current, prev.xp, next.xp); bump(xpNumRef.current); }
+    if (next.streak !== prev.streak) { tweenNumber(streakNumRef.current, prev.streak, next.streak); bump(streakNumRef.current); }
+  }, []);
 
   useEffect(() => {
     applyTheme();
     setDark(getTheme() === 'dark');
     setFxOn(fxEnabled());
-    setStats(getState());
+    applyStats(getState());
     // PWA: register the service worker (only over http(s), not file://).
     if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
       navigator.serviceWorker.register('/sw.js').catch(() => { /* offline dev: fine */ });
@@ -64,18 +79,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // touchStreak once per page visit (mount of the shell).
-    setStats(touchStreak());
+    // Roll the daily-XP counter once per page visit. The streak is NOT
+    // extended here — only earning XP counts a day (countStreakDay in addXp).
+    applyStats(touchDay());
   }, []);
 
   const setUser = (u: ApiUser | null) => setUserState(u);
-  const pingStats = () => setStats(getState());
+  const pingStats = () => { applyStats(getState()); setAchTick((n) => n + 1); };
   const langNow = useI18n(); // subscribing makes the whole shell follow language switches
   const active = activeFromPath(usePathname() || '/');
 
   return (
     <ShellContext.Provider value={{ user, setUser, pingStats }}>
       <FxLayer />
+      <AchievementToaster trigger={achTick} />
       <header id="header">
         <div className="header-inner">
           <Link className="brand" href="/">
@@ -92,8 +109,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="header-stats">
-            <span className="pill xp-pill" title="XP earned"><Zap size={14} strokeWidth={2.6} /> {stats.xp}</span>
-            <span className="pill streak-pill" title="Daily streak"><Flame size={14} strokeWidth={2.4} /> {stats.streak}</span>
+            <span className="pill xp-pill" title="XP earned"><Zap size={14} strokeWidth={2.6} /> <span className="stat-num" ref={xpNumRef}>{stats.xp}</span></span>
+            <span className="pill streak-pill" title="Daily streak"><Flame size={14} strokeWidth={2.4} /> <span className="stat-num" ref={streakNumRef}>{stats.streak}</span></span>
             <Link id="auth-chip" className={`pill auth-chip${user ? ' signed-in' : ''}`} href="/account" title="Account & progress sync">
               <UserRound size={15} strokeWidth={2.4} /> <span className="auth-label">{user ? (user.displayName || user.username) : t('sign_in')}</span>
             </Link>

@@ -131,6 +131,6 @@ export function CategoryIcon({ id, ...props }: { id: string } & React.ComponentP
 }
 
 export function BadgeIcon({ id, ...props }: { id: string } & React.ComponentProps<LucideIcon>) {
-  const Icon = BADGE_ICONS[id] ?? BadgeCheck;
+  const Icon = BADGE_ICONS[id] ?? UNIT_ICONS[id.replace(/^unit-/, 'u')] ?? BadgeCheck;
   return <Icon {...props} />;
 }

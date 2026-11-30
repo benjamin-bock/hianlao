@@ -12,6 +12,7 @@ import { useT } from '@/lib/i18n';
 import {
   addXp, markDone, getState, scheduleReview, scheduleWeakReview,
   getWeakWords, addWeakWord, relieveWeakWord,
+  streakMultiplier, streakAfterXpToday, XP_COMPLETION_BONUS, XP_PERFECT_BONUS, markPerfectLesson,
 } from '@/lib/store';
 import { unlockedAchievements } from '@/lib/achievements';
 import { sfx, buzz, shake, pop, pulse, xpFly, confettiBurst } from '@/lib/fx';
@@ -21,6 +22,7 @@ import { LESSON_BY_ID, UNITS } from '@/data/units.ts';
 import type { Exercise, Lesson, VocabEntry } from '@/data/types';
 import { ExerciseView } from '@/components/lesson/ExerciseView';
 import { Feedback, FailScreen, SummaryScreen, esc } from '@/components/lesson/Screens';
+import { useShell } from '@/components/SiteShell';
 import { Flame, Heart, X } from 'lucide-react';
 
 const XP_PER_CORRECT = 10;
@@ -29,6 +31,8 @@ const PRACTICE_XP = 5;
 interface QueueItem { ex: Exercise; origin: number | null; isRetry: boolean }
 interface Banner { ok: boolean; correctText: string; wid?: string }
 type Phase = 'lesson' | 'summary' | 'practice-done' | 'fail' | 'empty';
+/** Where the lesson payout comes from — shown line by line on the summary. */
+interface XpBreakdown { base: number; completion: number; perfect: number; mult: number; total: number; grandTotal: number }
 
 interface EngineState {
   hearts: number;
@@ -48,6 +52,7 @@ interface EngineState {
   phase: Phase;
   exKey: number;              // remount key per exercise step
   banner: Banner | null;
+  summary: XpBreakdown | null;
 }
 
 function initState(lesson: Lesson | null): EngineState {
@@ -61,12 +66,14 @@ function initState(lesson: Lesson | null): EngineState {
     phase: (lesson?.exercises.length ?? 0) ? 'lesson' : 'empty',
     exKey: 0,
     banner: null,
+    summary: null,
   };
 }
 
 export default function LessonClient() {
   const { t, pf, def, noteOf, pickVariant } = useT();
   void pickVariant;
+  const { pingStats } = useShell();
   const params = useSearchParams();
   const lessonId = params.get('id') || 'u1l1';
 
@@ -120,14 +127,25 @@ export default function LessonClient() {
     if (state.phase === phaseSeen.current) return;
     phaseSeen.current = state.phase;
     if (state.phase === 'summary' && activeLesson) {
-      addXp(state.xpEarned);
+      // base XP (correct answers) + completion bonus + perfect bonus, all
+      // multiplied by the streak multiplier — the breakdown explains the math.
+      addXp(state.summary ? state.summary.total : state.xpEarned)
+        .then(() => pingStats())
+        .catch(() => pingStats());
       if (!isWeak) {
+        if (state.missed.length === 0) markPerfectLesson();
         markDone(activeLesson.id);
         scheduleReview(activeLesson.id);
         if (state.missed.length) scheduleWeakReview(activeLesson.id);
       }
-      sfx('fanfare');
-      confettiBurst();
+      if (state.missed.length === 0 && !isWeak) {
+        // flawless run: the big celebration
+        sfx('levelup');
+        confettiBurst(160);
+      } else {
+        sfx('fanfare');
+        confettiBurst();
+      }
     } else if (state.phase === 'practice-done') {
       addXp(state.practiceXp);
       sfx('fanfare');
@@ -135,7 +153,7 @@ export default function LessonClient() {
     } else if (state.phase === 'fail') {
       sfx('wrong');
     }
-  }, [state.phase, state.xpEarned, state.practiceXp, state.missed, activeLesson, isWeak]);
+  }, [state.phase, state.xpEarned, state.practiceXp, state.missed, state.summary, activeLesson, isWeak]);
 
   // ---- engine actions ----
   const comboRef = useRef<HTMLSpanElement>(null);
@@ -149,10 +167,19 @@ export default function LessonClient() {
     if (ok) {
       if (wid && (isWeak || s.practiceMode)) relieveWeakWord(wid);
       const nc = s.combo + 1;
-      if (nc === 3 || nc === 5 || nc === 8 || nc === 12 || nc === 16) {
+      // escalating milestones: gentle pops early, bigger celebration later
+      if (nc === 3 || nc === 5) {
         sfx('combo');
         buzz([12, 40, 12]);
         xpFly(`×${nc} ${t('combo_word')}`, window.innerWidth / 2, Math.max(window.innerHeight * 0.2, 90));
+      } else if (nc === 8 || nc === 16) {
+        sfx('combo');
+        buzz([12, 50, 12, 50, 12]);
+        xpFly(`×${nc} ${t('combo_word')} 🔥`, window.innerWidth / 2, Math.max(window.innerHeight * 0.2, 90), 'big');
+      } else if (nc === 12) {
+        sfx('levelup');
+        buzz([12, 60, 12, 60, 12, 60, 12]);
+        xpFly(`×${nc} ${t('combo_word')} ⚡`, window.innerWidth / 2, Math.max(window.innerHeight * 0.22, 110), 'huge');
       }
     } else if (wid && !s.practiceMode) {
       addWeakWord(wid);
@@ -195,8 +222,9 @@ export default function LessonClient() {
       xpFly(`+${s.practiceMode ? PRACTICE_XP : XP_PER_CORRECT} XP`, r ? r.left + r.width / 2 : window.innerWidth / 2, r ? r.top : 40);
       pulse(document.querySelector('.xp-pill'));
     } else {
+      // one gentle wrong tone (it already carries the soft heart thump —
+      // the old wrong+heart stack was harsh)
       sfx('wrong');
-      sfx('heart');
       buzz(70);
       shake(document.querySelector('.lesson-stage'));
       shake(document.querySelector('.hearts'));
@@ -207,7 +235,28 @@ export default function LessonClient() {
     const s = st.current;
     if (s.phase !== 'lesson' || !s.answered) return;
     if (!s.practiceMode && s.hearts <= 0) { setState((p) => ({ ...p, phase: 'fail' })); return; }
-    if (!s.queue.length) { setState((p) => ({ ...p, phase: s.practiceMode ? 'practice-done' : 'summary' })); return; }
+    if (!s.queue.length) {
+      if (s.practiceMode) {
+        const xp = s.practiceXp;
+        setState((p) => ({
+          ...p,
+          phase: 'practice-done',
+          summary: { base: xp, completion: 0, perfect: 0, mult: 1, total: xp, grandTotal: getState().xp + xp },
+        }));
+        return;
+      }
+      // Lesson payout: base + completion + perfect, times the streak multiplier.
+      const base = s.xpEarned;
+      const perfect = s.missed.length === 0 ? XP_PERFECT_BONUS : 0;
+      const mult = streakMultiplier(streakAfterXpToday(getState()));
+      const total = Math.round((base + XP_COMPLETION_BONUS + perfect) * mult);
+      setState((p) => ({
+        ...p,
+        phase: 'summary',
+        summary: { base, completion: XP_COMPLETION_BONUS, perfect, mult, total, grandTotal: getState().xp + total },
+      }));
+      return;
+    }
     setState((p) => {
       const [next, ...rest] = p.queue;
       return { ...p, queue: rest, cur: next ?? null, answered: false, banner: null, exKey: p.exKey + 1 };
@@ -276,7 +325,8 @@ export default function LessonClient() {
     const totalSolved = Math.max(state.solved, 1);
     const isSummary = state.phase === 'summary';
     const acc = Math.round((state.correct / totalSolved) * 100);
-    const totalXp = getState().xp + (isSummary ? state.xpEarned : state.practiceXp) - (isSummary ? 0 : 0);
+    const earned = state.summary?.total ?? (isSummary ? state.xpEarned : state.practiceXp);
+    const totalXp = state.summary?.grandTotal ?? getState().xp;
     return (
       <SummaryScreen
         icon={isSummary ? '🏆' : '🛠️'}
@@ -286,18 +336,20 @@ export default function LessonClient() {
           : t('practice_done_sub')}
         stats={isSummary
           ? [
-            { strong: `+${state.xpEarned}`, span: t('stat_xp') },
+            { strong: `+${earned}`, span: t('stat_xp') },
             { strong: `${acc}%`, span: t('stat_acc') },
             { strong: `${totalXp}`, span: t('stat_total_xp') },
           ]
           : [
-            { strong: `+${state.practiceXp}`, span: 'XP earned' },
+            { strong: `+${earned}`, span: t('stat_xp') },
             { strong: `${totalXp}`, span: t('stat_total_xp') },
           ]}
         nextId={nextLessonId(activeLesson, isWeak)}
         missedCount={isSummary ? state.missed.length : 0}
         lessonHref={`/lesson?id=${activeLesson.id}`}
         showReplay={isSummary}
+        breakdown={isSummary ? state.summary : null}
+        perfect={isSummary && state.missed.length === 0 && !isWeak}
         badges={isSummary ? (unlockedAchievements() as Array<{ id: string; icon: string; name: string; desc: string }>) : []}
         onStartPractice={startPractice}
       />
@@ -318,7 +370,11 @@ export default function LessonClient() {
       <div className="lesson-topbar">
         <Link className="icon-btn" href="/learn" aria-label="Exit lesson"><X /></Link>
         <div className="progress"><div className={`progress-fill${progressPct >= 100 ? ' done' : ''}`} style={{ width: `${progressPct}%` }} /></div>
-        <span className="combo" ref={comboRef} style={{ display: state.combo >= 2 ? '' : 'none' }}><Flame /> ×{state.combo}</span>
+        <span
+          ref={comboRef}
+          className={`combo${state.combo >= 12 ? ' huge' : state.combo >= 8 ? ' big' : ''}`}
+          style={{ display: state.combo >= 2 ? '' : 'none' }}
+        ><Flame /> ×{state.combo}</span>
         <span className="hearts" aria-label="Hearts">
           {Array.from({ length: 5 }, (_, i) => (
             <Heart key={i} className={i < state.hearts ? 'heart-full' : 'heart-empty'} strokeWidth={2} />

@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useT } from '@/lib/i18n';
-import { isDone, totalDone, api, getUser, getState, setGoal, getDueReviews, getWeakWords } from '@/lib/store';
+import { isDone, totalDone, api, getUser, getState, setGoal, getDueReviews, getWeakWords, freezeAvailable } from '@/lib/store';
 import { useShell } from '@/components/SiteShell';
 import { UnitIcon } from '@/components/Icons';
 import { sfx, buzz, shake, confettiBurst, reducedMotion } from '@/lib/fx';
@@ -33,6 +33,7 @@ export default function LearnPage() {
   const [nudges, setNudges] = useState({ due: 0, weak: 0 });
   const [firstDone, setFirstDone] = useState(false);
   const [lockedTip, setLockedTip] = useState<string | null>(null);
+  const [freezeReady, setFreezeReady] = useState(false);
 
   useEffect(() => {
     const s = getState();
@@ -42,6 +43,7 @@ export default function LearnPage() {
     setDoneCount(totalDone());
     setNudges({ due: getDueReviews().length, weak: getWeakWords().filter((w) => VOCAB_BY_ID[w.id]).length });
     setFirstDone(totalDone() > 0);
+    setFreezeReady(freezeAvailable(s) && (s.streak || 0) > 0);
     bump((n) => n + 1);
     if (s.xpToday >= (s.goal || 20) && !celebratedGoal && !reducedMotion()) {
       celebratedGoal = true;
@@ -87,6 +89,7 @@ export default function LearnPage() {
           ) : (
             <span className="muted">{t('goal_today')}: <Zap size={13} style={{ verticalAlign: '-.1em' }} /> {xpToday || 0} / {goal || 20} XP ({goalPct}%)</span>
           )}
+          {freezeReady ? <span className="freeze-note">❄️ {t('freeze_ready')}</span> : null}
         </div>
       </div>
 
@@ -126,16 +129,17 @@ export default function LearnPage() {
             </div>
           </div>
           <div className="lessons-path">
-            {unit.lessons.map((l) => {
+            {unit.lessons.map((l, li) => {
               const globalIndex = allLessons.findIndex((x) => x.id === l.id);
               const done = !!doneMap[l.id];
               const unlocked = isUnlocked(globalIndex, doneMap);
+              const isNext = !done && unlocked && next && next.id === l.id;
               return (
                 <Link
                   key={l.id}
-                  className={`lesson-node${done ? ' done' : ''}${unlocked ? '' : ' locked'}`}
+                  className={`lesson-node${done ? ' done' : ''}${isNext ? ' next' : ''}${unlocked ? '' : ' locked'}`}
                   href={unlocked ? `/lesson?id=${l.id}` : '#'}
-                  style={{ ['--unit-color' as string]: unit.color }}
+                  style={{ ['--unit-color' as string]: unit.color, ['--i' as string]: String(li) }}
                   aria-disabled={unlocked ? 'false' : 'true'}
                   {...(unlocked ? {} : { 'data-sfx-off': true })}
                   onClick={(e) => { if (!unlocked) onLockedTap(e, l.id); }}

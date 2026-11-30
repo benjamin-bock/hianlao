@@ -48,6 +48,7 @@ const dict: Record<Lang, Record<string, string>> = {
     snd_toggle: 'Sound & haptics on/off',
     hero_kicker: 'Free · Open-source · For the Lao diaspora 🌏',
     home_hero_title: 'Learn Lao, the language<br>of <span class="lao accent">ລ້ານຊ້າງ</span> <span class="lao-roman">(laan saang — a million elephants)</span>',
+    hero_art_alt: 'The golden That Luang stupa with lotus flowers and a sticky-rice basket',
     hero_sub: 'HianLao (<span class="lao">ຮຽນລາວ</span>, <span class="lao-roman">hian lao</span> — "learn Lao") is a Duolingo-style learning site that is 100% free and open-source: lessons, a grammar bible, vocabulary with audio, and Lao culture. No subscription, ever.',
     cta_start: "Start lesson 1 — it's free →", cta_continue: 'Continue learning →', cta_culture: 'Explore Lao culture',
     features_title: "What you get",
@@ -67,6 +68,7 @@ const dict: Record<Lang, Record<string, string>> = {
     next_cta: 'Continue', lb_title: '🏆 Leaderboard', lb_all: 'All time', lb_week: 'This week', lb_signin: 'Sign in or create a free account', lb_join: 'to join the leaderboard.', lb_empty: 'No scores yet — be the first!',
     goal_title: '🎯 Daily goal', goal_today: 'XP today',
     goal_done: 'Daily goal reached! 🎉 Keep going if you feel like it.',
+    freeze_ready: 'Streak freeze ready — miss a day and your streak survives',
     learn_locked_tip: 'Locked — finish the previous lesson to unlock!',
     learn_start_hint: 'START',
     review_title: 'Review', review_sub: 'Spaced repetition: lessons due for review', review_due: 'Due now', review_upcoming: 'Upcoming', review_none: 'Nothing due right now — great job keeping up! 🎉', review_start: 'Review now →',
@@ -91,9 +93,14 @@ const dict: Record<Lang, Record<string, string>> = {
     culture_title: 'Lao culture 🇱🇦', culture_sub: 'The stories behind the language: the land, the festivals, the food, the etiquette — and why the diaspora keeps Lao alive. <span class="lao">ວັດທະນະທຳລາວ</span> <span class="lao-roman">wat-ta-na-tham Lao</span>.',
     account_title: 'Account', profile_title: 'Profile',
     cont: 'CONTINUE', done_title: 'Lesson complete!', fail_title: 'Out of hearts!', next_lesson: 'Next lesson →', back_path: 'Back to path', replay: '↻ Replay', try_again: '↻ Try again',
+    perfect_title: 'Perfect! 🎉',
     summary_line: '{title} — {x}/{y} correct ({z}%)',
     summary_lao: 'ເຮັດໄດ້ດີຫຼາຍ! <i class="lao-roman">het dai dii laai!</i>',
     stat_xp: '⚡ XP earned', stat_acc: 'accuracy', stat_total_xp: 'total XP', summary_achievements: '🏅 Achievements',
+    xp_breakdown_title: 'XP breakdown', xp_base: 'Correct answers', xp_completion: 'Lesson complete',
+    xp_perfect: 'Perfect lesson', xp_streak_mult: 'Streak bonus', xp_total: 'Total',
+    ach_toast_title: 'Achievement unlocked!',
+    ach_progress: '{x}/{y} toward unlocking',
     fail_sub: 'You got {x}/{y} correct. In Lao we say: <span class="lao">ບໍ່ເປັນຫຍັງ</span> <span class="lao-roman">baw pen nyang</span> — "no worries". Try again!',
     again_note: 'One more time — repetition makes it stick!',
     practice_mistakes: '🔁 Practice mistakes', practice_mode: 'Practice — mistakes on repeat until fixed',
@@ -172,6 +179,7 @@ const dict: Record<Lang, Record<string, string>> = {
     snd_toggle: 'Son et vibrations on/off',
     hero_kicker: 'Gratuit · Open-source · Pour la diaspora lao 🌏',
     home_hero_title: 'Apprends le lao, la langue<br>du <span class="lao accent">ລ້ານຊ້າງ</span> <span class="lao-roman">(laan saang — le royaume au million d\'éléphants)</span>',
+    hero_art_alt: 'Le stupa doré de That Luang avec des fleurs de lotus et un panier de riz gluant',
     hero_sub: 'HianLao (<span class="lao">ຮຽນລາວ</span>, <span class="lao-roman">hian lao</span> — « apprends le lao ») est un site d’apprentissage du lao façon Duolingo, 100 % gratuit et open-source : leçons, bible de grammaire, vocabulaire avec audio et culture lao. Sans abonnement, jamais.',
     cta_start: "Commencer la leçon 1 — c'est gratuit →", cta_continue: 'Continuer à apprendre →', cta_culture: 'Découvrir la culture lao',
     features_title: 'Ce que tu y trouveras',
@@ -191,6 +199,7 @@ const dict: Record<Lang, Record<string, string>> = {
     next_cta: 'Continuer', lb_title: '🏆 Classement', lb_all: 'Depuis le début', lb_week: 'Cette semaine', lb_signin: 'Connecte-toi ou crée un compte gratuit', lb_join: 'pour rejoindre le classement.', lb_empty: 'Pas encore de points — sois le premier !',
     goal_title: '🎯 Objectif du jour', goal_today: 'XP aujourd’hui',
     goal_done: 'Objectif du jour atteint ! 🎉 Continue si ça te dit.',
+    freeze_ready: 'Gel de série prêt — un jour oublié et ta série tient bon',
     learn_locked_tip: 'Verrouillé — termine la leçon précédente pour débloquer !',
     learn_start_hint: 'À TOI !',
     review_title: 'Révision', review_sub: 'Répétition espacée : les leçons à revoir', review_due: 'À revoir maintenant', review_upcoming: 'À venir', review_none: 'Rien à revoir pour l’instant — bravo ! 🎉', review_start: 'Réviser →',
@@ -215,9 +224,14 @@ const dict: Record<Lang, Record<string, string>> = {
     culture_title: 'Culture lao 🇱🇦', culture_sub: 'Les histoires derrière la langue : le pays, les fêtes, la cuisine, l’étiquette — et ce qui maintient le lao bien vivant dans la diaspora. <span class="lao">ວັດທະນະທຳລາວ</span> <span class="lao-roman">wat-ta-na-tham Lao</span>.',
     account_title: 'Compte', profile_title: 'Profil',
     cont: 'CONTINUER', done_title: 'Leçon terminée !', fail_title: 'Plus de vies !', next_lesson: 'Leçon suivante →', back_path: 'Retour au parcours', replay: '↻ Refaire', try_again: '↻ Réessayer',
+    perfect_title: 'Parfait ! 🎉',
     summary_line: '{title} — {x}/{y} bonnes réponses ({z} %)',
     summary_lao: 'ເຮັດໄດ້ດີຫຼາຍ ! <i class="lao-roman">het dai dii laai !</i>',
     stat_xp: '⚡ XP gagnés', stat_acc: 'réussite', stat_total_xp: 'XP au total', summary_achievements: '🏅 Succès',
+    xp_breakdown_title: 'Détail des XP', xp_base: 'Bonnes réponses', xp_completion: 'Leçon terminée',
+    xp_perfect: 'Leçon parfaite', xp_streak_mult: 'Bonus de série', xp_total: 'Total',
+    ach_toast_title: 'Succès débloqué !',
+    ach_progress: '{x}/{y} avant de débloquer',
     fail_sub: 'Tu as eu {x}/{y} bonnes réponses. En lao, on dit : <span class="lao">ບໍ່ເປັນຫຍັງ</span> <span class="lao-roman">baw pen nyang</span> — « pas grave ». Retente ta chance !',
     again_note: 'Encore une fois — la répétition, c’est ce qui fait retenir !',
     practice_mistakes: '🔁 Rejouer mes erreurs', practice_mode: 'Entraînement — les erreurs reviennent jusqu’à ce qu’elles soient corrigées',
@@ -296,6 +310,7 @@ const dict: Record<Lang, Record<string, string>> = {
     snd_toggle: "ສຽງ on/off",
     hero_kicker: 'ຟຣີ · ເປີດແຫຼ່ງລະຫັດ · ສຳລັບຊາວລາວທົ່ວໂລກ 🌏',
     home_hero_title: 'ຮຽນພາສາລາວ — ພາສາຂອງ <span class="lao accent">ລ້ານຊ້າງ</span> <span class="lao-roman">(laan saang)</span>',
+    hero_art_alt: 'ພະທາດຫຼວງສີຄຳ ພ້ອມດອກບົວ ແລະ ກະຕິບເຂົ້າໜຽວ',
     hero_sub: 'HianLao (<span class="lao">ຮຽນລາວ</span> — <span class="lao-roman">hian lao</span>) ແມ່ນເວັບຮຽນພາສາລາວ ຕາມແບບ Duolingo, ຟຣີ 100% ແລະ ເປີດແຫຼ່ງລະຫັດ. ມີແບບຮຽນ, ຕຳລາໄວຍາກອນ, ຄຳສັບພ້ອມສຽງ ແລະ ວັດທະນະທຳລາວ — ບໍ່ມີຄ່າໃຊ້ຈ່າຍ ຕະຫຼອດໄປ.',
     cta_start: 'ເລີ່ມບົດຮຽນທີ 1 — ຟຣີ →', cta_continue: 'ຮຽນຕໍ່ →', cta_culture: 'ສຳຫຼວດວັດທະນະທຳລາວ',
     features_title: 'ສິ່ງທີ່ທ່ານຈະໄດ້ຮັບ',
@@ -303,7 +318,7 @@ const dict: Record<Lang, Record<string, string>> = {
     feat_lessons_desc: 'ບົດຮຽນສັ້ນ 39 ບົດ ໃນ 13 ໜ່ວຍ: ເລືອກຄຳຕອບ, ພິມ, ຈັບຄູ່, ຟັງ, ຕໍ່ຄຳ ແລະ ຝຶກເວົ້າ. XP, ຫົວໃຈ ແລະ ວັນຝຶກຕໍ່ເນື່ອງ ຊ່ວຍໃຫ້ມີແຮງຈູງໃຈ.',
     feat_audio_desc: 'ກົດ 🔊 ເພື່ອຟັງຄຳສັບແຕ່ລະຄຳ (ມີສຽງລາວ ຖ້າເຄື່ອງຂອງທ່ານຮອງຮັບ), ແຖມໄມໄວ້ໝັ້ນໃຈ. ຝຶກຊ້ຳເລີຍ!',
     feat_grammar_desc: 'ຈາກຕົວອັກສອນລາວ ແລະ ໂທນສຽງ 6 ໂທນ ຈົນເຖິງໂຄງປະໂຫຍກ, ຄຳເວົ້າຫຼິ້ນໆ ແຕ່ຈຳເປັນ.',
-    feat_words_desc: 'ພຈະນານຸກົມຄຳສັບ ແລະ ວາລີການໃຊ້ຈິງ 200+ ຄຳ, ຈັດຕາມຫົວຂໍ້: ຄຳທັກທາຍ, ອາຫານ, ຄອບຄົວ, ການເດີນທາງ… ພ້ອມຄຳອ່ານສຽງ ຊອກຫາໄດ້.',
+    feat_words_desc: 'ພົດຈະນານຸກົມຄຳສັບ ແລະ ວາລີການໃຊ້ຈິງ 200+ ຄຳ, ຈັດຕາມຫົວຂໍ້: ຄຳທັກທາຍ, ອາຫານ, ຄອບຄົວ, ການເດີນທາງ… ພ້ອມຄຳອ່ານສຽງ ຊອກຫາໄດ້.',
     feat_culture_desc: 'ບຸນປະເພນີ (ບຸນປີໃໝ່!), ອາຫານ, ສັມມາດຕະຖານປະພຶດ, ແມ່ນ້ຳຂອງ ແລະ ເຫດຜົນທີ່ຊາວລາວນອກປະເທດຍັງຮັກພາສາລາວ ຈົນຈະພັກ.',
     feat_account_desc: 'ສ້າງບັນຊີຟຣີ ເພື່ອຊິງ XP, ວັນຝຶກ ແລະ ບົດຮຽນທີ່ຮຽນແລ້ວ ໄປທຸກເຄື່ອງ ພ້ອມທັງໄຂທາຕະລາງຄະແນນ 🏆. ບໍ່ມີບັນຊີກໍ່ບໍ່ເປັນຫຍັງ — ຂໍ້ມູນຢູ່ໃນເຄື່ອງຂອງທ່ານເອງ.',
     feat_free_desc: 'ບໍ່ມີກຳແພງ, ບໍ່ມີໂຄສະນາ. ໂຄດຢູ່ GitHub ພາຍໃຕ້ MIT — ຮ່ວມເຮັດບົດຮຽນ ຫຼື ເພີ່ມຄຳສັບໃໝ່ໄດ້ເລີຍ!',
@@ -315,13 +330,14 @@ const dict: Record<Lang, Record<string, string>> = {
     next_cta: 'ຕໍ່ໄປ', lb_title: '🏆 ຕາຕະລາງຄະແນນ', lb_all: 'ທັງໝົດ', lb_week: 'ອາທິດນີ້', lb_signin: 'ເຂົ້າສູ່ລະບົບ ຫຼື ສ້າງບັນຊີຟຣີ', lb_join: 'ເພື່ອເຂົ້າຮ່ວມຕາຕະລາງຄະແນນ.', lb_empty: 'ຍັງບໍ່ມີຄະແນນ — ທ່ານແມ່ນຄົນທຳອິດ!',
     goal_title: '🎯 ເປົ້າໝາຍປະຈຳວັນ', goal_today: 'XP ມື້ນີ້',
     goal_done: 'ບັນລຸເປົ້າໝາຍມື້ນີ້ແລ້ວ! 🎉 ຮຽນຕໍ່ກໍໄດ້.',
+    freeze_ready: 'ປ້ອງກັນວັນຝຶກພ້ອມ — ລືມໜຶ່ງມື້ ວັນຝຶກຍັງຢູ່',
     learn_locked_tip: 'ຍັງລັອກ — ຈົບບົດຮຽນກ່ອນໜ້າກ່ອນ!',
     learn_start_hint: 'ເລີ່ມເລີຍ!',
     review_title: 'ທົບທວນ', review_sub: 'ທົບທວນຕາມຊ່ອງເວລາ: ບົດຮຽນທີ່ຕ້ອງທົບທວນ', review_due: 'ຕ້ອງທົບທວນດຽວນີ້', review_upcoming: 'ຈະມາຮອດ', review_none: 'ຕອນນີ້ບໍ່ມີຫຍັງຕ້ອງທົບທວນ — ເຮັດໄດ້ດີຫຼາຍ! 🎉', review_start: 'ທົບທວນດຽວນີ້ →',
     rev_practice_title: 'ຝຶກຄຳສັບ', rev_practice_sub: 'ມີ {x} ຄຳສັບທີ່ຄວນຝຶກຕອນນີ້', rev_practice_sub_one: 'ມີ {x} ຄຳສັບທີ່ຄວນຝຶກຕອນນີ້', rev_practice_sub_any: 'ບໍ່ມີຄຳສັບຕິດຂັດ — ຈະຝຶກຄຳສັບທົ່ວໄປເພື່ອຄວາມຄ່ອງແຄ້ວ', rev_practice_start: 'ເລີ່ມຝຶກ',
     rev_q_listen: 'ເຈົ້າຍິນຫຍັງ?', rev_q_meaning: 'ແປວ່າຫຍັງ?', rev_q_recall: 'ພາສາລາວວ່າແນວໃດ?', rev_in_lao: 'ພາສາລາວ',
     rev_done_title: 'ຝຶກຈົບແລ້ວ!',
-    words_title: 'ຄຳສັບ ແລະ ວາລີ', words_sub: 'ພຈະນານຸກົມລາວ–ອັງກິດ ຊອກຫາໄດ້. ກົດ 🔊 ເພື່ອຟັງຄຳສັບແຕ່ລະຄຳ.',
+    words_title: 'ຄຳສັບ ແລະ ວາລີ', words_sub: 'ພົດຈະນານຸກົມລາວ ຊອກຫາໄດ້. ກົດ 🔊 ເພື່ອຟັງຄຳສັບແຕ່ລະຄຳ.',
     tones_title: 'ຝຶກວິນຍະນາດ', tones_sub: 'ວິນຍະນາດ 6 ສຽງຂອງລາວ — ເບິ່ງເສັ້ນສຽງ, ຟັງສຽງພື້ນເມືອງ, ແລະ ຝຶກຫູຂອງເຈົ້າດ້ວຍແບບທົດສອບ. ວິນຍະນາດປ່ຽນຄວາມໝາຍຂອງຄຳ!',
     tones_ref_title: 'ວິນຍະນາດ 6 ສຽງ', tones_minimal_title: 'ອັກສອນດຽວກັນ ແຕ່ຄວາມໝາຍຕ່າງກັນ',
     tones_minimal_sub: 'ຄຳເຫຼົ່ານີ້ຕ່າງກັນພຽງແຕ່ວິນຍະນາດ — ກົດ 🔊 ແລະ ຟັງໃຫ້ດີ.',
@@ -339,9 +355,14 @@ const dict: Record<Lang, Record<string, string>> = {
     culture_title: 'ວັດທະນະທຳລາວ 🇱🇦', culture_sub: 'ເລື່ອງທີ່ຢູ່ເບື້ອງຫຼັງພາສາ: ແຜ່ນດິນ, ບຸນປະເພນີ, ອາຫານ, ມາລະຍາດ — ແລະ ເຫດຜົນທີ່ຊາວລາວນອກປະເທດຍັງເວົ້າລາວກັນ. <span class="lao">ວັດທະນະທຳລາວ</span> <span class="lao-roman">wat-ta-na-tham Lao</span>.',
     account_title: 'ບັນຊີ', profile_title: 'ໂປຣໄຟລ໌',
     cont: 'ຕໍ່ໄປ', done_title: 'ສຳເລັດບົດຮຽນແລ້ວ!', fail_title: 'ໝົດຫົວໃຈແລ້ວ!', next_lesson: 'ບົດຮຽນຕໍ່ໄປ →', back_path: 'ກັບຄືນໄປໜ້າທາງຮຽນ', replay: '↻ ຫຼິ້ນຄືນ', try_again: '↻ ລອງຄືນ',
+    perfect_title: 'ບໍ່ພາດເລີຍ! 🎉',
     summary_line: '{title} — ຖືກ {x}/{y} ຂໍ້ ({z}%)',
     summary_lao: 'ເຮັດໄດ້ດີຫຼາຍ! <i class="lao-roman">het dai dii laai!</i>',
     stat_xp: '⚡ ໄດ້ XP', stat_acc: 'ຄວາມແມ່ນຍຳ', stat_total_xp: 'XP ລວມ', summary_achievements: '🏅 ໄປໝາຍຄວາມສຳເລັດ',
+    xp_breakdown_title: 'ລາຍລະອຽດ XP', xp_base: 'ຕອບຖືກທັງໝົດ', xp_completion: 'ຈົບບົດຮຽນ',
+    xp_perfect: 'ບໍ່ພາດເລີຍ', xp_streak_mult: 'ລາງວັນວັນຝຶກຕໍ່ເນື່ອງ', xp_total: 'ລວມ',
+    ach_toast_title: 'ປົດລັອກໝາຍຄວາມສຳເລັດແລ້ວ!',
+    ach_progress: '{x}/{y} ກ່ອນຈະປົດລັອກ',
     fail_sub: 'ຖືກຕ້ອງ {x}/{y} ຂໍ້ — ບໍ່ເປັນຫຍັງ, ລອງຄືນໃໝ່! <span class="lao-roman">baw pen nyang</span>',
     again_note: 'ອີກເທື່ອໜຶ່ງ — ການຝຶກຊ້ຳແມ່ນທາງພາໄປສູ່ການຈື່ໜັງ!',
     practice_mistakes: '🔁 ຝຶກຂໍ້ຜິດຄືນ', practice_mode: 'ໝູດຝຶກຊ້ຳ — ຂໍ້ຜິດຈະກັບມາຈົນກວ່າຈະຖືກຕ້ອງ',
@@ -367,7 +388,7 @@ const dict: Record<Lang, Record<string, string>> = {
     member_since: 'ເປັນສະມາຊິກຕັ້ງແຕ່ {x} · @{u} · ຊິງກັບບັນຊີແລ້ວ ✔', stat_streak: 'ວັນຕິດຕໍ່ກັນ', stat_lessons_n: 'ບົດຮຽນ',
     lesson_not_found: 'ບໍ່ພົບບົດຮຽນ', lesson_not_found_sub: 'ບໍ່ມີບົດຮຽນ id "{x}".',
     ex_mc_lao2en: 'ຄຳນີ້ ໝາຍວ່າຫຍັງ?', ex_mc_en2lao: 'ອັນໃດແມ່ນ…?',
-    ex_type_lao2en: 'ແປເປັນພາສາອັງກິດ', ex_type_en2lao: 'ຕອບເປັນພາສາລາວ',
+    ex_type_lao2en: 'ເລືອກຄວາມໝາຍ', ex_type_en2lao: 'ຕອບເປັນພາສາລາວ',
     ex_match: 'ຈັບຄູ່ຄຳ', ex_listen: '🔊 ຟັງ ແລ້ວເລືອກ', ex_tiles: 'ຕໍ່ປະໂຫຍກ', ex_speak: '🎤 ພູດອອກສຽງ', ex_generic: 'ແບບຝຶກ',
     prompt_mc_en2lao: 'ເລືອກຄຳລາວຂອງ: <b>{x}</b>',
     prompt_type_en2lao: 'ກົດຄຳລາວຂອງ: <b>{x}</b>',
@@ -385,6 +406,8 @@ const dict: Record<Lang, Record<string, string>> = {
     see_result: 'ເບິ່ງຜົນລັບ',
   },
 };
+// Exposed for the parity test: every EN key must exist in FR and LAO too.
+export const DICT = dict;
 export const LANGS: Record<Lang, string> = { en: "EN", fr: "FR", la: "LA" };
 
 // ---- module state + tiny subscription store ----
@@ -433,29 +456,34 @@ export function pickVariant(list: string): string {
   return parts[Math.floor(Math.random() * parts.length)] ?? parts[0] ?? '';
 }
 
-// Localized data accessors (French mirrors live beside the English fields as *Fr).
-// pf(obj, 'title') -> obj.titleFr in French mode, else obj.title.
+// Localized data accessors (French/Lao mirrors live beside the English fields
+// as *Fr / *La). pf(obj, 'title') -> obj.titleFr in French mode,
+// obj.titleLa in Lao mode, else obj.title (English fallback).
 export function pf(obj: unknown, field: string): string | undefined {
   if (obj == null) return undefined;
   const rec = obj as Record<string, unknown>;
-  if (lang === 'fr') {
-    const v = rec[field + 'Fr'];
+  const suffix = lang === 'fr' ? 'Fr' : lang === 'la' ? 'La' : '';
+  if (suffix) {
+    const v = rec[field + suffix];
     if (v != null) return v as string;
   }
   return rec[field] as string | undefined;
 }
 
-// def(w) -> meaning of a vocab entry in the current language (fr falls back to en only if empty).
-export function def(w: { en: string; fr?: string } | undefined | null): string | undefined {
+// def(w) -> meaning of a vocab entry in the current language (falls back to en
+// when the localized meaning is empty).
+export function def(w: { en: string; fr?: string; la?: string } | undefined | null): string | undefined {
   if (!w) return undefined;
   if (lang === 'fr' && w.fr != null) return w.fr;
+  if (lang === 'la' && w.la != null) return w.la;
   return w.en;
 }
 
 // noteOf(w) -> the word's note in the current language.
-export function noteOf(w: { note?: string; noteFr?: string } | undefined | null): string | undefined {
+export function noteOf(w: { note?: string; noteFr?: string; noteLa?: string } | undefined | null): string | undefined {
   if (!w) return undefined;
   if (lang === 'fr' && w.noteFr != null) return w.noteFr;
+  if (lang === 'la' && w.noteLa != null) return w.noteLa;
   return w.note;
 }
 

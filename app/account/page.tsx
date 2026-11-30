@@ -118,7 +118,14 @@ function ProfileCard({ user, onLogout }: { user: ApiUser & { createdAt?: string 
         {[...unlocked, ...locked].map((a) => (
           <div key={a.id} className={`badge-card${a.unlocked ? '' : ' locked'}`}>
             <span className="badge-icon"><BadgeIcon id={a.id} /></span>
-            <div><strong>{a.name}</strong><p>{a.desc}</p></div>
+            <div>
+              <strong>{a.icon} {a.name}</strong><p>{a.desc}</p>
+              {!a.unlocked && a.progress ? (
+                <p className="badge-progress">
+                  {t('ach_progress', { x: Math.min(a.progress.have, a.progress.need), y: a.progress.need })}
+                </p>
+              ) : null}
+            </div>
           </div>
         ))}
       </div>
