@@ -501,6 +501,9 @@ td .lao { font-size: 1.15rem; color: var(--lao-text); }
 .shake { animation: hl-shake .45s ease; }
 .pop { animation: hl-pop .3s ease; }
 .pulse { animation: hl-pulse .35s ease; }
+.bump { animation: hl-bump .45s cubic-bezier(.2, 1.6, .4, 1); }
+.stat-num { display: inline-block; min-width: 1.1em; text-align: right; font-variant-numeric: tabular-nums; }
+@keyframes hl-bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
 .xp-fly {
   position: fixed; transform: translate(-50%, 0); z-index: 200; pointer-events: none;
   font-weight: 800; font-size: 1.15rem; color: var(--gold); text-shadow: 0 1px 0 rgba(255,255,255,.7);
@@ -512,7 +515,7 @@ td .lao { font-size: 1.15rem; color: var(--lao-text); }
   animation-name: hl-confetti-fall; animation-timing-function: linear; animation-fill-mode: forwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  .shake, .pop, .pulse, .xp-fly, .confetti, .feedback, .ripple, .burst, .xp-row { animation: none !important; }
+  .shake, .pop, .pulse, .bump, .xp-fly, .confetti, .feedback, .ripple, .burst, .xp-row { animation: none !important; }
   .xp-row { opacity: 1; }
   .trace-guide-line, .trace-guide-start, .trace-guide-start-ring, .trace-guide-tracer, .trace-dot.cur { animation: none !important; }
   .trace-guide-tracer { display: none !important; }

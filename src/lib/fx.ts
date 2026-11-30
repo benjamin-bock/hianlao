@@ -145,6 +145,8 @@ function restart(node: HTMLElement | null | undefined, cls: string) {
 export function shake(node: HTMLElement | null) { if (!reducedMotion()) restart(node, 'shake'); }
 export function pop(node: HTMLElement | null) { if (!reducedMotion()) restart(node, 'pop'); }
 export function pulse(node: HTMLElement | null) { if (!reducedMotion()) restart(node, 'pulse'); }
+/** quick scale-bounce for value changes (XP pill, streak flame…) */
+export function bump(node: HTMLElement | null) { if (!reducedMotion()) restart(node, 'bump'); }
 
 /** Tween a number in an element from -> to (reduced motion: jump straight). */
 export function tweenNumber(node: HTMLElement | null, from: number, to: number, dur = 650) {
