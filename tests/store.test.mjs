@@ -24,8 +24,40 @@ check('multiplier ×1.5 from 30 days', store.streakMultiplier(30) === 1.5);
 
 check('streakAfterXpToday: today already counted', store.streakAfterXpToday({ lastVisit: todayStr, streak: 4 }) === 4);
 check('streakAfterXpToday: first XP of the day extends the streak', store.streakAfterXpToday({ lastVisit: yesterdayStr, streak: 4 }) === 5);
-check('streakAfterXpToday: a gap day restarts at 1', store.streakAfterXpToday({ lastVisit: '2000-01-01', streak: 9 }) === 1);
+check('streakAfterXpToday: a gap day with the freeze spent restarts at 1', store.streakAfterXpToday({ lastVisit: '2000-01-01', streak: 9, lastFreezeWeek: store.weekKey() }) === 1);
 check('streakAfterXpToday: first ever XP starts at 1', store.streakAfterXpToday({ lastVisit: null, streak: 0 }) === 1);
+
+// ---- streak-freeze: one per calendar week, consumed by a missed day ----
+const thisWeek = store.weekKey();
+check('weekKey looks like an ISO week (e.g. 2026-W46)', /^\d{4}-W\d{2}$/.test(thisWeek));
+check('freeze is available when none was used this week', store.freezeAvailable({ lastFreezeWeek: null }) === true);
+check('freeze is used up for this week', store.freezeAvailable({ lastFreezeWeek: thisWeek }) === false);
+
+const fz = { lastVisit: yesterdayStr, streak: 3, lastFreezeWeek: null };
+store.countStreakDay(fz);
+check('countStreakDay: consecutive day extends the streak without spending the freeze', fz.streak === 4 && fz.lastFreezeWeek === null);
+
+const fz2 = { lastVisit: '2000-01-01', streak: 3, lastFreezeWeek: null };
+store.countStreakDay(fz2);
+check('countStreakDay: gap day + unused freeze keeps the streak and spends it', fz2.streak === 4 && fz2.lastFreezeWeek === thisWeek);
+
+const fz3 = { lastVisit: '2000-01-01', streak: 3, lastFreezeWeek: thisWeek };
+store.countStreakDay(fz3);
+check('countStreakDay: gap day with the freeze already spent restarts at 1', fz3.streak === 1);
+
+const fz4 = { lastVisit: '2000-01-01', streak: 3, lastFreezeWeek: null };
+store.countStreakDay(fz4);
+store.countStreakDay(fz4); // same day: idempotent
+check('countStreakDay: counting the same day twice changes nothing', fz4.streak === 4 && fz4.lastVisit === todayStr);
+
+check('streakAfterXpToday: gap day with a freeze available keeps the streak', store.streakAfterXpToday({ lastVisit: '2000-01-01', streak: 9, lastFreezeWeek: null }) === 10);
+check('streakAfterXpToday: gap day with the freeze spent restarts at 1', store.streakAfterXpToday({ lastVisit: '2000-01-01', streak: 9, lastFreezeWeek: thisWeek }) === 1);
+
+const mergedFz = store.mergeProgress(
+  { xp: 1, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {}, lastFreezeWeek: '2026-W44' },
+  { xp: 2, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {}, lastFreezeWeek: '2026-W46' },
+);
+check('merge takes the most recent freeze week (used on any device)', mergedFz.lastFreezeWeek === '2026-W46');
 
 // perfect 7/7 lesson on a 7-day streak: (7*10 + 15 + 10) * 1.25 = 118.75 -> 119
 const payout = Math.round((7 * store.XP_PER_CORRECT + store.XP_COMPLETION_BONUS + store.XP_PERFECT_BONUS) * store.streakMultiplier(7));

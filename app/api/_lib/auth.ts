@@ -24,6 +24,8 @@ export interface ServerProgress {
   lastVisit: string | null;
   goal: number;
   reviews: Record<string, ProgressEntry>;
+  /** ISO week key of the last consumed streak-freeze (client parity). */
+  lastFreezeWeek: string | null;
 }
 
 export const DEFAULT_GOAL = 20;
@@ -87,7 +89,7 @@ export async function destroySession(token: string | undefined): Promise<void> {
   if (token) await kv('DEL', `session:${token}`);
 }
 
-const EMPTY: ServerProgress = { xp: 0, done: {}, streak: 0, lastVisit: null, goal: DEFAULT_GOAL, reviews: {} };
+const EMPTY: ServerProgress = { xp: 0, done: {}, streak: 0, lastVisit: null, goal: DEFAULT_GOAL, reviews: {}, lastFreezeWeek: null };
 
 export function validateProgress(p: unknown): ServerProgress {
   if (!p || typeof p !== 'object') return { ...EMPTY };
@@ -95,6 +97,7 @@ export function validateProgress(p: unknown): ServerProgress {
   const xp = Number.isInteger(o.xp) && (o.xp as number) >= 0 && (o.xp as number) <= 1e7 ? (o.xp as number) : 0;
   const streak = Number.isInteger(o.streak) && (o.streak as number) >= 0 && (o.streak as number) <= 3650 ? (o.streak as number) : 0;
   const lastVisit = typeof o.lastVisit === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.lastVisit) ? o.lastVisit : null;
+  const lastFreezeWeek = typeof o.lastFreezeWeek === 'string' && /^\d{4}-W\d{2}$/.test(o.lastFreezeWeek) ? o.lastFreezeWeek : null;
   const goal = Number.isInteger(o.goal) && (o.goal as number) >= 10 && (o.goal as number) <= 500 ? (o.goal as number) : DEFAULT_GOAL;
   const done: Record<string, number> = {};
   if (o.done && typeof o.done === 'object') {
@@ -111,7 +114,7 @@ export function validateProgress(p: unknown): ServerProgress {
       }
     }
   }
-  return { xp, done, streak, lastVisit, goal, reviews };
+  return { xp, done, streak, lastVisit, lastFreezeWeek, goal, reviews };
 }
 
 export function mergeProgress(a: unknown, b: unknown): ServerProgress {
@@ -126,6 +129,8 @@ export function mergeProgress(a: unknown, b: unknown): ServerProgress {
     done: { ...x.done, ...y.done },
     streak: Math.max(x.streak, y.streak),
     lastVisit: [x.lastVisit, y.lastVisit].filter(Boolean).sort().pop() || null,
+    // a freeze consumed on any device this week is consumed everywhere
+    lastFreezeWeek: [x.lastFreezeWeek, y.lastFreezeWeek].filter(Boolean).sort().pop() || null,
     goal: y.goal || x.goal,
     reviews,
   };
@@ -133,7 +138,7 @@ export function mergeProgress(a: unknown, b: unknown): ServerProgress {
 
 export async function getProgress(username: string): Promise<ServerProgress> {
   const raw = await kv('GET', `progress:${username.toLowerCase()}`);
-  if (!raw) return { xp: 0, done: {}, streak: 0, lastVisit: null, goal: DEFAULT_GOAL, reviews: {} };
+  if (!raw) return { ...EMPTY };
   try {
     return validateProgress(JSON.parse(raw));
   } catch {

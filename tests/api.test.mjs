@@ -84,10 +84,14 @@ ok(lib.verifyPassword('supersecret', h), 'scrypt hash verifies');
 ok(!lib.verifyPassword('wrongpass', h), 'wrong password rejected');
 ok(lib.validateUsername('lao_learner99') && !lib.validateUsername('ab') && !lib.validateUsername('bad name!'), 'username validation');
 ok(lib.validatePassword('12345678') && !lib.validatePassword('short'), 'password validation');
-const vp = lib.validateProgress({ xp: 42, done: { u1l1: 123, bogus: 1 }, streak: 3, lastVisit: '2026-11-13' });
+const vp = lib.validateProgress({ xp: 42, done: { u1l1: 123, bogus: 1 }, streak: 3, lastVisit: '2026-11-13', lastFreezeWeek: '2026-W46' });
 ok(vp.xp === 42 && vp.done.u1l1 === 123 && !('bogus' in vp.done), 'progress validation keeps known lessons only');
+ok(vp.lastFreezeWeek === '2026-W46', 'progress validation keeps the streak-freeze week');
+ok(lib.validateProgress({ xp: 1, lastFreezeWeek: 'nope' }).lastFreezeWeek === null, 'invalid freeze week rejected');
 const merged = lib.mergeProgress({ xp: 10, done: { u1l1: 1 }, streak: 1, lastVisit: '2026-01-01' }, { xp: 50, done: { u1l2: 2 }, streak: 5, lastVisit: '2026-02-02' });
 ok(merged.xp === 50 && merged.done.u1l1 && merged.done.u1l2 && merged.streak === 5 && merged.lastVisit === '2026-02-02', 'progress merge takes max/union');
+const mergedFz = lib.mergeProgress({ xp: 10, lastFreezeWeek: '2026-W44' }, { xp: 50, lastFreezeWeek: '2026-W46' });
+ok(mergedFz.lastFreezeWeek === '2026-W46', 'freeze week merges to the most recent one');
 
 // ---- integration: full flow ----
 console.log('api flow:');

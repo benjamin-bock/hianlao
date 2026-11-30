@@ -673,6 +673,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- daily goal ---------- */
 .goal-card { max-width: 560px; margin: 0 0 1.5rem; }
 .goal-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.freeze-note { flex-basis: 100%; color: var(--muted); font-size: .88rem; }
 .goal-row select { font-family: var(--font); font-weight: 700; font-size: 1rem; padding: .45rem .7rem; border-radius: 10px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
 [data-theme="dark"] .goal-row select { background: #1c1f2b; color: var(--ink); }
 .goal-bar { flex: 1; min-width: 160px; height: 14px; background: #eee8d8; border-radius: 999px; overflow: hidden; }

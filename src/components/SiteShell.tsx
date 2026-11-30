@@ -11,7 +11,7 @@ import { applyTheme, getTheme, toggleTheme } from '@/lib/theme';
 import { fxEnabled, setFxEnabled, sfx } from '@/lib/fx';
 import { FxLayer } from '@/components/FxLayer';
 import { NAV_ICONS } from '@/components/Icons';
-import { getState, touchStreak, getUser, initAuth, type ApiUser } from '@/lib/store';
+import { getState, touchDay, getUser, initAuth, type ApiUser } from '@/lib/store';
 import { VOCAB } from '@/data/vocab.ts';
 import { UNITS, LESSON_BY_ID } from '@/data/units.ts';
 import { GRAMMAR } from '@/data/grammar.ts';
@@ -64,8 +64,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // touchStreak once per page visit (mount of the shell).
-    setStats(touchStreak());
+    // Roll the daily-XP counter once per page visit. The streak is NOT
+    // extended here — only earning XP counts a day (countStreakDay in addXp).
+    setStats(touchDay());
   }, []);
 
   const setUser = (u: ApiUser | null) => setUserState(u);

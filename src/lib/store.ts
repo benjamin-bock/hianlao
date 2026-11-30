@@ -19,6 +19,8 @@ export interface Progress {
   today: string | null;
   reviews: Record<string, ReviewEntry>;
   weakWords?: Record<string, WeakEntry>;
+  /** ISO week key of the last consumed streak-freeze (one freeze per week). */
+  lastFreezeWeek?: string | null;
 }
 
 export interface ApiUser {
@@ -64,6 +66,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     goal: (b.goal >= 10 && b.goal <= 500) ? b.goal : (a.goal || 20),
     xpToday: Math.max(a.xpToday || 0, b.xpToday || 0),
     today: a.today || b.today || null,
+    // a freeze consumed on any device this week is consumed everywhere
+    lastFreezeWeek: [a.lastFreezeWeek, b.lastFreezeWeek].filter(Boolean).sort().pop() ?? null,
     reviews,
   };
 }
@@ -108,6 +112,7 @@ export async function addXp(n: number): Promise<number> {
   const today = todayStr();
   if (s.today !== today) { s.today = today; s.xpToday = 0; }
   s.xpToday = (s.xpToday || 0) + n;
+  countStreakDay(s); // a day counts toward the streak only when XP was earned
   save(s);
   await putSoon();
   return s.xp;
@@ -139,27 +144,64 @@ export function streakMultiplier(streak: number): number {
   return 1;
 }
 
+const dayStr = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** ISO week key like 2025-W23 — one streak-freeze per week (server parity). */
+export function weekKey(d = new Date()): string {
+  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = (date.getUTCDay() + 6) % 7; // Monday = 0
+  date.setUTCDate(date.getUTCDate() - day + 3); // Thursday of this week
+  const firstThursday = new Date(Date.UTC(date.getUTCFullYear(), 0, 4));
+  const fday = (firstThursday.getUTCDay() + 6) % 7;
+  firstThursday.setUTCDate(firstThursday.getUTCDate() - fday + 3);
+  const week = 1 + Math.round((date.getTime() - firstThursday.getTime()) / (7 * 86400000));
+  return `${date.getUTCFullYear()}-W${String(week).padStart(2, '0')}`;
+}
+
+/** This week's streak-freeze is still unused (one per calendar week). */
+export function freezeAvailable(s: Progress): boolean {
+  return (s.lastFreezeWeek ?? null) !== weekKey();
+}
+
+/**
+ * Count today as a streak day — called exactly when XP is earned, never on a
+ * plain page visit. A missed day is absorbed by the weekly streak-freeze when
+ * it is still unused; without a freeze the streak restarts at 1.
+ * Mutates the passed state (streak, lastVisit, lastFreezeWeek).
+ */
+export function countStreakDay(s: Progress): void {
+  const today = todayStr();
+  if (s.lastVisit === today) return;
+  if (s.lastVisit === dayStr(new Date(Date.now() - 86400000))) {
+    s.streak += 1;
+  } else if (freezeAvailable(s)) {
+    s.streak += 1; // the freeze covers the missed day(s)
+    s.lastFreezeWeek = weekKey();
+  } else {
+    s.streak = 1;
+  }
+  s.lastVisit = today;
+}
+
 /** The streak value once today's XP is recorded (a day counts when XP is earned). */
 export function streakAfterXpToday(s: Progress): number {
   const today = todayStr();
   if (s.lastVisit === today) return s.streak;
-  const y = new Date(Date.now() - 86400000);
-  const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
-  return s.lastVisit === yStr ? s.streak + 1 : 1;
+  if (s.lastVisit === dayStr(new Date(Date.now() - 86400000))) return s.streak + 1;
+  return freezeAvailable(s) ? s.streak + 1 : 1;
 }
 
-// Call once per page visit: updates the daily streak.
-export function touchStreak(): Progress {
+// Call once per page visit: rolls the daily-XP counter after midnight. The
+// streak itself is NOT touched here — a day only counts once XP is earned
+// (countStreakDay inside addXp); visiting alone must not extend the streak.
+export function touchDay(): Progress {
   const s = load();
   const today = todayStr();
-  if (s.today !== today) { s.today = today; s.xpToday = 0; }
-  if (s.lastVisit !== today) {
-    const y = new Date(Date.now() - 86400000);
-    const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
-    s.streak = s.lastVisit === yStr ? s.streak + 1 : 1;
-    s.lastVisit = today;
+  if (s.today !== today) {
+    s.today = today;
+    s.xpToday = 0;
     save(s);
-    putSoon();
   }
   return s;
 }
