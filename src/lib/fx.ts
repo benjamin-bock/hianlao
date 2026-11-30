@@ -68,18 +68,36 @@ export function sfx(name: SfxName) {
   if (!fxEnabled()) return;
   try {
     switch (name) {
-      case 'correct': tone(660, 0, 0.12); tone(880, 0.08, 0.22); break;
-      case 'wrong': tone(180, 0, 0.22, 'sawtooth', 0.09); tone(135, 0.1, 0.3, 'sawtooth', 0.09); break;
+      // two-note chime (C5 -> G5) with a quiet octave sparkle on top
+      case 'correct':
+        tone(523.25, 0, 0.12, 'sine', 0.12);
+        tone(783.99, 0.09, 0.26, 'sine', 0.13);
+        tone(1567.98, 0.1, 0.1, 'sine', 0.03);
+        break;
+      // gentle descend (A3 -> F3) with a soft low thump for the lost heart —
+      // one sound instead of the old wrong+heart stack
+      case 'wrong':
+        tone(220, 0, 0.14, 'triangle', 0.055);
+        tone(174.61, 0.08, 0.2, 'triangle', 0.045);
+        tone(98, 0.02, 0.26, 'sine', 0.05);
+        break;
       case 'click': tone(520, 0, 0.06, 'triangle', 0.05); break;
       // soft UI tick for global press feedback — quiet so it never gets annoying
       case 'tick': tone(620, 0, 0.045, 'triangle', 0.028); break;
       case 'select': tone(740, 0, 0.05, 'triangle', 0.06); break;
       case 'deselect': tone(430, 0, 0.05, 'triangle', 0.05); break;
       case 'match': tone(990, 0, 0.09, 'triangle', 0.09); break;
-      case 'fanfare': [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.24)); break;
+      // fanfare rides a warm low pad instead of shouting
+      case 'fanfare':
+        tone(130.81, 0, 1.15, 'sine', 0.045);   // C3 pad
+        tone(196, 0.05, 1.05, 'sine', 0.035);   // G3 pad
+        [523.25, 659.25, 783.99].forEach((f, i) => tone(f, 0.05 + i * 0.12, 0.2, 'triangle', 0.085));
+        tone(1046.5, 0.43, 0.55, 'triangle', 0.09);
+        break;
       case 'combo': tone(740, 0, 0.08, 'triangle', 0.12); tone(988, 0.07, 0.1, 'triangle', 0.12); tone(1319, 0.15, 0.18, 'triangle', 0.12); break;
       case 'levelup': [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.07, 0.16, 'triangle', 0.11)); break;
-      case 'heart': tone(392, 0, 0.1, 'sine', 0.12); tone(311, 0.09, 0.16, 'sine', 0.1); break;
+      // soft heart-drop on its own (kept for callers that only lose a heart)
+      case 'heart': tone(392, 0, 0.1, 'sine', 0.09); tone(311, 0.09, 0.16, 'sine', 0.07); break;
     }
   } catch { /* audio unavailable or blocked — fine */ }
 }

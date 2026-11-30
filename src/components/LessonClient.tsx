@@ -207,8 +207,9 @@ export default function LessonClient() {
       xpFly(`+${s.practiceMode ? PRACTICE_XP : XP_PER_CORRECT} XP`, r ? r.left + r.width / 2 : window.innerWidth / 2, r ? r.top : 40);
       pulse(document.querySelector('.xp-pill'));
     } else {
+      // one gentle wrong tone (it already carries the soft heart thump —
+      // the old wrong+heart stack was harsh)
       sfx('wrong');
-      sfx('heart');
       buzz(70);
       shake(document.querySelector('.lesson-stage'));
       shake(document.querySelector('.hearts'));
