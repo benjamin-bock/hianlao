@@ -61,6 +61,9 @@ ok(UNITS.every(u => u.lessons.every(l => hasLao(l.titleLa || '') && hasLao(l.blu
 ok(UNITS.every(u => !hasThai(u.titleLa || '') && !hasThai(u.descLa || '') && u.lessons.every(l => !hasThai(l.titleLa || '') && !hasThai(l.blurbLa || ''))), 'no Thai glyphs in unit/lesson Lao fields');
 ok(UNITS.flatMap(u => u.lessons.flatMap(l => l.exercises))
   .every(e => e.type !== 'tiles' || (e.enFr && (e.wordRoman?.length ?? 0) === (e.words?.length ?? 0))), 'every tiles exercise has enFr + per-token romanization');
+ok(UNITS.flatMap(u => u.lessons.flatMap(l => l.exercises))
+  .filter(e => e.type === 'tiles')
+  .every(e => e.enFr !== e.en), 'every tiles French sentence is a real translation (enFr != en)');
 
 console.log('Grammar & culture:');
 ok(GRAMMAR.length >= 14, `${GRAMMAR.length} grammar sections`);
