@@ -10,6 +10,7 @@ import { t, useI18n, setLang, LANGS, type Lang } from '@/lib/i18n';
 import { applyTheme, getTheme, toggleTheme } from '@/lib/theme';
 import { fxEnabled, setFxEnabled, sfx } from '@/lib/fx';
 import { FxLayer } from '@/components/FxLayer';
+import { AchievementToaster } from '@/components/AchievementToaster';
 import { NAV_ICONS } from '@/components/Icons';
 import { getState, touchDay, getUser, initAuth, type ApiUser } from '@/lib/store';
 import { VOCAB } from '@/data/vocab.ts';
@@ -50,6 +51,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [fxOn, setFxOn] = useState(true);
   const [stats, setStats] = useState({ xp: 0, streak: 0 });
   const [user, setUserState] = useState<ApiUser | null>(null);
+  // bumps whenever progress changes — drives the achievement-unlock check
+  const [achTick, setAchTick] = useState(0);
 
   useEffect(() => {
     applyTheme();
@@ -70,13 +73,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setUser = (u: ApiUser | null) => setUserState(u);
-  const pingStats = () => setStats(getState());
+  const pingStats = () => { setStats(getState()); setAchTick((n) => n + 1); };
   const langNow = useI18n(); // subscribing makes the whole shell follow language switches
   const active = activeFromPath(usePathname() || '/');
 
   return (
     <ShellContext.Provider value={{ user, setUser, pingStats }}>
       <FxLayer />
+      <AchievementToaster trigger={achTick} />
       <header id="header">
         <div className="header-inner">
           <Link className="brand" href="/">

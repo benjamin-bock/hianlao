@@ -21,6 +21,8 @@ export interface Progress {
   weakWords?: Record<string, WeakEntry>;
   /** ISO week key of the last consumed streak-freeze (one freeze per week). */
   lastFreezeWeek?: string | null;
+  /** achievement ids already announced to the learner (unlocks fire once). */
+  achievementsSeen?: string[];
 }
 
 export interface ApiUser {
@@ -68,6 +70,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     today: a.today || b.today || null,
     // a freeze consumed on any device this week is consumed everywhere
     lastFreezeWeek: [a.lastFreezeWeek, b.lastFreezeWeek].filter(Boolean).sort().pop() ?? null,
+    achievementsSeen: [...new Set([...(a.achievementsSeen || []), ...(b.achievementsSeen || [])])].slice(-200),
     reviews,
   };
 }
@@ -289,6 +292,17 @@ export function getUpcomingReviews(): Array<{ id: string } & ReviewEntry> {
 }
 
 export function getUser(): ApiUser | null { return currentUser; }
+
+// ---- achievements (badges) ----
+/** Record achievement ids as announced — an unlock toast fires exactly once. */
+export function markAchievementsSeen(ids: string[]): void {
+  if (!ids.length) return;
+  const s = load();
+  const seen = new Set([...(s.achievementsSeen || []), ...ids]);
+  s.achievementsSeen = [...seen].slice(-200);
+  save(s);
+  putSoon();
+}
 
 // ---- API layer (same origin /api; degrades to localStorage) ----
 export const api = {

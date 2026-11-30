@@ -59,6 +59,13 @@ const mergedFz = store.mergeProgress(
 );
 check('merge takes the most recent freeze week (used on any device)', mergedFz.lastFreezeWeek === '2026-W46');
 
+const mergedAch = store.mergeProgress(
+  { xp: 1, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {}, achievementsSeen: ['first-step'] },
+  { xp: 2, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {}, achievementsSeen: ['xp50', 'streak3'] },
+);
+check('merge unions announced achievements (unlock fires once across devices)',
+  mergedAch.achievementsSeen.length === 3 && mergedAch.achievementsSeen.includes('first-step') && mergedAch.achievementsSeen.includes('xp50'));
+
 // perfect 7/7 lesson on a 7-day streak: (7*10 + 15 + 10) * 1.25 = 118.75 -> 119
 const payout = Math.round((7 * store.XP_PER_CORRECT + store.XP_COMPLETION_BONUS + store.XP_PERFECT_BONUS) * store.streakMultiplier(7));
 check('payout math: perfect 7-exercise lesson on a 7-day streak pays 119 XP', payout === 119);

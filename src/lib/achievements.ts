@@ -2,7 +2,7 @@
 // name/desc are {en, fr, la} triples, resolved by the current UI language.
 'use client';
 
-import { getState, totalDone, type Progress } from '@/lib/store';
+import { getState, totalDone, markAchievementsSeen, type Progress } from '@/lib/store';
 import { getLang } from '@/lib/i18n';
 import { UNITS } from '@/data/units.ts';
 
@@ -52,4 +52,17 @@ export function unlockedAchievements(): LocalizedAchievement[] {
 export function lockedAchievements(): LocalizedAchievement[] {
   const s = getState();
   return ACHIEVEMENTS.filter((a) => !a.check(s)).map(localizeAch);
+}
+
+/**
+ * Achievements newly unlocked since the last announcement: diffed against the
+ * persisted seen-set and persisted right away, so each unlock toasts exactly
+ * once per learner (even across pages and sessions).
+ */
+export function freshAchievements(): LocalizedAchievement[] {
+  const s = getState();
+  const seen = new Set(s.achievementsSeen || []);
+  const fresh = ACHIEVEMENTS.filter((a) => !seen.has(a.id) && a.check(s)).map(localizeAch);
+  if (fresh.length) markAchievementsSeen(fresh.map((a) => a.id));
+  return fresh;
 }

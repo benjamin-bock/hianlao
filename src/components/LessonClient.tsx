@@ -22,6 +22,7 @@ import { LESSON_BY_ID, UNITS } from '@/data/units.ts';
 import type { Exercise, Lesson, VocabEntry } from '@/data/types';
 import { ExerciseView } from '@/components/lesson/ExerciseView';
 import { Feedback, FailScreen, SummaryScreen, esc } from '@/components/lesson/Screens';
+import { useShell } from '@/components/SiteShell';
 import { Flame, Heart, X } from 'lucide-react';
 
 const XP_PER_CORRECT = 10;
@@ -72,6 +73,7 @@ function initState(lesson: Lesson | null): EngineState {
 export default function LessonClient() {
   const { t, pf, def, noteOf, pickVariant } = useT();
   void pickVariant;
+  const { pingStats } = useShell();
   const params = useSearchParams();
   const lessonId = params.get('id') || 'u1l1';
 
@@ -127,7 +129,9 @@ export default function LessonClient() {
     if (state.phase === 'summary' && activeLesson) {
       // base XP (correct answers) + completion bonus + perfect bonus, all
       // multiplied by the streak multiplier — the breakdown explains the math.
-      addXp(state.summary ? state.summary.total : state.xpEarned);
+      addXp(state.summary ? state.summary.total : state.xpEarned)
+        .then(() => pingStats())
+        .catch(() => pingStats());
       if (!isWeak) {
         markDone(activeLesson.id);
         scheduleReview(activeLesson.id);
