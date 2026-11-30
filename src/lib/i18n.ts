@@ -433,29 +433,34 @@ export function pickVariant(list: string): string {
   return parts[Math.floor(Math.random() * parts.length)] ?? parts[0] ?? '';
 }
 
-// Localized data accessors (French mirrors live beside the English fields as *Fr).
-// pf(obj, 'title') -> obj.titleFr in French mode, else obj.title.
+// Localized data accessors (French/Lao mirrors live beside the English fields
+// as *Fr / *La). pf(obj, 'title') -> obj.titleFr in French mode,
+// obj.titleLa in Lao mode, else obj.title (English fallback).
 export function pf(obj: unknown, field: string): string | undefined {
   if (obj == null) return undefined;
   const rec = obj as Record<string, unknown>;
-  if (lang === 'fr') {
-    const v = rec[field + 'Fr'];
+  const suffix = lang === 'fr' ? 'Fr' : lang === 'la' ? 'La' : '';
+  if (suffix) {
+    const v = rec[field + suffix];
     if (v != null) return v as string;
   }
   return rec[field] as string | undefined;
 }
 
-// def(w) -> meaning of a vocab entry in the current language (fr falls back to en only if empty).
-export function def(w: { en: string; fr?: string } | undefined | null): string | undefined {
+// def(w) -> meaning of a vocab entry in the current language (falls back to en
+// when the localized meaning is empty).
+export function def(w: { en: string; fr?: string; la?: string } | undefined | null): string | undefined {
   if (!w) return undefined;
   if (lang === 'fr' && w.fr != null) return w.fr;
+  if (lang === 'la' && w.la != null) return w.la;
   return w.en;
 }
 
 // noteOf(w) -> the word's note in the current language.
-export function noteOf(w: { note?: string; noteFr?: string } | undefined | null): string | undefined {
+export function noteOf(w: { note?: string; noteFr?: string; noteLa?: string } | undefined | null): string | undefined {
   if (!w) return undefined;
   if (lang === 'fr' && w.noteFr != null) return w.noteFr;
+  if (lang === 'la' && w.noteLa != null) return w.noteLa;
   return w.note;
 }
 

@@ -21,9 +21,19 @@ const ids = VOCAB.map(v => v.id);
 ok(new Set(ids).size === ids.length, 'ids are unique');
 ok(VOCAB.every(v => v.id && v.lao && v.romanization && v.en && CATEGORIES[v.cat]), 'every entry has id, lao, romanization, en, valid cat');
 const hasLao = s => [...String(s)].some(ch => { const c = ch.codePointAt(0); return c >= 0x0E80 && c <= 0x0EFF; });
+// Lao strings must not leak Thai-block glyphs (common IME mixup: ไ vs ໄ, Thai tone marks vs Lao ones).
+const hasThai = s => [...String(s)].some(ch => { const c = ch.codePointAt(0); return c >= 0x0E00 && c <= 0x0E7F; });
 ok(VOCAB.every(v => hasLao(v.lao)), 'every lao field contains Lao script');
+ok(VOCAB.every(v => !hasThai(v.lao)), 'no Thai glyphs in lao fields');
 ok(VOCAB.every(v => /[a-z-]/.test(v.romanization)), 'every entry has a karaoke romanization');
 ok(Object.keys(VOCAB_BY_ID).length === VOCAB.length, 'VOCAB_BY_ID consistent');
+ok(VOCAB.every(v => hasLao(v.la || '')), 'every vocab entry has a Lao meaning (la)');
+ok(VOCAB.every(v => !hasThai(v.la || '')), 'no Thai glyphs in Lao meanings');
+ok(VOCAB.every(v => v.note ? !!v.noteLa : true), 'every note has a Lao note (noteLa)');
+ok(VOCAB.every(v => (v.noteLa ?? '') !== '' ? !!v.note : true), 'a Lao note always pairs with an English note');
+const dupLa = Object.values(VOCAB.reduce((acc, v) => { (acc[v.la] ||= []).push(v.id); return acc; }, {}))
+  .filter(ids => ids.length > 1).flat();
+ok(dupLa.length === 0, `Lao meanings are unique${dupLa.length ? ': ' + dupLa.join(',') : ''}`);
 
 console.log('Alphabet:');
 const { ALPHA_GROUPS, ALL_LETTERS } = await import('../src/data/alphabet.ts');
@@ -46,6 +56,9 @@ ok(UNITS.every(u => u.lessons.every(l => l.exercises.length >= 4)), 'every lesso
 const types = new Set(UNITS.flatMap(u => u.lessons.flatMap(l => l.exercises.map(e => e.type))));
 ok(['mc', 'type', 'match', 'listen', 'tiles', 'speak'].every(t => types.has(t)), `all 6 exercise types used (${[...types].join(', ')})`);
 ok(UNITS.every(u => u.titleFr && u.descFr && u.lessons.every(l => l.titleFr && l.blurbFr)), 'every unit & lesson has French fields');
+ok(UNITS.every(u => hasLao(u.titleLa || '') && hasLao(u.descLa || '')), 'every unit has Lao title & desc (titleLa/descLa)');
+ok(UNITS.every(u => u.lessons.every(l => hasLao(l.titleLa || '') && hasLao(l.blurbLa || ''))), 'every lesson has Lao title & blurb (titleLa/blurbLa)');
+ok(UNITS.every(u => !hasThai(u.titleLa || '') && !hasThai(u.descLa || '') && u.lessons.every(l => !hasThai(l.titleLa || '') && !hasThai(l.blurbLa || ''))), 'no Thai glyphs in unit/lesson Lao fields');
 ok(UNITS.flatMap(u => u.lessons.flatMap(l => l.exercises))
   .every(e => e.type !== 'tiles' || (e.enFr && (e.wordRoman?.length ?? 0) === (e.words?.length ?? 0))), 'every tiles exercise has enFr + per-token romanization');
 

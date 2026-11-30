@@ -12,9 +12,12 @@ export interface VocabEntry {
   romanization: string;
   en: string;
   fr: string;
+  /** Lao meaning (LAO-UI gloss) — beside en/fr for full multilingual mode */
+  la?: string;
   cat: string;
   note?: string;
   noteFr?: string;
+  noteLa?: string;
   /** explicit audio filename override (defaults to <id>.mp3 when in the manifest) */
   audio?: string;
 }
@@ -52,8 +55,10 @@ export interface Lesson {
   id: string;
   title: string;
   titleFr: string;
+  titleLa?: string;
   blurb: string;
   blurbFr: string;
+  blurbLa?: string;
   exercises: Exercise[];
 }
 
@@ -64,8 +69,10 @@ export interface Unit {
   color: string;
   title: string;
   titleFr: string;
+  titleLa?: string;
   desc: string;
   descFr: string;
+  descLa?: string;
   lessons: Lesson[];
 }
 
