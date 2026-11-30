@@ -25,6 +25,10 @@ export interface Progress {
   achievementsSeen?: string[];
   /** lessons finished without a single mistake (perfect-lesson badge) */
   perfectLessons?: number;
+  /** XP earned in the current ISO week — the weekly leaderboard's score */
+  xpWeek?: number;
+  /** week key xpWeek belongs to (e.g. 2026-W46) — null = no XP this week */
+  weekStart?: string | null;
 }
 
 export interface ApiUser {
@@ -62,6 +66,11 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   for (const [k, v] of Object.entries(b.reviews || {})) {
     if (!reviews[k] || reviews[k].due < v.due) reviews[k] = v;
   }
+  // weekly leaderboard bucket: same week -> max; different weeks -> newest wins
+  const weekStart = [a.weekStart, b.weekStart].filter(Boolean).sort().pop() ?? null;
+  const xpWeek = a.weekStart === b.weekStart
+    ? Math.max(a.xpWeek || 0, b.xpWeek || 0)
+    : ((a.weekStart ?? null) === weekStart ? (a.xpWeek || 0) : (b.xpWeek || 0));
   return {
     xp: Math.max(a.xp || 0, b.xp || 0),
     done: { ...(a.done || {}), ...(b.done || {}) },
@@ -74,6 +83,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     lastFreezeWeek: [a.lastFreezeWeek, b.lastFreezeWeek].filter(Boolean).sort().pop() ?? null,
     achievementsSeen: [...new Set([...(a.achievementsSeen || []), ...(b.achievementsSeen || [])])].slice(-200),
     perfectLessons: Math.max(a.perfectLessons || 0, b.perfectLessons || 0),
+    weekStart,
+    xpWeek,
     reviews,
   };
 }
@@ -118,6 +129,10 @@ export async function addXp(n: number): Promise<number> {
   const today = todayStr();
   if (s.today !== today) { s.today = today; s.xpToday = 0; }
   s.xpToday = (s.xpToday || 0) + n;
+  // weekly leaderboard bucket: XP earned inside the current ISO week only
+  const wk = weekKey();
+  if ((s.weekStart ?? null) !== wk) { s.weekStart = wk; s.xpWeek = 0; }
+  s.xpWeek = (s.xpWeek || 0) + n;
   countStreakDay(s); // a day counts toward the streak only when XP was earned
   save(s);
   await putSoon();

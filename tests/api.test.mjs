@@ -124,8 +124,9 @@ const token2 = cookieFrom(r);
 
 r = await call(progress, 'GET', { path: '/api/progress', cookie: `hianlao_session=${token2}` });
 ok(r.status === 200 && r.payload.progress.xp === 80, 'GET progress');
-r = await call(progress, 'PUT', { path: '/api/progress', method: 'PUT', cookie: `hianlao_session=${token2}`, json: { progress: { xp: 120, done: { u1l1: 1, u9l3: 5, evil: 9 }, streak: 4, lastVisit: '2026-11-13' } } });
+r = await call(progress, 'PUT', { path: '/api/progress', method: 'PUT', cookie: `hianlao_session=${token2}`, json: { progress: { xp: 120, done: { u1l1: 1, u9l3: 5, evil: 9 }, streak: 4, lastVisit: '2026-11-13', xpWeek: 15, weekStart: lib.weekKey() } } });
 ok(r.status === 200 && r.payload.progress.xp === 120 && !('evil' in r.payload.progress.done), 'PUT progress sanitizes unknown lesson ids');
+ok(r.payload.progress.xpWeek === 15 && r.payload.progress.weekStart === lib.weekKey(), 'PUT progress keeps the weekly XP bucket');
 r = await call(progress, 'GET', { path: '/api/progress' });
 ok(r.status === 401, 'progress without session -> 401');
 
@@ -141,13 +142,20 @@ r = await call(health, 'GET', { path: '/api/health', headers: { origin: 'https:/
 await register.POST(req('/api/auth/register', { method: 'POST', json: { username: 'champ', password: 'password123' } }));
 {
   const lr = await call(login, 'POST', { path: '/api/auth/login', method: 'POST', json: { username: 'champ', password: 'password123' } });
-  await call(progress, 'PUT', { path: '/api/progress', method: 'PUT', cookie: `hianlao_session=${cookieFrom(lr)}`, json: { progress: { xp: 500, done: {}, streak: 1, lastVisit: '2026-11-13' } } });
+  await call(progress, 'PUT', { path: '/api/progress', method: 'PUT', cookie: `hianlao_session=${cookieFrom(lr)}`, json: { progress: { xp: 500, done: {}, streak: 1, lastVisit: '2026-11-13', xpWeek: 40, weekStart: lib.weekKey() } } });
 }
 r = await call(leaderboard, 'GET', { path: '/api/leaderboard?limit=10' });
 ok(r.payload.entries.length === 2 && r.payload.entries[0].username === 'champ' && r.payload.entries[0].xp === 500, 'leaderboard sorted by xp desc');
 
 r = await call(leaderboard, 'GET', { path: '/api/leaderboard?limit=10&period=week' });
 ok(r.payload.period === 'week' && r.payload.entries.length === 2, 'weekly leaderboard (?period=week) works');
+ok(r.payload.entries[0].username === 'champ' && r.payload.entries[0].xp === 40, 'weekly leaderboard ranks by XP earned this week (champ: 40, not 500)');
+ok(r.payload.entries[1].username === 'tester' && r.payload.entries[1].xp === 15, 'weekly leaderboard: tester shows weekly XP (15, not 120)');
+
+// a stale device must not drag the weekly bucket into an old week
+r = await call(progress, 'PUT', { path: '/api/progress', method: 'PUT', cookie: `hianlao_session=${token2}`, json: { progress: { xp: 205, done: {}, streak: 1, lastVisit: '2026-11-14', xpWeek: 999, weekStart: '2020-W01' } } });
+r = await call(leaderboard, 'GET', { path: '/api/leaderboard?limit=10&period=week' });
+ok(r.payload.entries.find((e) => e.username === 'tester').xp === 15, 'stale weekStart cannot overwrite the current weekly score');
 
 r = await call(progress, 'PUT', { path: '/api/progress', method: 'PUT', cookie: `hianlao_session=${token2}`, json: { progress: { xp: 200, done: {}, streak: 1, lastVisit: '2026-11-14', goal: 50, reviews: { u1l1: { due: 1, iv: 2 }, bogus: { due: 1, iv: 1 } } } } });
 ok(r.status === 200 && r.payload.progress.goal === 50 && r.payload.progress.reviews.u1l1?.iv === 2 && !('bogus' in r.payload.progress.reviews), 'goal + SRS reviews validated on PUT');

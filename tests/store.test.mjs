@@ -66,6 +66,24 @@ const mergedAch = store.mergeProgress(
 check('merge unions announced achievements (unlock fires once across devices)',
   mergedAch.achievementsSeen.length === 3 && mergedAch.achievementsSeen.includes('first-step') && mergedAch.achievementsSeen.includes('xp50'));
 
+// weekly leaderboard bucket: same week -> max, different weeks -> newest wins
+const wk = store.weekKey();
+const sameWeek = store.mergeProgress(
+  { xp: 1, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {}, weekStart: wk, xpWeek: 30 },
+  { xp: 2, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {}, weekStart: wk, xpWeek: 45 },
+);
+check('merge keeps max weekly XP inside the same week', sameWeek.xpWeek === 45 && sameWeek.weekStart === wk);
+const newWeek = store.mergeProgress(
+  { xp: 1, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {}, weekStart: '2020-W01', xpWeek: 999 },
+  { xp: 2, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {}, weekStart: wk, xpWeek: 10 },
+);
+check('merge keeps the newer week\'s XP when the weeks differ', newWeek.weekStart === wk && newWeek.xpWeek === 10);
+const noWeek = store.mergeProgress(
+  { xp: 1, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {}, weekStart: wk, xpWeek: 22 },
+  { xp: 2, done: {}, streak: 1, lastVisit: null, goal: 20, xpToday: 0, today: null, reviews: {} },
+);
+check('merge keeps the weekly bucket against a record with no week', noWeek.weekStart === wk && noWeek.xpWeek === 22);
+
 // perfect 7/7 lesson on a 7-day streak: (7*10 + 15 + 10) * 1.25 = 118.75 -> 119
 const payout = Math.round((7 * store.XP_PER_CORRECT + store.XP_COMPLETION_BONUS + store.XP_PERFECT_BONUS) * store.streakMultiplier(7));
 check('payout math: perfect 7-exercise lesson on a 7-day streak pays 119 XP', payout === 119);
