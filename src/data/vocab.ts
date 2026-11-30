@@ -68,6 +68,26 @@ export const CATEGORIES_FR: Record<string, string> = {
   'proverbs': 'Proverbes & dictons'
 };
 
+// Lao category names — for the LAO UI (chips, count lines, word cards).
+export const CATEGORIES_LA: Record<string, string> = {
+  'greetings': 'ຄຳທັກທາຍ ແລະ ຄຳສຸພາບ',
+  'basics': 'ຄຳພື້ນຖານ',
+  'numbers': 'ຕົວເລກ',
+  'family': 'ຄົນ ແລະ ຄອບຄົວ',
+  'verbs': 'ຄຳກຳ',
+  'adjectives': 'ຄຳຄຸນນະພາບ',
+  'food': 'ອາຫານ ແລະ ເຄື່ອງດື່ມ',
+  'phrases': 'ວາລີໃຊ້ຈິງ',
+  'places': 'ສະຖານທີ່ ແລະ ການເດີນທາງ',
+  'time': 'ເວລາ ແລະ ມື້',
+  'directions': 'ທິດທາງ',
+  'colors': 'ສີ',
+  'travel': 'ການເດີນທາງ ແລະ ສະຖານະການຮີບດ່ວນ',
+  'emotions': 'ຄວາມຮູ້ສຶກ ແລະ ຄວາມເຫັນ',
+  'work': 'ວຽກ ແລະ ແຜນ',
+  'proverbs': 'ສຸພາສິດ ແລະ ຄຳເວົ້າ'
+};
+
 export const VOCAB: VocabEntry[] = [
   // ---- Greetings & politeness ----
   { id: 'hello',      lao: 'ສະບາຍດີ',        romanization: 'sa-bai-dii',          en: 'Hello', fr: "Bonjour", la: 'ຄຳທັກທາຍ', cat: 'greetings', noteFr: "sa-bai (bien) + dii (bon) — la salutation demande littéralement : allez-vous bien ?", note: "sa-bai (well) + dii (good) — the greeting literally asks: are you well?", noteLa: 'ສະບາຍ (ສະບາຍສະພາບ) + ດີ — ຄຳທັກທາຍນີ້ແປຄວາມວ່າ: ເຈົ້າສະບາຍສະພາບດີບໍ?' },

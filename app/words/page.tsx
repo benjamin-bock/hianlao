@@ -7,7 +7,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useT, def, noteOf } from '@/lib/i18n';
 import { getWeakWords } from '@/lib/store';
 import { SpeakButton } from '@/components/SpeakButton';
-import { VOCAB, VOCAB_BY_ID, CATEGORIES, CATEGORIES_FR } from '@/data/vocab.ts';
+import { VOCAB, VOCAB_BY_ID, CATEGORIES, CATEGORIES_FR, CATEGORIES_LA } from '@/data/vocab.ts';
+import type { Lang } from '@/lib/i18n';
 import { CategoryIcon } from '@/components/Icons';
 import { Flame, Target, Zap } from 'lucide-react';
 import type { VocabEntry } from '@/data/types';
@@ -25,7 +26,7 @@ export default function WordsPage() {
   const list = useMemo(() => VOCAB.filter((v) => matches(v, activeCat, query)), [activeCat, query]);
   const base = list.length === 1 ? t('words_count_one') : t('words_count_many');
   let countLine = base.replace('{x}', String(list.length));
-  if (activeCat !== 'all') countLine += t('words_in').replace('{y}', CATEGORIES[activeCat] || activeCat);
+  if (activeCat !== 'all') countLine += t('words_in').replace('{y}', catLabel(activeCat, lang));
   if (query) countLine += t('words_matching').replace('{y}', query);
 
   return (
@@ -76,7 +77,7 @@ export default function WordsPage() {
         {Object.entries(CATEGORIES).map(([k, label]) => (
           <Chip
             key={k}
-            label={lang === 'fr' ? (CATEGORIES_FR[k] || label) : label}
+            label={catLabel(k, lang)}
             active={activeCat === k}
             onClick={() => setActiveCat(k)}
           />
@@ -92,18 +93,24 @@ export default function WordsPage() {
   );
 }
 
+// Category label in the current UI language (English fallback).
+function catLabel(cat: string, lang: Lang): string {
+  const table = lang === 'fr' ? CATEGORIES_FR : lang === 'la' ? CATEGORIES_LA : CATEGORIES;
+  return table[cat] || CATEGORIES[cat] || cat;
+}
+
 function matches(v: VocabEntry, activeCat: string, query: string): boolean {
   if (activeCat !== 'all' && v.cat !== activeCat) return false;
   if (!query) return true;
   const q = query.toLowerCase().trim();
-  return v.lao.includes(query.trim()) || v.romanization.toLowerCase().includes(q) || v.en.toLowerCase().includes(q) || (v.fr || '').toLowerCase().includes(q);
+  return v.lao.includes(query.trim()) || v.romanization.toLowerCase().includes(q) || v.en.toLowerCase().includes(q) || (v.fr || '').toLowerCase().includes(q) || (v.la || '').includes(query.trim());
 }
 
 function Chip({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return <button className={`chip${active ? ' active' : ''}`} onClick={onClick}>{label}</button>;
 }
 
-function WordCard({ v, lang }: { v: VocabEntry; lang: string }) {
+function WordCard({ v, lang }: { v: VocabEntry; lang: Lang }) {
   return (
     <div className="word-card card">
       <div className="word-card-top">
@@ -115,7 +122,7 @@ function WordCard({ v, lang }: { v: VocabEntry; lang: string }) {
         <SpeakButton item={v} />
       </div>
       {v.note ? <div className="word-note">{noteOf(v)}</div> : null}
-      <div className="word-cat"><CategoryIcon id={v.cat} /> {lang === 'fr' ? (CATEGORIES_FR[v.cat] || v.cat) : (CATEGORIES[v.cat] || v.cat)}</div>
+      <div className="word-cat"><CategoryIcon id={v.cat} /> {catLabel(v.cat, lang)}</div>
     </div>
   );
 }
