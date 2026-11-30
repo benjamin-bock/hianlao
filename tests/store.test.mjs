@@ -39,6 +39,6 @@ check('merge keeps max XP', merged.xp === 150);
 check('merge unions done lessons', merged.done.a === 1 && merged.done.b === 2);
 check('merge keeps max streak', merged.streak === 3);
 check('merge keeps the goal in range (b.goal=999 rejected)', merged.goal === 20);
-check('merge keeps the earliest review due date', merged.reviews.r1.due === 5);
+check('merge keeps the latest review due date (review done on any device counts)', merged.reviews.r1.due === 9);
 
 console.log(`\nSTORE TESTS PASSED ✔ (${passed} assertions)`);
