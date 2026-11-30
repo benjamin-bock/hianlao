@@ -89,6 +89,7 @@ ok(existsSync(join(root, 'public/manifest.webmanifest')), 'public/manifest.webma
 ok(existsSync(join(root, 'public/robots.txt')), 'public/robots.txt exists');
 ok(existsSync(join(root, 'public/sitemap.xml')), 'public/sitemap.xml exists');
 ok(existsSync(join(root, 'public/img/icon-512.png')), 'app icon exists');
+ok(existsSync(join(root, 'public/img/hero-lao.svg')), 'custom Lao hero art exists');
 ok(existsSync(join(root, 'app/globals.css')), 'globals.css (design system) exists');
 ok(VOCAB.length >= 200, `${VOCAB.length} dictionary entries (>=200)`);
 
