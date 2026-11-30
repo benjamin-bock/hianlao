@@ -47,7 +47,7 @@ export default function Home() {
         </div>
         <div className="hero-art">
           <div className="illu-frame">
-            <img src="/img/illu/online-learning.svg" alt="Illustration of learning Lao online" />
+            <img src="/img/illu/flight.svg" alt="Illustration of a paper plane soaring above the clouds" />
           </div>
           <div className="hero-word-card card">
             <div className="word-lao lao">ສະບາຍດີ</div>
