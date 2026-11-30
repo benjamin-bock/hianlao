@@ -23,6 +23,8 @@ export interface Progress {
   lastFreezeWeek?: string | null;
   /** achievement ids already announced to the learner (unlocks fire once). */
   achievementsSeen?: string[];
+  /** lessons finished without a single mistake (perfect-lesson badge) */
+  perfectLessons?: number;
 }
 
 export interface ApiUser {
@@ -71,6 +73,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     // a freeze consumed on any device this week is consumed everywhere
     lastFreezeWeek: [a.lastFreezeWeek, b.lastFreezeWeek].filter(Boolean).sort().pop() ?? null,
     achievementsSeen: [...new Set([...(a.achievementsSeen || []), ...(b.achievementsSeen || [])])].slice(-200),
+    perfectLessons: Math.max(a.perfectLessons || 0, b.perfectLessons || 0),
     reviews,
   };
 }
@@ -300,6 +303,14 @@ export function markAchievementsSeen(ids: string[]): void {
   const s = load();
   const seen = new Set([...(s.achievementsSeen || []), ...ids]);
   s.achievementsSeen = [...seen].slice(-200);
+  save(s);
+  putSoon();
+}
+
+/** A lesson finished with zero mistakes — feeds the perfect-lesson badge. */
+export function markPerfectLesson() {
+  const s = load();
+  s.perfectLessons = (s.perfectLessons || 0) + 1;
   save(s);
   putSoon();
 }

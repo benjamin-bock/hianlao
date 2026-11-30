@@ -626,6 +626,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .badge-icon svg { width: 22px; height: 22px; }
 .word-cat svg, .chip svg { width: .95em; height: .95em; vertical-align: -.12em; }
 .badge-card p { margin: 0; font-size: .85rem; color: var(--muted); }
+.badge-progress { margin-top: .25rem !important; font-weight: 700; color: var(--gold); }
 .summary-badges { margin-top: 1.5rem; text-align: left; }
 .summary-badges h3 { text-align: center; }
 

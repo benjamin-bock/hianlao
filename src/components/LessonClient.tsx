@@ -12,7 +12,7 @@ import { useT } from '@/lib/i18n';
 import {
   addXp, markDone, getState, scheduleReview, scheduleWeakReview,
   getWeakWords, addWeakWord, relieveWeakWord,
-  streakMultiplier, streakAfterXpToday, XP_COMPLETION_BONUS, XP_PERFECT_BONUS,
+  streakMultiplier, streakAfterXpToday, XP_COMPLETION_BONUS, XP_PERFECT_BONUS, markPerfectLesson,
 } from '@/lib/store';
 import { unlockedAchievements } from '@/lib/achievements';
 import { sfx, buzz, shake, pop, pulse, xpFly, confettiBurst } from '@/lib/fx';
@@ -133,6 +133,7 @@ export default function LessonClient() {
         .then(() => pingStats())
         .catch(() => pingStats());
       if (!isWeak) {
+        if (state.missed.length === 0) markPerfectLesson();
         markDone(activeLesson.id);
         scheduleReview(activeLesson.id);
         if (state.missed.length) scheduleWeakReview(activeLesson.id);

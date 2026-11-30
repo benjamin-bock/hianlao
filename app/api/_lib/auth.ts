@@ -28,6 +28,8 @@ export interface ServerProgress {
   lastFreezeWeek: string | null;
   /** achievement ids already announced (unlock toasts fire once, across devices) */
   achievementsSeen: string[];
+  /** lessons finished without a single mistake */
+  perfectLessons: number;
 }
 
 export const DEFAULT_GOAL = 20;
@@ -91,7 +93,7 @@ export async function destroySession(token: string | undefined): Promise<void> {
   if (token) await kv('DEL', `session:${token}`);
 }
 
-const EMPTY: ServerProgress = { xp: 0, done: {}, streak: 0, lastVisit: null, goal: DEFAULT_GOAL, reviews: {}, lastFreezeWeek: null, achievementsSeen: [] };
+const EMPTY: ServerProgress = { xp: 0, done: {}, streak: 0, lastVisit: null, goal: DEFAULT_GOAL, reviews: {}, lastFreezeWeek: null, achievementsSeen: [], perfectLessons: 0 };
 
 export function validateProgress(p: unknown): ServerProgress {
   if (!p || typeof p !== 'object') return { ...EMPTY };
@@ -100,6 +102,7 @@ export function validateProgress(p: unknown): ServerProgress {
   const streak = Number.isInteger(o.streak) && (o.streak as number) >= 0 && (o.streak as number) <= 3650 ? (o.streak as number) : 0;
   const lastVisit = typeof o.lastVisit === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.lastVisit) ? o.lastVisit : null;
   const lastFreezeWeek = typeof o.lastFreezeWeek === 'string' && /^\d{4}-W\d{2}$/.test(o.lastFreezeWeek) ? o.lastFreezeWeek : null;
+  const perfectLessons = Number.isInteger(o.perfectLessons) && (o.perfectLessons as number) >= 0 && (o.perfectLessons as number) <= 10000 ? (o.perfectLessons as number) : 0;
   const achievementsSeen: string[] = [];
   if (Array.isArray(o.achievementsSeen)) {
     for (const id of o.achievementsSeen) {
@@ -124,7 +127,7 @@ export function validateProgress(p: unknown): ServerProgress {
       }
     }
   }
-  return { xp, done, streak, lastVisit, lastFreezeWeek, achievementsSeen, goal, reviews };
+  return { xp, done, streak, lastVisit, lastFreezeWeek, achievementsSeen, perfectLessons, goal, reviews };
 }
 
 export function mergeProgress(a: unknown, b: unknown): ServerProgress {
@@ -142,6 +145,7 @@ export function mergeProgress(a: unknown, b: unknown): ServerProgress {
     // a freeze consumed on any device this week is consumed everywhere
     lastFreezeWeek: [x.lastFreezeWeek, y.lastFreezeWeek].filter(Boolean).sort().pop() || null,
     achievementsSeen: [...new Set([...x.achievementsSeen, ...y.achievementsSeen])].slice(-200),
+    perfectLessons: Math.max(x.perfectLessons, y.perfectLessons),
     goal: y.goal || x.goal,
     reviews,
   };
