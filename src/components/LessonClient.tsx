@@ -167,10 +167,19 @@ export default function LessonClient() {
     if (ok) {
       if (wid && (isWeak || s.practiceMode)) relieveWeakWord(wid);
       const nc = s.combo + 1;
-      if (nc === 3 || nc === 5 || nc === 8 || nc === 12 || nc === 16) {
+      // escalating milestones: gentle pops early, bigger celebration later
+      if (nc === 3 || nc === 5) {
         sfx('combo');
         buzz([12, 40, 12]);
         xpFly(`×${nc} ${t('combo_word')}`, window.innerWidth / 2, Math.max(window.innerHeight * 0.2, 90));
+      } else if (nc === 8 || nc === 16) {
+        sfx('combo');
+        buzz([12, 50, 12, 50, 12]);
+        xpFly(`×${nc} ${t('combo_word')} 🔥`, window.innerWidth / 2, Math.max(window.innerHeight * 0.2, 90), 'big');
+      } else if (nc === 12) {
+        sfx('levelup');
+        buzz([12, 60, 12, 60, 12, 60, 12]);
+        xpFly(`×${nc} ${t('combo_word')} ⚡`, window.innerWidth / 2, Math.max(window.innerHeight * 0.22, 110), 'huge');
       }
     } else if (wid && !s.practiceMode) {
       addWeakWord(wid);
@@ -361,7 +370,11 @@ export default function LessonClient() {
       <div className="lesson-topbar">
         <Link className="icon-btn" href="/learn" aria-label="Exit lesson"><X /></Link>
         <div className="progress"><div className={`progress-fill${progressPct >= 100 ? ' done' : ''}`} style={{ width: `${progressPct}%` }} /></div>
-        <span className="combo" ref={comboRef} style={{ display: state.combo >= 2 ? '' : 'none' }}><Flame /> ×{state.combo}</span>
+        <span
+          ref={comboRef}
+          className={`combo${state.combo >= 12 ? ' huge' : state.combo >= 8 ? ' big' : ''}`}
+          style={{ display: state.combo >= 2 ? '' : 'none' }}
+        ><Flame /> ×{state.combo}</span>
         <span className="hearts" aria-label="Hearts">
           {Array.from({ length: 5 }, (_, i) => (
             <Heart key={i} className={i < state.hearts ? 'heart-full' : 'heart-empty'} strokeWidth={2} />

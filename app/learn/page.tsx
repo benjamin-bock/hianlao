@@ -129,16 +129,17 @@ export default function LearnPage() {
             </div>
           </div>
           <div className="lessons-path">
-            {unit.lessons.map((l) => {
+            {unit.lessons.map((l, li) => {
               const globalIndex = allLessons.findIndex((x) => x.id === l.id);
               const done = !!doneMap[l.id];
               const unlocked = isUnlocked(globalIndex, doneMap);
+              const isNext = !done && unlocked && next && next.id === l.id;
               return (
                 <Link
                   key={l.id}
-                  className={`lesson-node${done ? ' done' : ''}${unlocked ? '' : ' locked'}`}
+                  className={`lesson-node${done ? ' done' : ''}${isNext ? ' next' : ''}${unlocked ? '' : ' locked'}`}
                   href={unlocked ? `/lesson?id=${l.id}` : '#'}
-                  style={{ ['--unit-color' as string]: unit.color }}
+                  style={{ ['--unit-color' as string]: unit.color, ['--i' as string]: String(li) }}
                   aria-disabled={unlocked ? 'false' : 'true'}
                   {...(unlocked ? {} : { 'data-sfx-off': true })}
                   onClick={(e) => { if (!unlocked) onLockedTap(e, l.id); }}

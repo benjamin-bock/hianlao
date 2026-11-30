@@ -162,10 +162,11 @@ export function tweenNumber(node: HTMLElement | null, from: number, to: number, 
   requestAnimationFrame(step);
 }
 
-export function xpFly(text: string, x: number, y: number) {
+/** Floating "+10 XP"-style label; bigger tiers for combo milestones. */
+export function xpFly(text: string, x: number, y: number, size: 'sm' | 'big' | 'huge' = 'sm') {
   if (reducedMotion()) return;
   const s = document.createElement('span');
-  s.className = 'xp-fly';
+  s.className = `xp-fly${size !== 'sm' ? ` xp-fly-${size}` : ''}`;
   s.textContent = text;
   s.style.left = `${Math.round(x)}px`;
   s.style.top = `${Math.round(y)}px`;

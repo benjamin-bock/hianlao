@@ -260,6 +260,14 @@ body { -webkit-tap-highlight-color: transparent; }
 }
 .lesson-node.done .lesson-circle { background: var(--green); }
 .lesson-node.locked .lesson-circle { background: #b9b3a4; box-shadow: none; }
+/* path juice: completed nodes bounce in (staggered per node), the next one idles */
+.lesson-node.done .lesson-circle {
+  animation: hl-node-bounce .55s cubic-bezier(.2, 1.6, .4, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.lesson-node.next .lesson-circle { animation: hl-idle 1.9s ease-in-out infinite; }
+@keyframes hl-node-bounce { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.14); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes hl-idle { 0%, 100% { transform: scale(1); box-shadow: 0 3px 0 rgba(0,0,0,.15); } 50% { transform: scale(1.09); box-shadow: 0 3px 0 rgba(0,0,0,.15), 0 0 16px var(--unit-color); } }
 .lesson-meta strong { display: block; font-weight: 800; }
 .lesson-meta span { display: block; color: var(--muted); font-size: .85rem; }
 .sticky-cta { position: sticky; bottom: 1rem; text-align: center; margin-top: 2rem; }
@@ -293,6 +301,12 @@ body { -webkit-tap-highlight-color: transparent; }
 .progress-fill { height: 100%; width: 0; background: var(--green); border-radius: 999px; transition: width .3s ease; }
 .hearts { font-size: 1.05rem; white-space: nowrap; }
 .combo { font-weight: 800; color: #ff7a00; white-space: nowrap; }
+.combo.big { font-size: 1.2em; color: #ff5a00; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.combo.huge { font-size: 1.45em; color: #ff4200; text-shadow: 0 0 14px rgba(255, 122, 0, .6); }
+.combo.big svg, .combo.huge svg { animation: hl-pulse 1.1s ease-in-out infinite; }
+/* escalating combo floaters */
+.xp-fly-big { font-size: 1.5rem; color: #ff7a00; text-shadow: 0 2px 0 rgba(255,255,255,.7), 0 0 18px rgba(255, 122, 0, .5); }
+.xp-fly-huge { font-size: 1.95rem; color: #ff4200; text-shadow: 0 2px 0 rgba(255,255,255,.7), 0 0 26px rgba(255, 66, 0, .65); }
 .lesson-stage { max-width: 720px; margin: 0 auto; }
 .exercise-head h2 { font-size: 1.5rem; }
 .context-card { margin-bottom: 1.25rem; border-left: 4px solid var(--green); }
@@ -518,6 +532,7 @@ td .lao { font-size: 1.15rem; color: var(--lao-text); }
 }
 @media (prefers-reduced-motion: reduce) {
   .shake, .pop, .pulse, .bump, .xp-fly, .confetti, .feedback, .ripple, .burst, .xp-row { animation: none !important; }
+  .lesson-node.done .lesson-circle, .lesson-node.next .lesson-circle, .combo.big svg, .combo.huge svg { animation: none !important; }
   .xp-row { opacity: 1; }
   .trace-guide-line, .trace-guide-start, .trace-guide-start-ring, .trace-guide-tracer, .trace-dot.cur { animation: none !important; }
   .trace-guide-tracer { display: none !important; }
