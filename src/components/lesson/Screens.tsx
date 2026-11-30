@@ -122,7 +122,7 @@ function XpBreakdownCard({ bd }: { bd: XpBreakdown }) {
   );
 }
 
-export function SummaryScreen({ icon, laoHtml, body, stats, nextId, missedCount, lessonHref, showReplay, badges, breakdown, onStartPractice }: {
+export function SummaryScreen({ icon, laoHtml, body, stats, nextId, missedCount, lessonHref, showReplay, badges, breakdown, perfect, onStartPractice }: {
   icon: string;
   laoHtml?: string;
   body: string;
@@ -132,6 +132,7 @@ export function SummaryScreen({ icon, laoHtml, body, stats, nextId, missedCount,
   lessonHref: string;
   showReplay: boolean;
   breakdown: XpBreakdown | null;
+  perfect?: boolean;
   badges: Badge[];
   onStartPractice: () => void;
 }) {
@@ -140,9 +141,9 @@ export function SummaryScreen({ icon, laoHtml, body, stats, nextId, missedCount,
   useEffect(() => { pop(iconRef.current); }, []);
   return (
     <div className="lesson-stage fx-stage">
-      <div className="summary card">
+      <div className={`summary card${perfect ? ' perfect' : ''}`}>
         <div className="summary-icon" ref={iconRef}>{icon === '🏆' ? <Trophy /> : <ShieldCheck />}</div>
-        <h1>{t('done_title')}</h1>
+        <h1>{perfect ? t('perfect_title') : t('done_title')}</h1>
         {laoHtml ? <p className="summary-lao" dangerouslySetInnerHTML={{ __html: laoHtml }} /> : null}
         <p>{body}</p>
         <div className="summary-stats">

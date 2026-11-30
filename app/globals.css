@@ -397,6 +397,8 @@ body.in-lesson #header, body.in-lesson #footer { display: none; }
 .speak-status { text-align: center; min-height: 1.4em; }
 
 .summary { text-align: center; padding: 2.5rem 1.5rem; }
+.summary.perfect { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 200, 0, .2), var(--shadow); }
+.summary.perfect .summary-icon { background: linear-gradient(145deg, #ffd84d, #ffb300); box-shadow: 0 4px 0 #c77700, 0 0 26px rgba(255, 200, 0, .55); }
 .summary-icon {
   width: 88px; height: 88px; margin: 0 auto .9rem; border-radius: 26px;
   display: grid; place-items: center; color: #fff;

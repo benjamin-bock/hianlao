@@ -138,8 +138,14 @@ export default function LessonClient() {
         scheduleReview(activeLesson.id);
         if (state.missed.length) scheduleWeakReview(activeLesson.id);
       }
-      sfx('fanfare');
-      confettiBurst();
+      if (state.missed.length === 0 && !isWeak) {
+        // flawless run: the big celebration
+        sfx('levelup');
+        confettiBurst(160);
+      } else {
+        sfx('fanfare');
+        confettiBurst();
+      }
     } else if (state.phase === 'practice-done') {
       addXp(state.practiceXp);
       sfx('fanfare');
@@ -334,6 +340,7 @@ export default function LessonClient() {
         lessonHref={`/lesson?id=${activeLesson.id}`}
         showReplay={isSummary}
         breakdown={isSummary ? state.summary : null}
+        perfect={isSummary && state.missed.length === 0 && !isWeak}
         badges={isSummary ? (unlockedAchievements() as Array<{ id: string; icon: string; name: string; desc: string }>) : []}
         onStartPractice={startPractice}
       />
