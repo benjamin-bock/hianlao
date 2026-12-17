@@ -43,8 +43,8 @@ function Converter() {
         </div>
         <button
           className="icon-btn speak-btn num-play"
-          title="Listen"
-          aria-label="Listen"
+          title={t('title_play_audio')}
+          aria-label={t('title_play_audio')}
           onClick={() => { void speak(words || LAO_UNITS[0]); }}
         >
           <Play size={18} />
@@ -156,7 +156,7 @@ function NumQuiz() {
       <div className="big-word card tone-quiz-word">
         <div className="num-value lao num-quiz-value">{toLaoDigitsGrouped(q)}</div>
         <div className="word-romanization lao num-quiz-words">{toLaoWords(q)}</div>
-        <button className="icon-btn speak-btn" title="Listen" aria-label="Listen" onClick={() => { void speak(toLaoWords(q)); }}>
+        <button className="icon-btn speak-btn" title={t('title_play_audio')} aria-label={t('title_play_audio')} onClick={() => { void speak(toLaoWords(q)); }}>
           <Play size={18} />
         </button>
       </div>

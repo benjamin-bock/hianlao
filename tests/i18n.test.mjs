@@ -38,6 +38,13 @@ check('def en resolves the English meaning', def(word) === 'Hello');
 check('noteOf en resolves the English note', noteOf(noted) === noted.note);
 check('t() returns the EN dict value', t('done_title') === 'Lesson complete!');
 
+setLang('fr');
+check('t() accepts an explicit locale without changing the active one', t('done_title', 'en') === 'Lesson complete!' && t('done_title') === 'Leçon terminée !');
+check('pf() accepts an explicit locale', pf(lesson, 'title', 'en') === 'Hello & goodbye' && pf(lesson, 'title', 'fr') === 'Bonjour et au revoir');
+check('def() accepts an explicit locale', def(word, 'en') === 'Hello' && def(word, 'fr') === 'Bonjour');
+check('noteOf() accepts an explicit locale', noteOf(noted, 'en') === noted.note && noteOf(noted, 'fr') === noted.noteFr);
+setLang('en');
+
 // Every UI string must exist in all three languages — no missing FR/LAO keys.
 const enKeys = Object.keys(DICT.en);
 const missingFr = enKeys.filter((k) => !(k in DICT.fr));

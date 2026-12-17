@@ -50,12 +50,12 @@ export default function WordsPage() {
                     <div>
                       <div className="word-lao lao">{v.lao}</div>
                       <div className="word-romanization">{v.romanization}</div>
-                      <div className="word-en">{def(v)}</div>
+                      <div className="word-en">{def(v, lang)}</div>
                     </div>
                     <SpeakButton item={v} />
                   </div>
                   <div className="weak-count"><Flame size={12} style={{ verticalAlign: '-.1em' }} /> ×{w.n}</div>
-                  {v.note ? <div className="word-note">{noteOf(v)}</div> : null}
+                  {v.note ? <div className="word-note">{noteOf(v, lang)}</div> : null}
                 </div>
               );
             })}
@@ -117,11 +117,11 @@ function WordCard({ v, lang }: { v: VocabEntry; lang: Lang }) {
         <div>
           <div className="word-lao lao">{v.lao}</div>
           <div className="word-romanization">{v.romanization}</div>
-          <div className="word-en">{def(v)}</div>
+          <div className="word-en">{def(v, lang)}</div>
         </div>
         <SpeakButton item={v} />
       </div>
-      {v.note ? <div className="word-note">{noteOf(v)}</div> : null}
+      {v.note ? <div className="word-note">{noteOf(v, lang)}</div> : null}
       <div className="word-cat"><CategoryIcon id={v.cat} /> {catLabel(v.cat, lang)}</div>
     </div>
   );
