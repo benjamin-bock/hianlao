@@ -16,7 +16,7 @@ import { CULTURE } from '@/data/culture.ts';
 import { FAQ } from '@/data/faq.ts';
 
 export default function Home() {
-  const { t, lang } = useT();
+  const { t, lang, pf, def } = useT();
   const fr = lang === 'fr';
   // Client-only bits (localStorage progress) render values after hydration.
   const [started, setStarted] = useState(false);
@@ -52,7 +52,7 @@ export default function Home() {
           <div className="hero-word-card card">
             <div className="word-lao lao">ສະບາຍດີ</div>
             <div className="word-tr">sa-bai-dii</div>
-            <div className="word-en">Hello</div>
+            <div className="word-en">{def(VOCAB_BY_ID.hello) || 'Hello'}</div>
             {VOCAB_BY_ID.hello ? <SpeakButton item={VOCAB_BY_ID.hello} /> : null}
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function Home() {
           {UNITS.map((u) => (
             <Link key={u.id} className="unit-chip" href="/learn" style={{ ['--unit-color' as string]: u.color }}>
               <span className="unit-icon"><UnitIcon id={u.id} /></span>
-              <span className="unit-title">{u.num}. {u.title}</span>
+              <span className="unit-title">{u.num}. {pf(u, 'title')}</span>
             </Link>
           ))}
         </div>
@@ -90,7 +90,7 @@ export default function Home() {
       </section>
 
       <section className="faq-section">
-        <h2>{fr ? 'Questions fréquentes' : 'Frequently asked questions'}</h2>
+        <h2>{t('faq_title')}</h2>
         <div className="faq-list">
           {FAQ.map((f, i) => (
             <details key={i} className="faq-item card" {...(i === 0 ? { open: true } : {})}>

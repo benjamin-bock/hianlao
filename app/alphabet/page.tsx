@@ -461,7 +461,7 @@ function ShowcaseCard({ gid, n, letter, note }: { gid: string; n: number; letter
       {note ? <p className="alpha-note">{note}</p> : null}
       <button
         className="icon-btn speak-btn intro-speak"
-        title="Listen" aria-label="Listen"
+        title={t('title_play_audio')} aria-label={t('title_play_audio')}
         onClick={() => speakAlpha(gid, n, letter)}
       ><Volume2 /></button>
     </div>
@@ -515,7 +515,7 @@ function Drill({ current, queue, totalQ, picked, mixed, label, onAnswer, onNext 
           <div className="alpha-glyph-lg lao">{letter.lao}</div>
           <button
             className="icon-btn speak-btn"
-            title="Listen" aria-label="Listen"
+            title={t('title_play_audio')} aria-label={t('title_play_audio')}
             onClick={() => speakAlpha(def.gid, def.n, letter)}
           ><Volume2 /></button>
         </div>

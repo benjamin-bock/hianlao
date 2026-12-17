@@ -142,6 +142,13 @@ const dict: Record<Lang, Record<string, string>> = {
     speak_said_loud: 'I said it out loud ✔', speak_hint: 'Speaking practice',
     fb_ok_variants: 'Awesome!|Correct!|ແຊບ! (Sep — tasty! The best Lao compliment)|Well done!', fb_bad: 'Not quite', fb_correct_answer: 'Correct answer: <b>{x}</b>', fb_praise: "Keep it up!|You're on fire 🔥",
     see_result: 'SEE RESULT',
+    footer_tagline: 'Free & open-source Lao learning for the diaspora, everywhere',
+    footer_everyone: '— for everyone.',
+    footer_mit: 'MIT licensed', footer_words: 'words', footer_lessons: 'lessons', footer_grammar_guides: 'grammar guides',
+    footer_made: 'made with', footer_for: 'for', footer_worldwide: 'worldwide',
+    title_xp: 'XP earned', title_streak: 'Daily streak', title_theme: 'Toggle dark theme', title_account: 'Account & progress sync',
+    label_language: 'Language', label_main_menu: 'Main menu', label_exit_lesson: 'Exit lesson', label_hearts: 'Hearts',
+    label_pitch_contour: 'Pitch contour', faq_title: 'Frequently asked questions',
   },
   fr: {
     tap_answer: 'Touche ta réponse',
@@ -273,6 +280,13 @@ const dict: Record<Lang, Record<string, string>> = {
     speak_said_loud: 'Je l’ai dit à voix haute ✔', speak_hint: 'Entraînement à la prononciation',
     fb_ok_variants: 'Génial !|C’est exact !|ແຊບ ! (Sep — « délicieux » ! Le plus beau compliment lao)|Bravo !', fb_bad: 'Pas tout à fait…', fb_correct_answer: 'La bonne réponse : <b>{x}</b>', fb_praise: 'Continue comme ça !|Tu cartonnes 🔥',
     see_result: 'VOIR LE RÉSULTAT',
+    footer_tagline: 'Apprendre le lao, gratuit et open-source, pour la diaspora, partout',
+    footer_everyone: '— pour tout le monde.',
+    footer_mit: 'Sous licence MIT', footer_words: 'mots', footer_lessons: 'leçons', footer_grammar_guides: 'guides de grammaire',
+    footer_made: 'fait avec', footer_for: 'pour', footer_worldwide: 'partout dans le monde',
+    title_xp: 'XP gagnés', title_streak: 'Série du jour', title_theme: 'Basculer le thème sombre', title_account: 'Compte et synchronisation de la progression',
+    label_language: 'Langue', label_main_menu: 'Menu principal', label_exit_lesson: 'Quitter la leçon', label_hearts: 'Vies',
+    label_pitch_contour: 'Courbe de hauteur', faq_title: 'Questions fréquentes',
   },
   la: {
     tap_answer: 'ເລືອກຄຳຕອບ',
@@ -404,6 +418,13 @@ const dict: Record<Lang, Record<string, string>> = {
     speak_said_loud: 'ຂ້ອຍພູດອອກສຽງແລ້ວ ✔', speak_hint: 'ຝຶກເວົ້າ',
     fb_ok_variants: 'ເກ່ງຫຼາຍ!|ຖືກຕ້ອງ!|ແຊບ! — ຄຳຊົມເພີຍລາວທີ່ດີທີ່ສຸດ|ເຮັດໄດ້ດີ!', fb_bad: 'ຍັງບໍ່ທັນຖືກ…', fb_correct_answer: 'ຄຳຕອບທີ່ຖືກ: <b>{x}</b>', fb_praise: 'ຕໍ່ໄປແບບນີ້ເລີຍ!|ເຮັດໄດ້ດີຫຼາຍ 🔥',
     see_result: 'ເບິ່ງຜົນລັບ',
+    footer_tagline: 'ຮຽນພາສາລາວຟຣີ ແລະ ເປີດແຫຼ່ງລະຫັດ ສຳລັບຊາວລາວທົ່ວໂລກ',
+    footer_everyone: '— ສຳລັບທຸກຄົນ.',
+    footer_mit: 'ພາຍໃຕ້ MIT', footer_words: 'ຄຳສັບ', footer_lessons: 'ບົດຮຽນ', footer_grammar_guides: 'ບົດໄວຍາກອນ',
+    footer_made: 'ສ້າງດ້ວຍ', footer_for: 'ເພື່ອ', footer_worldwide: 'ທົ່ວໂລກ',
+    title_xp: 'XP ທີ່ໄດ້ຮັບ', title_streak: 'ວັນຝຶກຕໍ່ເນື່ອງ', title_theme: 'ເປີດ/ປິດພື້ນຫຼັງສີເຂັ້ມ', title_account: 'ບັນຊີ ແລະ ການຊິງຄວາມຄືບໜ້າ',
+    label_language: 'ພາສາ', label_main_menu: 'ເມນູຫຼັກ', label_exit_lesson: 'ອອກຈາກບົດຮຽນ', label_hearts: 'ຫົວໃຈ',
+    label_pitch_contour: 'ເສັ້ນລະດັບສຽງ', faq_title: 'ຄຳຖາມ ແລະ ຄຳຕອບ',
   },
 };
 // Exposed for the parity test: every EN key must exist in FR and LAO too.
@@ -446,8 +467,8 @@ export function setLang(l: Lang) {
   emit();
 }
 
-export function t(key: string): string {
-  return (dict[lang] && dict[lang][key]) ?? dict.en[key] ?? key;
+export function t(key: string, language: Lang = lang): string {
+  return (dict[language] && dict[language][key]) ?? dict.en[key] ?? key;
 }
 
 /** "a|b|c" -> random variant, stable within give-up loops. */
@@ -459,10 +480,10 @@ export function pickVariant(list: string): string {
 // Localized data accessors (French/Lao mirrors live beside the English fields
 // as *Fr / *La). pf(obj, 'title') -> obj.titleFr in French mode,
 // obj.titleLa in Lao mode, else obj.title (English fallback).
-export function pf(obj: unknown, field: string): string | undefined {
+export function pf(obj: unknown, field: string, language: Lang = lang): string | undefined {
   if (obj == null) return undefined;
   const rec = obj as Record<string, unknown>;
-  const suffix = lang === 'fr' ? 'Fr' : lang === 'la' ? 'La' : '';
+  const suffix = language === 'fr' ? 'Fr' : language === 'la' ? 'La' : '';
   if (suffix) {
     const v = rec[field + suffix];
     if (v != null) return v as string;
@@ -472,18 +493,18 @@ export function pf(obj: unknown, field: string): string | undefined {
 
 // def(w) -> meaning of a vocab entry in the current language (falls back to en
 // when the localized meaning is empty).
-export function def(w: { en: string; fr?: string; la?: string } | undefined | null): string | undefined {
+export function def(w: { en: string; fr?: string; la?: string } | undefined | null, language: Lang = lang): string | undefined {
   if (!w) return undefined;
-  if (lang === 'fr' && w.fr != null) return w.fr;
-  if (lang === 'la' && w.la != null) return w.la;
+  if (language === 'fr' && w.fr != null) return w.fr;
+  if (language === 'la' && w.la != null) return w.la;
   return w.en;
 }
 
 // noteOf(w) -> the word's note in the current language.
-export function noteOf(w: { note?: string; noteFr?: string; noteLa?: string } | undefined | null): string | undefined {
+export function noteOf(w: { note?: string; noteFr?: string; noteLa?: string } | undefined | null, language: Lang = lang): string | undefined {
   if (!w) return undefined;
-  if (lang === 'fr' && w.noteFr != null) return w.noteFr;
-  if (lang === 'la' && w.noteLa != null) return w.noteLa;
+  if (language === 'fr' && w.noteFr != null) return w.noteFr;
+  if (language === 'la' && w.noteLa != null) return w.noteLa;
   return w.note;
 }
 
@@ -498,12 +519,12 @@ export function useT() {
   const current = useI18n();
   return {
     lang: current,
-    t: (key: string, vars?: I18nVars) => interpolate(t(key), vars),
-    tRaw: t,
+    t: (key: string, vars?: I18nVars) => interpolate(t(key, current), vars),
+    tRaw: (key: string) => t(key, current),
     pickVariant,
-    pf,
-    def,
-    noteOf,
+    pf: (obj: unknown, field: string) => pf(obj, field, current),
+    def: (w: { en: string; fr?: string; la?: string } | undefined | null) => def(w, current),
+    noteOf: (w: { note?: string; noteFr?: string; noteLa?: string } | undefined | null) => noteOf(w, current),
     setLang,
     langs: LANGS,
   };

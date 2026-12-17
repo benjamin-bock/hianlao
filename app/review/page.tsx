@@ -336,7 +336,7 @@ export default function ReviewPage() {
         <div className="big-word card drill-card">
           <div className="alpha-glyph-lg lao">{current.w.lao}</div>
           <div className="word-romanization">{current.w.romanization}</div>
-          <button className="icon-btn speak-btn" title="Listen" aria-label="Listen" onClick={() => { void speakItem(current.w); }}><Volume2 /></button>
+          <button className="icon-btn speak-btn" title={t('title_play_audio')} aria-label={t('title_play_audio')} onClick={() => { void speakItem(current.w); }}><Volume2 /></button>
         </div>
       ) : (
         <div className="big-word card drill-card">

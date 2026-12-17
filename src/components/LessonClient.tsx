@@ -368,14 +368,14 @@ export default function LessonClient() {
   return (
     <>
       <div className="lesson-topbar">
-        <Link className="icon-btn" href="/learn" aria-label="Exit lesson"><X /></Link>
+        <Link className="icon-btn" href="/learn" aria-label={t('label_exit_lesson')}><X /></Link>
         <div className="progress"><div className={`progress-fill${progressPct >= 100 ? ' done' : ''}`} style={{ width: `${progressPct}%` }} /></div>
         <span
           ref={comboRef}
           className={`combo${state.combo >= 12 ? ' huge' : state.combo >= 8 ? ' big' : ''}`}
           style={{ display: state.combo >= 2 ? '' : 'none' }}
         ><Flame /> ×{state.combo}</span>
-        <span className="hearts" aria-label="Hearts">
+        <span className="hearts" aria-label={t('label_hearts')}>
           {Array.from({ length: 5 }, (_, i) => (
             <Heart key={i} className={i < state.hearts ? 'heart-full' : 'heart-empty'} strokeWidth={2} />
           ))}
