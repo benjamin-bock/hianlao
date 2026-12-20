@@ -3,8 +3,8 @@
 // - Navigations: network-first, fallback to cache (then /).
 // - Everything else: network-first, fallback to cache — updates reach learners
 //   on the very next reload, while offline still works.
-// - Audio (/audio/*): cache-first (immutable generated files).
-const CACHE = 'hianlao-v9';
+// - Audio (/audio/*): cache-first, with a generation version in every URL.
+const CACHE = 'hianlao-v10';
 const CORE = [
   '/',
   '/learn', '/words', '/grammar', '/culture', '/review', '/account',
