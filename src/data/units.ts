@@ -21,11 +21,11 @@ const speak  = (id: string): Exercise => ({ type: 'speak', id });
 // the token exists there, otherwise from this curated particle/compound map
 // (Vientiane pronunciation, site romanization convention).
 const TILE_ROMAN: Record<string, string> = {
-  'ບໍ': 'baw', 'ຄິດໄລ່': 'khit lai', 'ຄວາບ': 'khuap', 'ຊ້າໆ': 'chaa chaa',
+  'ບໍ': 'baw', 'ຄິດໄລ່': 'khit lai', 'ຖ້ວຍ': 'thuay', 'ຊ້າໆ': 'saa saa',
   'ພົບກັນ': 'phop kan', 'ຂໍ': 'kho', 'ອາຫານລາວ': 'a-han Lao', 'ຝົນຕົກ': 'fon tok',
   'ບໍ່ໄປ': 'baw pai', 'ວາງ': 'wang', 'ທີ່': 'thi', 'ຮ້ານກາເຟ': 'haan kafe',
-  'ນ້ຳຂຶ້ນ': 'nam khen', 'ລີບ': 'lip', 'ເລ່ືອມ': 'lueam', 'ໃຫ້': 'hai', 'ຕັກ': 'tak',
-  'ຢູ່ທີ່ໃດ': 'yuu thi dai', 'ຢູ່ທີ່ນັ້ນ': 'yuu thi nan', 'ມື້ໜ້າ': 'mue-nao',
+  'ນ້ຳຂຶ້ນ': 'nam kheun', 'ລີບ': 'lip', 'ເລ່ືອມ': 'lueam', 'ໃຫ້': 'hai', 'ຕັກ': 'tak',
+  'ຢູ່ທີ່ໃດ': 'yuu thi dai', 'ຢູ່ທີ່ນັ້ນ': 'yuu thi nan', 'ມື້ໜ້າ': 'mue naa',
 };
 // lao string -> romanization for every single-word vocab entry.
 const BY_LAO = new Map(Object.values(V).filter(x => !/\s/.test(x.lao)).map(x => [x.lao, x.romanization]));
@@ -195,7 +195,7 @@ export const UNITS: Unit[] = [
           tiles('ບໍ່ກິນເຜັດ', ['ບໍ່', 'ກິນ', 'ເຜັດ'], "I don't eat spicy food", 'baw kin pet', "Je ne mange pas épicé"),
           listen('sweet', ['sour', 'salty', 'spicy']),
           mc('sour', ['sweet', 'salty', 'tasty'], 'en2lao'),
-          tiles('ເຂົ້າປຽກເສັ້ນໜຶ່ງຄວາບ', ['ເຂົ້າປຽກເສັ້ນ', 'ໜຶ່ງ', 'ຄວາບ'], 'One bowl of noodles, please', 'khao piak sen neung khuap', "Un bol de nouilles, s'il vous plaît"),
+          tiles('ເຂົ້າປຽກເສັ້ນໜຶ່ງຖ້ວຍ', ['ເຂົ້າປຽກເສັ້ນ', 'ໜຶ່ງ', 'ຖ້ວຍ'], 'One bowl of noodles, please', 'khao piak sen neung thuay', "Un bol de nouilles, s'il vous plaît"),
           mc('eaten_q', ['how_are_you', 'see_you', 'nice_meet']),
         ],
       },
@@ -338,7 +338,7 @@ export const UNITS: Unit[] = [
         id: 'u8l2', title: 'Small talk', titleFr: "Petits bavardages", titleLa: 'ການສົນທະນາສັ້ນໆ', blurb: 'The phrases you will actually use.', blurbFr: "Les phrases que tu utiliseras vraiment.", blurbLa: 'ຄຳທີ່ຈະໃຊ້ຈິງໃນຊີວິດປະຈຳວັນ',
         exercises: [
           mc('speak_lao_q', ['name_q', 'how_much_this', 'where_toilet']),
-          tiles('ພູດຊ້າໆໄດ້ບໍ', ['ພູດ', 'ຊ້າໆ', 'ໄດ້', 'ບໍ'], 'Please speak slowly', 'phut chaa chaa dai baw?', "Parlez lentement, s'il vous plaît"),
+          tiles('ພູດຊ້າໆໄດ້ບໍ', ['ພູດ', 'ຊ້າໆ', 'ໄດ້', 'ບໍ'], 'Please speak slowly', 'phut saa saa dai baw?', "Parlez lentement, s'il vous plaît"),
           mc('not_understand_p', ['speak_lao_q', 'fine', 'nice_meet'], 'en2lao'),
           listen('how_are_you', ['fine', 'eaten_q', 'name_q']),
           tiles('ກິນເຂົ້າແລ້ວບໍ', ['ກິນ', 'ເຂົ້າ', 'ແລ້ວ', 'ບໍ'], 'Have you eaten yet?', 'kin khao laew baw?', "Vous avez déjà mangé ?"),
@@ -349,9 +349,9 @@ export const UNITS: Unit[] = [
         id: 'u8l3', title: 'Putting it together', titleFr: "On assemble tout", titleLa: 'ປະກອບເປັນປະໂຫຍກ', blurb: 'Build real Lao sentences. You have got this!', blurbFr: "Construis de vraies phrases lao. Tu peux le faire !", blurbLa: 'ສ້າງປະໂຫຍກລາວທີ່ແທ້ຈິງ — ເຈົ້າເຮັດໄດ້ແນ່ນ!',
         exercises: [
           tiles('ເປັນຄົນລາວ', ['ເປັນ', 'ຄົນລາວ'], 'I am Lao', 'pen khon Lao', "Je suis laotien(ne)"),
-          tiles('ພົບກັນມື້ໜ້າ', ['ພົບກັນ', 'ມື້ໜ້າ'], 'See you tomorrow', 'phop kan mue-nao', "À demain"),
+          tiles('ພົບກັນມື້ໜ້າ', ['ພົບກັນ', 'ມື້ໜ້າ'], 'See you tomorrow', 'phop kan mue naa', "À demain"),
           mc('learning_lao', ['i_am_lao', 'speak_lao_q', 'see_you_tomorrow']),
-          tiles('ພົບກັນໃໝ່', ['ພົບກັນ', 'ໃໝ່'], 'See you again', 'phoep kan mai', "À bientôt"),
+          tiles('ພົບກັນໃໝ່', ['ພົບກັນ', 'ໃໝ່'], 'See you again', 'phop kan mai', "À bientôt"),
           speak('nice_meet'),
           match(['hello', 'thanks', 'see_you', 'i_am_lao', 'learning_lao', 'speak_lao_q']),
         ],
@@ -482,7 +482,7 @@ export const UNITS: Unit[] = [
         id: 'u12l1', title: 'Seize the moment', titleFr: "Saisir le moment", titleLa: 'ຮີບເອົາໂອກາດ', blurb: 'During Pi Mai the Mekong rises fast. Grandma laughs: "When the water rises, scoop quickly" — grab the good moment while it lasts!', blurbFr: "Pendant Pi Mai le Mékong monte vite. Maman rit : « Quand l’eau monte, écoper vite » — profite du bon moment tant qu’il dure !", blurbLa: 'ຍາຍຫົວວ່າ: ນ້ຳຂຶ້ນ ໃຫ້ລີບຕັກ — ເມື່ອມີໂອກາດດີ ຈົ່ງຮີບເອົາໄວໆ ກ່ອນຈະຜ່ານໄປ!',
         exercises: [
           mc('pv_scoop', ['pv_slow', 'pv_effort', 'success']),
-          tiles(V.pv_scoop.lao, ['ນ້ຳຂຶ້ນ ', 'ໃຫ້', 'ລີບ', 'ຕັກ'], 'When the water rises, scoop quickly', 'nam khen hai lip tak', "Quand l’eau monte, écoper vite"),
+          tiles(V.pv_scoop.lao, ['ນ້ຳຂຶ້ນ ', 'ໃຫ້', 'ລີບ', 'ຕັກ'], 'When the water rises, scoop quickly', 'nam kheun hai lip tak', "Quand l’eau monte, écoper vite"),
           listen('pv_scoop', ['pv_slow', 'pv_effort', 'water_rises']),
           mc('water_rises', ['fish', 'rice', 'house']),
           typeEx('scoop', 'en2lao'),
@@ -495,7 +495,7 @@ export const UNITS: Unit[] = [
         exercises: [
           mc('pv_slow', ['pv_scoop', 'pv_effort', 'blade']),
           listen('pv_slow', ['pv_scoop', 'pv_effort', 'blade']),
-          tiles(V.pv_slow.lao, ['ຊ້າໆ ', 'ໄດ້', 'ແຜ່ນ', 'ເລ່ືອມ', 'ງາມ'], 'Slowly you get a beautiful blade', 'chaa chaa dai phaen lueam ngam', "Vas-y doucement et tu auras une belle lame"),
+          tiles(V.pv_slow.lao, ['ຊ້າໆ ', 'ໄດ້', 'ແຜ່ນ', 'ເລ່ືອມ', 'ງາມ'], 'Slowly you get a beautiful blade', 'saa saa dai phaen lueam ngam', "Vas-y doucement et tu auras une belle lame"),
           mc('blade', ['fish', 'rice', 'water'], 'en2lao'),
           typeEx('slow'),
           match(['pv_slow', 'blade', 'slow', 'beautiful', 'effort', 'pv_effort']),
@@ -542,7 +542,7 @@ export const UNITS: Unit[] = [
           tiles('ກິນເຂົ້າແລ້ວບໍ', ['ກິນ', 'ເຂົ້າ', 'ແລ້ວ', 'ບໍ'], 'Have you eaten yet?', 'kin khao laew baw?', "Vous avez déjà mangé ?"),
           mc('tasty', ['spicy', 'sweet', 'sour'], 'en2lao'),
           tiles('ບໍ່ກິນເຜັດ', ['ບໍ່', 'ກິນ', 'ເຜັດ'], "I don't eat spicy food", 'baw kin pet', "Je ne mange pas épicé"),
-          tiles('ເຂົ້າປຽກເສັ້ນໜຶ່ງຄວາບ', ['ເຂົ້າປຽກເສັ້ນ', 'ໜຶ່ງ', 'ຄວາບ'], 'One bowl of noodles, please', 'khao piak sen neung khuap', "Un bol de nouilles, s'il vous plaît"),
+          tiles('ເຂົ້າປຽກເສັ້ນໜຶ່ງຖ້ວຍ', ['ເຂົ້າປຽກເສັ້ນ', 'ໜຶ່ງ', 'ຖ້ວຍ'], 'One bowl of noodles, please', 'khao piak sen neung thuay', "Un bol de nouilles, s'il vous plaît"),
           match(['eaten_q', 'tasty', 'spicy', 'eat', 'food', 'rice']),
           speak('eaten_q'),
         ],
@@ -552,8 +552,8 @@ export const UNITS: Unit[] = [
         exercises: [
           mc('speak_lao_q', ['name_q', 'how_are_you', 'where_toilet']),
           listen('speak_slow', ['speak_lao_q', 'fine', 'nice_meet']),
-          tiles('ພູດຊ້າໆໄດ້ບໍ', ['ພູດ', 'ຊ້າໆ', 'ໄດ້', 'ບໍ'], 'Please speak slowly', 'phut chaa chaa dai baw?', "Parlez lentement, s'il vous plaît"),
-          tiles('ພົບກັນມື້ໜ້າ', ['ພົບກັນ', 'ມື້ໜ້າ'], 'See you tomorrow', 'phop kan mue-nao', "À demain"),
+          tiles('ພູດຊ້າໆໄດ້ບໍ', ['ພູດ', 'ຊ້າໆ', 'ໄດ້', 'ບໍ'], 'Please speak slowly', 'phut saa saa dai baw?', "Parlez lentement, s'il vous plaît"),
+          tiles('ພົບກັນມື້ໜ້າ', ['ພົບກັນ', 'ມື້ໜ້າ'], 'See you tomorrow', 'phop kan mue naa', "À demain"),
           mc('learning_lao', ['i_am_lao', 'speak_lao_q', 'see_you_tomorrow']),
           tiles('ກຳລັງຮຽນພາສາລາວ', ['ກຳລັງ', 'ຮຽນ', 'ພາສາລາວ'], 'I am learning Lao', 'kamlang hian pha-sa Lao', "J'apprends le lao"),
           match(['speak_lao_q', 'speak_slow', 'nice_meet', 'see_you', 'learning_lao', 'plan']),

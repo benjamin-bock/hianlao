@@ -4,13 +4,13 @@
 
 export const LAO_DIGITS = ['໐', '໑', '໒', '໓', '໔', '໕', '໖', '໗', '໘', '໙'] as const;
 
-export const LAO_UNITS = ['ຫຼຸບ', 'ໜຶ່ງ', 'ສອງ', 'ສາມ', 'ສີ່', 'ຫ້າ', 'ຫົກ', 'ເຈັດ', 'ແປດ', 'ເກົ້າ'] as const;
+export const LAO_UNITS = ['ສູນ', 'ໜຶ່ງ', 'ສອງ', 'ສາມ', 'ສີ່', 'ຫ້າ', 'ຫົກ', 'ເຈັດ', 'ແປດ', 'ເກົ້າ'] as const;
 export const LAO_TEN = 'ສິບ';
 export const LAO_ELEVEN = 'ສິບເອັດ';
 export const LAO_TENS_PREFIX = 'ຊາວ'; // 2x..9x -> X + ສິບ (30 = ສາມສິບ), but 2x = ຊາວ..
 export const LAO_HUNDRED = 'ຮ້ອຍ';
 export const LAO_THOUSAND = 'ພັນ';
-export const LAO_TEN_THOUSAND = 'ໝ່ວນ';
+export const LAO_TEN_THOUSAND = 'ໝື່ນ';
 export const LAO_MILLION = 'ລ້ານ';
 
 export const NUM_MAX = 99_999_999;
@@ -55,7 +55,7 @@ function spellUnderThousand(n: number): string {
 
 /**
  * 0 .. 99,999,999 -> spoken Lao words, e.g.
- * 12345 -> 'ສິບສອງໝ່ວນສາມພັນສີ່ຮ້ອຍຫ້າສິບຫ້າ'
+ * 12345 -> 'ໜຶ່ງໝື່ນສອງພັນສາມຮ້ອຍສີ່ສິບຫ້າ'
  */
 export function toLaoWords(n: number): string {
   if (!Number.isInteger(n) || n < 0 || n > NUM_MAX) return '';

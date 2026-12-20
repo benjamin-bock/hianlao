@@ -7,7 +7,7 @@ export const CULTURE: CultureStory[] = [
   {
     id: "laos", icon: "🇱🇦", img: "illu/travelers.svg", title: "Laos at a glance", titleFr: "Le Laos en un coup d’œil",
     blocks: [
-      { t: "p", html: "<b>Laos</b> (<span class=\"lao\">ປະເທດລາວ</span>, <i>Pa-thet Lao</i>) is a landlocked country in Southeast Asia, bordered by Thailand, Vietnam, Cambodia, Myanmar and China. Its people call it <b>\"the land of a million elephants\"</b> — the former kingdom of <b>Lan Xang</b> (<span class=\"lao\">ລ້ານຊ້າງ</span>).", htmlFr: "Le <b>Laos</b> (<span class=\"lao\">ປະເທດລາວ</span>, <i>Pa-thet Lao</i>) est un pays enclavé d’Asie du Sud-Est, bordé par la Thaïlande, le Vietnam, le Cambodge, le Myanmar et la Chine. Ses habitants l’appellent <b>« le pays du million d’éléphants »</b> — l’ancien royaume de <b>Lan Xang</b> (<span class=\"lao\">ລ້ານຊ້າງ</span>)." },
+      { t: "p", html: "<b>Laos</b> (<span class=\"lao\">ປະເທດລາວ</span>, <i>Pa-thet Lao</i>) is a landlocked country in Southeast Asia, bordered by Thailand, Vietnam, Cambodia, Myanmar and China. The region was long ruled by the kingdom of <b>Lan Xang</b> (<span class=\"lao\">ລ້ານຊ້າງ</span> — \"a million elephants\").", htmlFr: "Le <b>Laos</b> (<span class=\"lao\">ປະເທດລາວ</span>, <i>Pa-thet Lao</i>) est un pays enclavé d’Asie du Sud-Est, bordé par la Thaïlande, le Vietnam, le Cambodge, le Myanmar et la Chine. La région a longtemps été gouvernée par le royaume de <b>Lan Xang</b> (<span class=\"lao\">ລ້ານຊ້າງ</span> — « un million d’éléphants »)." },
       { t: "p", html: "The <b>Mekong river</b> (<span class=\"lao\">ແມ່ນ້ຳຂອງ</span>, <i>mae nam khong</i>) is the country's lifeline and border. The capital is <b>Vientiane</b> (<span class=\"lao\">ວຽງຈັນ <i>(Vieng Chan)</i></span></span>), and the spiritual heart is <b>Luang Prabang</b> (<span class=\"lao\">ຫຼວງພະບາງ</span>), a UNESCO city of golden temples. Other wonders: the mysterious <b>Plain of Jars</b> and the <b>Pak Ou caves</b> full of Buddha statues.", htmlFr: "Le <b>Mékong</b> (<span class=\"lao\">ແມ່ນ້ຳຂອງ</span>, <i>mae nam khong</i>) est la colonne vertébrale et la frontière du pays. La capitale est <b>Vientiane</b> (<span class=\"lao\">ວຽງຈັນ</span>, <i>Vieng Chan</i>), et le cœur spirituel est <b>Luang Prabang</b> (<span class=\"lao\">ຫຼວງພະບາງ</span>), ville de temples dorés classée à l’UNESCO. Autres merveilles : la mystérieuse <b>Plaine des Jarres</b> et les <b>grottes de Pak Ou</b>, pleines de statues de Bouddha." },
       { t: "list", items: [
         "Official language: <b>Lao</b> (<span class=\"lao\">ພາສາລາວ</span>, <i>phasa Lao</i>)",
@@ -25,17 +25,17 @@ export const CULTURE: CultureStory[] = [
   {
     id: "festivals", icon: "🎆", img: "illu/celebration.svg", title: "Festivals & celebrations", titleFr: "Fêtes et célébrations",
     blocks: [
-      { t: "p", html: "<b>Pi Mai</b> (<span class=\"lao\">ປີໃໝ່</span>) — the <b>Lao New Year</b> in mid-April — is the biggest festival. For three days, people splash water on each other for good luck, build sand stupas at temples and visit family. It is joy, water and <span class=\"lao\">ສະບາຍດີ</span> everywhere.", htmlFr: "<b>Pi Mai</b> (<span class=\"lao\">ປີໃໝ່</span>) — le <b>nouvel an lao</b> à la mi-avril — est la plus grande fête. Pendant trois jours, on s’arrose d’eau pour porter chance, on construit des stuvas de sable dans les temples et on rend visite à la famille. C’est la joie, l’eau et des <span class=\"lao\">ສະບາຍດີ</span> partout." },
+      { t: "p", html: "<b>Pi Mai</b> (<span class=\"lao\">ປີໃໝ່</span>) — the <b>Lao New Year</b> in mid-April — is the biggest festival. For three days, people splash water on each other for good luck, build sand stupas at temples and visit family. It is joy, water and <span class=\"lao\">ສະບາຍດີ</span> everywhere.", htmlFr: "<b>Pi Mai</b> (<span class=\"lao\">ປີໃໝ່</span>) — le <b>nouvel an lao</b> à la mi-avril — est la plus grande fête. Pendant trois jours, on s’arrose d’eau pour porter chance, on construit des stupas de sable dans les temples et on rend visite à la famille. C’est la joie, l’eau et des <span class=\"lao\">ສະບາຍດີ</span> partout." },
       { t: "list", items: [
         "<b>Boun Ok Phansa</b> (<span class=\"lao\">ອອກພັນສາ <i>(ok phansa)</i></span></span>) — end of Buddhist Lent (Oct), celebrated with candle-lit boat processions on the Mekong.",
         "<b>Boun That Luang</b> (<span class=\"lao\">ບຸນທາດຫຼວງ <i>(boun That Luang)</i></span></span>) — the great golden stupa festival in Vientiane (Nov), with fireworks and fairs.",
         "<b>Boun Bang Fai</b> (<span class=\"lao\">ບຸນບັ້ງໄຟ</span>) — the rocket festival at the start of the rainy season: giant homemade rockets are launched to wake the rain gods.",
-        "<b>Visoun / Lao New Year in the diaspora</b>: Lao communities in the US, France, Australia and Canada organize Pi Mai celebrations every April — look for one near you!",
+        "<b>Pi Mai in the diaspora</b>: Lao communities in the US, France, Australia and Canada organize Pi Mai celebrations every April — look for one near you!",
       ], itemsFr: [
         "<b>Boun Ok Phansa</b> (<span class=\"lao\">ອອກພັນສາ</span>, <i>ok phansa</i>) — fin du carême bouddhique (octobre), célébrée avec des processions de bateaux illuminés sur le Mékong.",
         "<b>Boun That Luang</b> (<span class=\"lao\">ບຸນທາດຫຼວງ</span>, <i>boun That Luang</i>) — la grande fête du stupa doré à Vientiane (novembre), avec feux d’artifice et foires.",
         "<b>Boun Bang Fai</b> (<span class=\"lao\">ບຸນບັ້ງໄຟ</span>) — la fête des fusées au début de la saison des pluies : on lance d’immenses fusées artisanales pour réveiller les dieux de la pluie.",
-        "<b>Visoun / le nouvel an lao en diaspora</b> : les communautés lao des États-Unis, de France, d’Australie et du Canada organisent des célébrations de Pi Mai chaque avril — cherchez-en une près de chez vous !",
+        "<b>Pi Mai en diaspora</b> : les communautés lao des États-Unis, de France, d’Australie et du Canada organisent des célébrations de Pi Mai chaque avril — cherchez-en une près de chez vous !",
       ] },
     ],
   },
@@ -100,15 +100,15 @@ export const CULTURE: CultureStory[] = [
     blocks: [
       { t: "p", html: "Lao wisdom in a few words — these sayings are used in everyday life and are a lovely way to sound like a local:", htmlFr: "La sagesse lao en quelques mots — ces dictons s’emploient dans la vie de tous les jours et sont une jolie façon de parler comme un local :" },
       { t: "list", items: [
-        "<span class=\"lao\">ນ້ຳຂຶ້ນ ໃຫ້ລີບຕັກ</span> <i>(nam khen hai lip tak)</i> — \"When the water rises, scoop quickly\" → <b>seize the opportunity!</b>",
-        "<span class=\"lao\">ຊ້າໆ ໄດ້ແຜ່ນເລ່ືອມງາມ</span> <i>(chaa chaa dai phaen lueam ngam)</i> — \"Slowly you get a beautiful blade\" → <b>slow and steady wins the race</b>.",
+        "<span class=\"lao\">ນ້ຳຂຶ້ນ ໃຫ້ລີບຕັກ</span> <i>(nam kheun hai lip tak)</i> — \"When the water rises, scoop quickly\" → <b>seize the opportunity!</b>",
+        "<span class=\"lao\">ຊ້າໆ ໄດ້ແຜ່ນເລ່ືອມງາມ</span> <i>(saa saa dai phaen lueam ngam)</i> — \"Slowly you get a beautiful blade\" → <b>slow and steady wins the race</b>.",
         "<span class=\"lao\">ຄວາມພະຍາຍາມຢູ່ທີ່ໃດ ຄວາມສຳເລັດຢູ່ທີ່ນັ້ນ</span> <i>(khwam pha-nya-nyam yuu thi dai, khwam sam-lat yuu thi nan)</i> — \"Where there is effort, there is success.\" Perfect for language learning!",
       ], itemsFr: [
-        "<span class=\"lao\">ນ້ຳຂຶ້ນ ໃຫ້ລີບຕັກ</span> <i>(nam khen hai lip tak)</i> — « quand l’eau monte, écoper vite » → <b>saisis l’occasion !</b>",
-        "<span class=\"lao\">ຊ້າໆ ໄດ້ແຜ່ນເລ່ືອມງາມ</span> <i>(chaa chaa dai phaen lueam ngam)</i> — « vas-y doucement et tu auras une belle lame » → <b>la patience donne la qualité</b>.",
+        "<span class=\"lao\">ນ້ຳຂຶ້ນ ໃຫ້ລີບຕັກ</span> <i>(nam kheun hai lip tak)</i> — « quand l’eau monte, écoper vite » → <b>saisis l’occasion !</b>",
+        "<span class=\"lao\">ຊ້າໆ ໄດ້ແຜ່ນເລ່ືອມງາມ</span> <i>(saa saa dai phaen lueam ngam)</i> — « vas-y doucement et tu auras une belle lame » → <b>la patience donne la qualité</b>.",
         "<span class=\"lao\">ຄວາມພະຍາຍາມຢູ່ທີ່ໃດ ຄວາມສຳເລັດຢູ່ທີ່ນັ້ນ</span> <i>(khwam pha-nya-nyam yuu thi dai, khwam sam-lat yuu thi nan)</i> — « là où il y a l’effort, il y a la réussite ». Parfait pour apprendre une langue !",
       ] },
-      { t: "note", html: "Know a beautiful Lao proverb? Add it in <code>assets/js/data/culture.js</code> and send a pull request! Practice these three in <a href='/learn'>Unit 12 on the Learn page</a>. 🇱🇦", htmlFr: "Tu connais un beau proverbe lao ? Ajoute-le dans <code>assets/js/data/culture.js</code> et envoie une pull request ! Entraîne-toi avec ces trois proverbes dans <a href='/learn'>l’unité 12 de la page Apprendre</a>. 🇱🇦" },
+      { t: "note", html: "Know a beautiful Lao proverb? Add it in <code>src/data/culture.ts</code> and send a pull request! Practice these three in <a href='/learn'>Unit 12 on the Learn page</a>. 🇱🇦", htmlFr: "Tu connais un beau proverbe lao ? Ajoute-le dans <code>src/data/culture.ts</code> et envoie une pull request ! Entraîne-toi avec ces trois proverbes dans <a href='/learn'>l’unité 12 de la page Apprendre</a>. 🇱🇦" },
     ],
   },
 ];
