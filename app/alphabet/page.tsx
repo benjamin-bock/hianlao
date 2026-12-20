@@ -586,7 +586,14 @@ function RefCard({ gid, n, letter, lang, lv }: { gid: string; n: number; letter:
   return (
     <div className="alpha-tile card">
       <div className="alpha-glyph lao">{letter.lao}</div>
-      <div className="word-romanization">{letter.roman}</div>
+      <div className="alpha-tile-sound">
+        <div className="word-romanization">{letter.roman}</div>
+        <button
+          className="icon-btn speak-btn alpha-tile-speak"
+          title="Listen" aria-label="Listen"
+          onClick={() => speakAlpha(gid, n, letter)}
+        ><Volume2 /></button>
+      </div>
       <LvBar lv={lv} />
       {note ? <div className="alpha-note">{note}</div> : null}
     </div>

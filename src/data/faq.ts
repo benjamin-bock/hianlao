@@ -43,8 +43,8 @@ export const FAQ: FaqEntry[] = [
   },
   {
     q: 'Who is HianLao for?',
-    a: 'Everyone — especially the Lao diaspora worldwide who want to (re)connect with the language of their family, travelers heading to Laos, and anyone curious about the language of the Land of a Million Elephants.',
+    a: 'Everyone — especially the Lao diaspora worldwide who want to (re)connect with the language of their family, travelers heading to Laos, and anyone curious about the Lao language and culture.',
     qFr: 'À qui s\u2019adresse HianLao ?',
-    aFr: 'À tous — en particulier la diaspora lao qui veut renouer avec la langue de sa famille, les voyageurs partant au Laos et toute personne curieuse de la langue du Royaume au million d\u2019éléphants.',
+    aFr: 'À tous — en particulier la diaspora lao qui veut renouer avec la langue de sa famille, les voyageurs partant au Laos et toute personne curieuse de la langue et de la culture lao.',
   },
 ];
