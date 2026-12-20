@@ -32,6 +32,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VOCAB } from '../src/data/vocab.ts';
 import { ALPHA_GROUPS } from '../src/data/alphabet.ts';
+import { ALPHA_EXAMPLE_WORDS } from '../src/data/alphabet-words.ts';
 
 // Alphabet letters get ids like `alpha-c1-1` (group id + position) so their
 // generated files live beside the vocab ones: public/audio/alpha-c1-1.mp3.
@@ -39,6 +40,12 @@ import { ALPHA_GROUPS } from '../src/data/alphabet.ts';
 // syllable); vowel letters already sit on the ກ carrier (ກາ = "kaa").
 const ALPHA_ITEMS = ALPHA_GROUPS.flatMap((g) =>
   g.letters.map((letter, i) => ({ id: `alpha-${g.id}-${i + 1}`, lao: letter.lao, romanization: letter.roman })),
+);
+const ALPHA_WORD_ITEMS = ALPHA_GROUPS.flatMap((g) =>
+  g.letters.flatMap((letter, i) => {
+    const example = ALPHA_EXAMPLE_WORDS[letter.lao];
+    return example ? [{ id: `alpha-word-${g.id}-${i + 1}`, lao: example.lao, romanization: example.roman }] : [];
+  }),
 );
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -149,7 +156,7 @@ async function main() {
   const only = opt('--only', null);
   const onlySet = only ? new Set(only.split(',').map((s) => s.trim())) : null;
   const force = flag('--force');
-  const allItems = [...VOCAB, ...ALPHA_ITEMS];
+  const allItems = [...VOCAB, ...ALPHA_ITEMS, ...ALPHA_WORD_ITEMS];
   const targets = onlySet ? allItems.filter((v) => onlySet.has(v.id)) : allItems;
   const missing = onlySet ? [...onlySet].filter((id) => !targets.find((v) => v.id === id)) : [];
   if (missing.length) {
