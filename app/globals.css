@@ -885,7 +885,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .alpha-tile { padding: .9rem .8rem; text-align: center; }
 .alpha-glyph { font-size: 2.6rem; line-height: 1.35; color: var(--lao-text); }
 .alpha-tile .word-romanization { font-size: .95rem; }
-.alpha-tile-sound { display: flex; align-items: center; justify-content: center; gap: .35rem; }
+.alpha-tile-sound { display: flex; align-items: center; justify-content: center; gap: .35rem; flex-wrap: wrap; }
+.alpha-class-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .62rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  color: #fff; background: var(--class-color, var(--muted));
+  border-radius: 999px; padding: .12rem .45rem; line-height: 1.4;
+  white-space: nowrap;
+}
+.intro-card .alpha-class-badge { font-size: .7rem; padding: .2rem .6rem; margin-top: .25rem; }
 .alpha-tile-speak { width: 30px; height: 30px; border-radius: 9px; }
 .alpha-tile-speak svg { width: 16px; height: 16px; }
 .alpha-note { font-size: .8rem; color: var(--muted); margin-top: .3rem; line-height: 1.45; }
