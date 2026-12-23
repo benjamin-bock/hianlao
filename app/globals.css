@@ -885,7 +885,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .alpha-tile { padding: .9rem .8rem; text-align: center; }
 .alpha-glyph { font-size: 2.6rem; line-height: 1.35; color: var(--lao-text); }
 .alpha-tile .word-romanization { font-size: .95rem; }
+.alpha-tile-sound { display: flex; align-items: center; justify-content: center; gap: .35rem; }
+.alpha-tile-speak { width: 30px; height: 30px; border-radius: 9px; }
+.alpha-tile-speak svg { width: 16px; height: 16px; }
 .alpha-note { font-size: .8rem; color: var(--muted); margin-top: .3rem; line-height: 1.45; }
+.alpha-example { margin-top: .65rem; padding-top: .55rem; border-top: 1px solid var(--line); }
+.alpha-example-label { font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.alpha-example-word { display: flex; align-items: baseline; justify-content: center; gap: .45rem; margin-top: .25rem; }
+.alpha-example-word .lao { font-size: 1.55rem; line-height: 1.4; color: var(--lao-text); }
+.alpha-example-meaning { font-size: .8rem; color: var(--muted); margin-top: .1rem; }
+.alpha-example-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.alpha-audio-btn { display: inline-flex; align-items: center; gap: .25rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: .3rem .55rem; font-size: .72rem; font-weight: 700; cursor: pointer; }
+.alpha-audio-btn svg { width: 15px; height: 15px; }
+.alpha-audio-btn:hover { border-color: var(--green); }
+.alpha-example-note { margin-bottom: 0; }
+.intro-card .alpha-example { max-width: 34rem; margin-left: auto; margin-right: auto; }
 .alpha-glyph-lg { font-size: 5rem; line-height: 1.25; color: var(--lao-text); }
 .intro-card, .drill-card { position: relative; }
 .intro-speak, .drill-card .speak-btn { position: absolute; top: .75rem; right: .75rem; }

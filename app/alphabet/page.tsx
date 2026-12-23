@@ -31,6 +31,7 @@ import { H } from '@/components/H';
 import { esc } from '@/components/lesson/Screens';
 import TracePad from '@/components/alphabet/TracePad';
 import { ALPHA_GROUPS, CONSONANT_GROUPS, VOWEL_GROUPS, ALL_LETTERS, type AlphaGroup, type AlphaLetter } from '@/data/alphabet';
+import { ALPHA_EXAMPLE_WORDS } from '@/data/alphabet-words';
 import { mixOptions } from '@/data/alpha-mix';
 import {
   MAX_LV, letterLevel, groupPercent, knownCount, bumpLetter,
@@ -54,6 +55,12 @@ const GROUP_COLORS = ['#58cc02', '#1cb0f6', '#ffc800', '#ff4b4b', '#8b5cf6', '#f
 
 function speakAlpha(gid: string, n: number, letter: AlphaLetter, rate = 0.8) {
   return speakItem({ id: LETTER_AUDIO_ID.get(`${gid}-${n}`), lao: letter.lao, romanization: letter.roman }, rate);
+}
+
+function speakAlphaExample(gid: string, n: number, letter: AlphaLetter, rate = 0.8) {
+  const example = ALPHA_EXAMPLE_WORDS[letter.lao];
+  if (!example) return Promise.resolve(false);
+  return speakItem({ id: `alpha-word-${gid}-${n}`, lao: example.lao, romanization: example.roman }, rate);
 }
 
 type Q = RunQ;
@@ -245,7 +252,7 @@ export default function AlphabetPage() {
         </section>
         <section className="unit-section">
           <h2>{t('alpha_vowels')}</h2>
-          <p className="section-sub">{t('alpha_vowels_sub')}</p>
+          <H as="p" className="section-sub" html={t('alpha_vowels_sub')} />
           <div className="alpha-grid">
             {LETTER_DEFS.filter((d) => d.gid.startsWith('v')).map((d) => (
               <RefCard key={'v' + d.gid + d.n} gid={d.gid} n={d.n} letter={d.letter} lang={lang} lv={letterLevel(store, d.gid, d.n)} />
@@ -439,6 +446,44 @@ export default function AlphabetPage() {
   );
 }
 
+function AlphaExample({ gid, n, letter, lang }: { gid: string; n: number; letter: AlphaLetter; lang: string }) {
+  const example = ALPHA_EXAMPLE_WORDS[letter.lao];
+  if (!example) return null;
+  const french = lang === 'fr';
+  const soundLabel = french ? 'Son seul' : 'Sound only';
+  const wordLabel = french ? 'Mot complet' : 'Full word';
+  const explanation = french
+    ? example.noteFr ?? `Dans « ${example.roman} » (${example.fr}), on entend le son initial « ${letter.roman} ». Écoute le son seul, puis le mot complet.`
+    : example.note ?? `In "${example.roman}" (${example.en}), the initial sound is "${letter.roman}". Listen to the sound alone, then the full word.`;
+  return (
+    <div className="alpha-example">
+      <div className="alpha-example-label">{french ? 'Mot repère' : 'Base word'}</div>
+      <div className="alpha-example-word">
+        <span className="lao">{example.lao}</span>
+        <span className="word-romanization">{example.roman}</span>
+      </div>
+      <div className="alpha-example-meaning">{french ? example.fr : example.en}</div>
+      <div className="alpha-example-actions">
+        <button
+          type="button"
+          className="alpha-audio-btn"
+          title={`${soundLabel} — ${letter.lao}`}
+          aria-label={`${soundLabel} — ${letter.lao}`}
+          onClick={() => speakAlpha(gid, n, letter)}
+        ><Volume2 /><span>{soundLabel}</span></button>
+        <button
+          type="button"
+          className="alpha-audio-btn"
+          title={`${wordLabel} — ${example.roman}`}
+          aria-label={`${wordLabel} — ${example.roman}`}
+          onClick={() => speakAlphaExample(gid, n, letter)}
+        ><Volume2 /><span>{wordLabel}</span></button>
+      </div>
+      <p className="alpha-note alpha-example-note">{explanation}</p>
+    </div>
+  );
+}
+
 // "Meet the letter" card — auto-plays the letter's audio once, Duolingo-style.
 //
 // "Assemble" question — two letters the learner already knows are merged
@@ -446,8 +491,9 @@ export default function AlphabetPage() {
 // (options are sounds) or pick the glyph for a given sound (options are
 // glyph strings). The two source letters stay on screen as scaffold cards.
 function ShowcaseCard({ gid, n, letter, note }: { gid: string; n: number; letter: AlphaLetter; note?: string }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   const glyphRef = useRef<HTMLDivElement>(null);
+  const hasExample = !!ALPHA_EXAMPLE_WORDS[letter.lao];
   useEffect(() => {
     const id = window.setTimeout(() => { speakAlpha(gid, n, letter); }, 350);
     pop(glyphRef.current);
@@ -459,11 +505,15 @@ function ShowcaseCard({ gid, n, letter, note }: { gid: string; n: number; letter
       <div className="alpha-glyph-lg lao" ref={glyphRef}>{letter.lao}</div>
       <div className="word-romanization">{letter.roman}</div>
       {note ? <p className="alpha-note">{note}</p> : null}
-      <button
-        className="icon-btn speak-btn intro-speak"
-        title={t('title_play_audio')} aria-label={t('title_play_audio')}
-        onClick={() => speakAlpha(gid, n, letter)}
-      ><Volume2 /></button>
+      <AlphaExample gid={gid} n={n} letter={letter} lang={lang} />
+      {!hasExample ? (
+        <button
+          className="icon-btn speak-btn intro-speak"
+          title={lang === 'fr' ? 'Écouter le son seul' : 'Listen to the sound alone'}
+          aria-label={lang === 'fr' ? 'Écouter le son seul' : 'Listen to the sound alone'}
+          onClick={() => speakAlpha(gid, n, letter)}
+        ><Volume2 /></button>
+      ) : null}
     </div>
   );
 }
@@ -583,12 +633,24 @@ function Drill({ current, queue, totalQ, picked, mixed, label, onAnswer, onNext 
 // Reference-grid card: glyph + karaoke romanization + optional hint + its bar.
 function RefCard({ gid, n, letter, lang, lv }: { gid: string; n: number; letter: AlphaLetter; lang: string; lv: number }) {
   const note = lang === 'fr' ? letter.noteFr : letter.note;
+  const hasExample = !!ALPHA_EXAMPLE_WORDS[letter.lao];
+  const soundLabel = lang === 'fr' ? 'Écouter le son seul' : 'Listen to the sound alone';
   return (
     <div className="alpha-tile card">
       <div className="alpha-glyph lao">{letter.lao}</div>
-      <div className="word-romanization">{letter.roman}</div>
+      <div className="alpha-tile-sound">
+        <div className="word-romanization">{letter.roman}</div>
+        {!hasExample ? (
+          <button
+            className="icon-btn speak-btn alpha-tile-speak"
+            title={soundLabel} aria-label={soundLabel}
+            onClick={() => speakAlpha(gid, n, letter)}
+          ><Volume2 /></button>
+        ) : null}
+      </div>
       <LvBar lv={lv} />
       {note ? <div className="alpha-note">{note}</div> : null}
+      <AlphaExample gid={gid} n={n} letter={letter} lang={lang} />
     </div>
   );
 }

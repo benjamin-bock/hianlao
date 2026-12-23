@@ -9,14 +9,10 @@
 //   - `roman` follows the site-wide karaoke convention: lowercase, hyphens
 //     between syllables; single sounds have no hyphen.
 //
-// Needs-native-review:
-//   - ກອ is rendered "kor" to keep it distinct from ໂກ "ko" (the close
-//     /ɔː/ vs /oː/ pair). "or"-style renderings are common in learner
-//     charts, but a native eye should confirm.
-//   - ອ is listed with roman "o" (its cited value in learner charts); it is
-//     really the vowel carrier with no sound of its own.
-//   - The duplicated sounds (ຂ/ຄ, ສ/ຊ, ຖ/ທ, ຜ/ພ, ຝ/ຟ, ຫ/ຮ) are the script's
-//     etymological doubles; their notes say so in plain learner language.
+// Consonant notes follow the standard Vientiane tone classes (high / mid / low):
+// double letters (kh, s, th, ph, f, h) share the same sound but belong to
+// different classes, so they give the syllable a different tone. Each note
+// gives an example word; vowels are shown on the ກ carrier.
 
 export interface AlphaLetter {
   /** the glyph (consonant) or carrier syllable (vowel-set letter) */
@@ -38,58 +34,58 @@ export const CONSONANT_GROUPS: AlphaGroup[] = [
   {
     id: 'c1', kind: 'consonants',
     letters: [
-      { lao: 'ກ', roman: 'k', note: 'Like the g in "go" — no puff of air.', noteFr: 'Comme le g de « go » — sans souffle.' },
-      { lao: 'ຂ', roman: 'kh', note: 'A k with a puff of air (aspirated).', noteFr: 'Un k avec un souffle d’air (aspiré).' },
-      { lao: 'ຄ', roman: 'kh', note: 'Same sound as ຂ — mostly in loanwords.', noteFr: 'Même son que ຂ — surtout dans les mots d’emprunt.' },
-      { lao: 'ງ', roman: 'ng', note: 'Ends of "singing", at the start: n-go.', noteFr: 'Le « ng » de « parking », placé au début d’une syllabe.' },
-      { lao: 'ຈ', roman: 'ch', note: 'Like j in "jam" in Vientiane speech.', noteFr: 'Comme le j de « jam » dans la prononciation de Vientiane.' },
+      { lao: 'ກ', roman: 'k', note: 'Like the k in "skip" — no puff of air. Mid class.', noteFr: 'Comme le k de « ski » — sans souffle. Classe moyenne.' },
+      { lao: 'ຂ', roman: 'kh', note: 'A k with a puff of air (aspirated). High class — ex. ຂາ "leg" (rising tone).', noteFr: 'Un k aspiré, avec un souffle. Classe haute — ex. ຂາ « jambe » (ton montant).' },
+      { lao: 'ຄ', roman: 'kh', note: 'Same "kh" sound as ຂ, but low class: ຄາ "stuck" (high tone) vs ຂາ "leg" (rising).', noteFr: 'Même son « kh » que ຂ, mais classe basse : ຄາ « coincé » (ton haut) vs ຂາ « jambe » (montant).' },
+      { lao: 'ງ', roman: 'ng', note: 'Like "ng" in "sing", but at the start of a syllable. Low class.', noteFr: 'Le « ng » de « parking », en début de syllabe. Classe basse.' },
+      { lao: 'ຈ', roman: 'ch', note: 'Like "ch" in "chair" with no puff of air. Mid class.', noteFr: 'Comme le j de « jam » dans la prononciation de Vientiane. Classe moyenne.' },
     ],
   },
   {
     id: 'c2', kind: 'consonants',
     letters: [
-      { lao: 'ສ', roman: 's', note: 'The everyday s.', noteFr: 'Le s du quotidien.' },
-      { lao: 'ຊ', roman: 's', note: 'Same sound as ສ — mostly in loanwords.', noteFr: 'Même son que ສ — surtout dans les mots d’emprunt.' },
-      { lao: 'ຍ', roman: 'ny', note: 'Like ny in "canyon".', noteFr: 'Comme « gn » dans « montagne ».' },
-      { lao: 'ດ', roman: 'd', note: 'Like d in "door".', noteFr: 'Comme le d de « dame ».' },
-      { lao: 'ຕ', roman: 't', note: 'A plain t — no puff of air.', noteFr: 'Un t simple — sans souffle.' },
+      { lao: 'ສ', roman: 's', note: 'The everyday s. High class — ex. ສາມ "three".', noteFr: 'Le s du quotidien. Classe haute — ex. ສາມ « trois ».' },
+      { lao: 'ຊ', roman: 's', note: 'Same /s/ sound as ສ, but low class — ex. ຊ້າງ "elephant" (saang).', noteFr: 'Même son /s/ que ສ, mais classe basse — ex. ຊ້າງ « éléphant » (saang).' },
+      { lao: 'ຍ', roman: 'ny', note: 'Like ny in "canyon". Low class.', noteFr: 'Comme « gn » dans « montagne ». Classe basse.' },
+      { lao: 'ດ', roman: 'd', note: 'Like d in "door". Mid class.', noteFr: 'Comme le d de « dame ». Classe moyenne.' },
+      { lao: 'ຕ', roman: 't', note: 'A plain t — no puff of air. Mid class.', noteFr: 'Un t simple — sans souffle. Classe moyenne.' },
     ],
   },
   {
     id: 'c3', kind: 'consonants',
     letters: [
-      { lao: 'ຖ', roman: 'th', note: 'Like the t of "stop", with a light puff.', noteFr: 'Le t de « stop », avec un léger souffle.' },
-      { lao: 'ທ', roman: 'th', note: 'Same sound as ຖ — mostly in loanwords.', noteFr: 'Même son que ຖ — surtout dans les mots d’emprunt.' },
-      { lao: 'ນ', roman: 'n', note: 'Like n in "no".', noteFr: 'Comme le n de « non ».' },
-      { lao: 'ບ', roman: 'b', note: 'Like b in "be".', noteFr: 'Comme le b de « bon ».' },
-      { lao: 'ປ', roman: 'p', note: 'A plain p — no puff of air.', noteFr: 'Un p simple — sans souffle.' },
+      { lao: 'ຖ', roman: 'th', note: 'A t with a puff of air (aspirated). High class — ex. ຖືກ "cheap".', noteFr: 'Un t aspiré, avec un souffle. Classe haute — ex. ຖືກ « pas cher ».' },
+      { lao: 'ທ', roman: 'th', note: 'Same /th/ sound as ຖ, but low class — ex. ທຸງ "flag".', noteFr: 'Même son /th/ que ຖ, mais classe basse — ex. ທຸງ « drapeau ».' },
+      { lao: 'ນ', roman: 'n', note: 'Like n in "no". Low class.', noteFr: 'Comme le n de « non ». Classe basse.' },
+      { lao: 'ບ', roman: 'b', note: 'Like b in "be". Mid class.', noteFr: 'Comme le b de « bon ». Classe moyenne.' },
+      { lao: 'ປ', roman: 'p', note: 'A plain p — no puff of air. Mid class.', noteFr: 'Un p simple — sans souffle. Classe moyenne.' },
     ],
   },
   {
     id: 'c4', kind: 'consonants',
     letters: [
-      { lao: 'ຜ', roman: 'ph', note: 'A p with a puff of air — never like "phone".', noteFr: 'Un p avec un souffle — jamais le f de « photo ».' },
-      { lao: 'ຝ', roman: 'f', note: 'Like f in "fan".', noteFr: 'Comme le f de « fan ».' },
-      { lao: 'ພ', roman: 'ph', note: 'Same sound as ຜ — mostly in loanwords.', noteFr: 'Même son que ຜ — surtout dans les mots d’emprunt.' },
-      { lao: 'ຟ', roman: 'f', note: 'Same sound as ຝ — mostly in loanwords.', noteFr: 'Même son que ຝ — surtout dans les mots d’emprunt.' },
-      { lao: 'ມ', roman: 'm', note: 'Like m in "moon".', noteFr: 'Comme le m de « lune ».' },
+      { lao: 'ຜ', roman: 'ph', note: 'A p with a puff of air — never like "phone". High class — ex. ຜັກ "vegetable".', noteFr: 'Un p avec un souffle — jamais le f de « photo ». Classe haute — ex. ຜັກ « légume ».' },
+      { lao: 'ຝ', roman: 'f', note: 'Like f in "fan". High class — ex. ຝັນ "rain".', noteFr: 'Comme le f de « fan ». Classe haute — ex. ຝັນ « pluie ».' },
+      { lao: 'ພ', roman: 'ph', note: 'Same /ph/ sound as ຜ, but low class — ex. ພູ "mountain".', noteFr: 'Même son /ph/ que ຜ, mais classe basse — ex. ພູ « montagne ».' },
+      { lao: 'ຟ', roman: 'f', note: 'Same /f/ sound as ຝ, but low class — ex. ໄຟ "fire".', noteFr: 'Même son /f/ que ຝ, mais classe basse — ex. ໄຟ « feu ».' },
+      { lao: 'ມ', roman: 'm', note: 'Like m in "moon". Low class.', noteFr: 'Comme le m de « lune ». Classe basse.' },
     ],
   },
   {
     id: 'c5', kind: 'consonants',
     letters: [
-      { lao: 'ຢ', roman: 'y', note: 'Like y in "yes".', noteFr: 'Comme le y de « yes ».' },
-      { lao: 'ຣ', roman: 'r', note: 'Rare — loans and formal writing; ລ does daily duty.', noteFr: 'Rare — emprunts et écriture formelle ; ລ fait le quotidien.' },
-      { lao: 'ລ', roman: 'l', note: 'L and r are both said somewhere between l and r.', noteFr: 'L et r se prononcent entre le l et le r français.' },
-      { lao: 'ຫ', roman: 'h', note: 'Like h in "hat".', noteFr: 'Comme le h de « hat ».' },
-      { lao: 'ອ', roman: 'o', note: 'The vowel carrier: no sound alone, it holds vowels like ອາ (aa).', noteFr: 'Le porteur de voyelle : muet seul, il soutient les voyelles comme dans ອາ (aa).' },
+      { lao: 'ຢ', roman: 'y', note: 'Like y in "yes". Mid class.', noteFr: 'Comme le y de « yes ». Classe moyenne.' },
+      { lao: 'ຣ', roman: 'r', note: 'Rare — loans and foreign names. Said "r" or "l": most Lao say "l" (ໂຣກ "disease" = "lok"). Low class.', noteFr: 'Rare — emprunts et noms étrangers. Se dit « r » ou « l » : la plupart des Lao disent « l » (ໂຣກ « maladie » = « lok »). Classe basse.' },
+      { lao: 'ລ', roman: 'l', note: 'A clear "l" (some speakers slide towards "r"). Low class.', noteFr: 'Un « l » clair (parfois proche du « r »). Classe basse.' },
+      { lao: 'ຫ', roman: 'h', note: 'Like h in "hat". High class. Before another consonant it goes silent and raises its class: ໝາ "dog" is said "maa".', noteFr: 'Comme le h de « hat ». Classe haute. Devant une consonne, il devient muet et change sa classe : ໝາ « chien » se dit « maa ».' },
+      { lao: 'ອ', roman: 'o', note: 'The vowel carrier: a glottal stop that holds vowels (ອາ = "aa"). Mid class.', noteFr: 'Le porteur de voyelle : un petit coup de glotte qui soutient les voyelles (ອາ = « aa »). Classe moyenne.' },
     ],
   },
   {
     id: 'c6', kind: 'consonants',
     letters: [
-      { lao: 'ຮ', roman: 'h', note: 'Same sound as ຫ — the everyday h.', noteFr: 'Même son que ຫ — le h du quotidien.' },
-      { lao: 'ວ', roman: 'w', note: 'Like w in "we".', noteFr: 'Comme le w de « ouate ».' },
+      { lao: 'ຮ', roman: 'h', note: 'Same /h/ sound as ຫ, but low class — ex. ຮັກ "to love".', noteFr: 'Même son /h/ que ຫ, mais classe basse — ex. ຮັກ « aimer ».' },
+      { lao: 'ວ', roman: 'w', note: 'Like w in "we". Low class.', noteFr: 'Comme le w de « ouate ». Classe basse.' },
     ],
   },
 ];
@@ -104,7 +100,7 @@ export const VOWEL_GROUPS: AlphaGroup[] = [
       { lao: 'ກາ', roman: 'kaa', note: 'Long aa, held twice as long.', noteFr: 'aa long, tenu deux fois plus longtemps.' },
       { lao: 'ກິ', roman: 'ki', note: 'Short i, as in "ship".', noteFr: 'i bref, comme dans « ship ».' },
       { lao: 'ກີ', roman: 'kii', note: 'Long ii, as in "see".', noteFr: 'ii long, comme dans « see ».' },
-      { lao: 'ກຸ', roman: 'ku', note: 'Short u, as in "book".', noteFr: 'ou bref, comme dans « bouque ».' },
+      { lao: 'ກຸ', roman: 'ku', note: 'Short u, as in "book".', noteFr: 'ou bref, comme dans « bout ».' },
       { lao: 'ກູ', roman: 'kuu', note: 'Long uu, as in "school".', noteFr: 'ou long, comme dans « boue ».' },
     ],
   },
@@ -112,7 +108,7 @@ export const VOWEL_GROUPS: AlphaGroup[] = [
     id: 'v2', kind: 'vowels',
     letters: [
       { lao: 'ເກ', roman: 'ke', note: 'The e sign sits BEFORE its consonant.', noteFr: 'Le signe e se place AVANT la consonne.' },
-      { lao: 'ແກ', roman: 'kee', note: 'Double e sign — a long open eh, as in "bare".', noteFr: 'Double signe e — un è long, comme dans « maître ».' },
+      { lao: 'ແກ', roman: 'kae', note: 'Double e sign — a long open "eh", as in "air".', noteFr: 'Double signe e — un è long, comme dans « maître ».' },
       { lao: 'ໂກ', roman: 'ko', note: 'The o sign sits BEFORE its consonant.', noteFr: 'Le signe o se place AVANT la consonne.' },
       { lao: 'ກອ', roman: 'kor', note: 'Written with ອ after the consonant; a rounder aw than ໂກ.', noteFr: 'Écrit avec ອ après la consonne ; un « aw » plus rond que ໂກ.' },
       { lao: 'ໄກ', roman: 'kai', note: 'ai — as in ໄກ່ (kai, chicken).', noteFr: 'aï — comme dans ໄກ່ (kai, poulet).' },

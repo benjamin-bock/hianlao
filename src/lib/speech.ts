@@ -8,10 +8,11 @@
 //   4. the romanization read by any TTS voice, as a last resort.
 'use client';
 
-import { AUDIO_FILES } from '@/data/audio-manifest.ts';
-import type { VocabEntry } from '@/data/types.ts';
+import { AUDIO_FILES, AUDIO_INFO } from '../data/audio-manifest.ts';
+import type { VocabEntry } from '../data/types.ts';
 
 const AUDIO_DIR = '/audio/';
+const AUDIO_VERSION = encodeURIComponent(AUDIO_INFO.generatedAt);
 const blobUrls = new Map<string, string>(); // vocab id -> object URL from the backend TTS
 const apiTried = new Set<string>(); // ids already fetched from the backend this session
 let backendTTS: boolean | undefined; // undefined = unknown, then boolean after one /api/health probe
@@ -24,8 +25,8 @@ export function ttsSupported(): boolean {
 // `audio: 'hello.mp3'` on the entry is an explicit override; otherwise the
 // generated manifest tells us whether `<id>.mp3` exists (avoids 404 noise).
 export function audioUrl(item: { audio?: string; id?: string }): string | null {
-  if (item.audio) return AUDIO_DIR + item.audio;
-  if (item.id && AUDIO_FILES.has(item.id)) return AUDIO_DIR + item.id + '.mp3';
+  if (item.audio) return `${AUDIO_DIR}${item.audio}?v=${AUDIO_VERSION}`;
+  if (item.id && AUDIO_FILES.has(item.id)) return `${AUDIO_DIR}${item.id}.mp3?v=${AUDIO_VERSION}`;
   return null;
 }
 

@@ -114,7 +114,7 @@ mirrors authored natively in this pass. Representative before/after:
 | `grammar_sub` | "romanisation et anglais" | "romanisation et français" | same |
 | `goal line` | "XP aujourd'hui:" | "XP aujourd'hui :" | French typography (espace before colon) |
 | `cta_start` | "c'est gratuit" straight apostrophe | "c'est gratuit" | typographic apostrophe |
-| hero | "du ລ້ານຊ້າງ (laan saang — un million d'éléphants)" | "du ລ້ານຊ້າງ (laan saang — le royaume au million d'éléphants)" | Lan Xang is a kingdom name, natural phrasing |
+| hero | "du ລ້ານຊ້າງ (laan saang — le royaume au million d'éléphants)" | "du ປະເທດລາວ (pa-thet lao — le Laos)" | affirmation « pays des éléphants » supprimée : plus personne ne dit ça |
 | all vocab defs | (English-only) | 282 native French meanings | full fr coverage |
 | vocab notes | (English-only) | 34 French notes | fr learners see fr explanations |
 | unit/lesson titles+blurbs | (English-only, 52) | native French | no fr fallback |
@@ -153,3 +153,13 @@ mirrors authored natively in this pass. Representative before/after:
    exercises (u8l3, u13); both audio files re-voiced. Tiles exercises now also
    carry a per-token `wordRoman` array so every bank tile shows its own
    karaoke reading (vocab lookup + curated particle table in `units.js`).
+5. Native-review correction pass: hero « pays du million d'éléphants » claim
+   removed (hero, FAQ, culture); « frère aîné » = **aai** and « sœur aînée » =
+   **ueai** (the previous **phi** was Thai); romanizations de-thaified
+   (saang, saa, sok, sa, kheun, deum, peut, hoi, si som, mue naa, mue waan,
+   thuay); « bol » = **thuay** (not khuap); alphabet notes rewritten around the
+   high/mid/low tone classes with example words, and a listen button added on
+   every letter of the reference grid; number converter: zero = **sun**
+   (was a garbled glyph) and 10 000 = **muean** (misspelt). Audio re-voiced for
+   older_sib, older_sister (new), hungry, orange, one_noodles. Note: `mue-nao`
+   in item 4 above is now romanized `mue naa`.

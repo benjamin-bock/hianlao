@@ -37,14 +37,24 @@ ok(dupLa.length === 0, `Lao meanings are unique${dupLa.length ? ': ' + dupLa.joi
 
 console.log('Alphabet:');
 const { ALPHA_GROUPS, ALL_LETTERS } = await import('../src/data/alphabet.ts');
+const { ALPHA_EXAMPLE_WORDS } = await import('../src/data/alphabet-words.ts');
 const laos = ALL_LETTERS.map(l => l.lao);
 const ALPHA_IDS = ALPHA_GROUPS.flatMap(g => g.letters.map((l, i) => `alpha-${g.id}-${i + 1}`));
+const CONSONANT_DEFS = ALPHA_GROUPS.filter(g => g.id.startsWith('c')).flatMap(g => g.letters.map((letter, i) => ({ letter, id: `alpha-word-${g.id}-${i + 1}` })));
+const ALPHA_WORD_IDS = CONSONANT_DEFS.map(d => d.id);
 ok(ALPHA_GROUPS.length === 9, `${ALPHA_GROUPS.length} groups (6 consonant + 3 vowel)`);
 ok(new Set(laos).size === laos.length, 'letters are unique across groups');
 ok(ALL_LETTERS.every(l => hasLao(l.lao)), 'every letter glyph is Lao script');
 ok(ALL_LETTERS.filter(l => /^[ກ-ຮ]/.test(l.lao) && l.lao.length === 1).length === 27, '27 single-char consonants present');
 ok(ALL_LETTERS.every(l => /^[a-z-]+$/.test(l.roman)), 'every letter has a lowercase karaoke romanization');
 ok(ALL_LETTERS.every(l => (l.noteFr ?? '') !== '' ? !!l.note : true), 'a letter with a French note also has an English one');
+ok(CONSONANT_DEFS.length === 27 && Object.keys(ALPHA_EXAMPLE_WORDS).length === 27, '27 consonant base words present');
+ok(CONSONANT_DEFS.every(({ letter }) => {
+  const example = ALPHA_EXAMPLE_WORDS[letter.lao];
+  return example && hasLao(example.lao) && !hasThai(example.lao) && example.roman && example.en && example.fr;
+}), 'every consonant has a complete Lao base word without Thai glyphs');
+ok(CONSONANT_DEFS.every(({ letter }) => letter.lao === 'ຣ' || ALPHA_EXAMPLE_WORDS[letter.lao]?.roman.startsWith(letter.roman)), 'every base word demonstrates the initial letter sound, with the documented ຣ exception');
+ok(new Set(ALPHA_WORD_IDS).size === 27, 'base word audio ids are unique');
 
 console.log('Units & lessons:');
 ok(UNITS.length === 13, `${UNITS.length} units`);
@@ -76,12 +86,14 @@ console.log('Audio (public/audio + manifest):');
 const { AUDIO_FILES } = await import('../src/data/audio-manifest.ts');
 const idSet = new Set(ids);
 const alphaIdSet = new Set(ALPHA_IDS);
+const alphaWordIdSet = new Set(ALPHA_WORD_IDS);
 for (const id of AUDIO_FILES) {
-  ok(idSet.has(id) || alphaIdSet.has(id), `manifest id "${id}" is a vocab or alphabet id`);
+  ok(idSet.has(id) || alphaIdSet.has(id) || alphaWordIdSet.has(id), `manifest id "${id}" is a vocab or alphabet id`);
   const f = join(root, 'public/audio', `${id}.mp3`);
   ok(existsSync(f), `audio file exists: public/audio/${id}.mp3`);
 }
 ok(ALPHA_IDS.every(a => AUDIO_FILES.has(a)), `all ${ALPHA_IDS.length} alphabet letters have native audio`);
+ok(ALPHA_WORD_IDS.every(a => AUDIO_FILES.has(a)), `all ${ALPHA_WORD_IDS.length} consonant base words have native audio`);
 
 console.log('PWA & SEO:');
 ok(existsSync(join(root, 'public/sw.js')), 'public/sw.js exists');
