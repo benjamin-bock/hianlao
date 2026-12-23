@@ -7,12 +7,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { freshAchievements, type LocalizedAchievement } from '@/lib/achievements';
 import { sfx, confettiBurst, pop } from '@/lib/fx';
-import { t } from '@/lib/i18n';
+import { useT } from '@/lib/i18n';
 import { BadgeIcon } from '@/components/Icons';
 
 interface Toast extends LocalizedAchievement { key: number }
 
 export function AchievementToaster({ trigger }: { trigger: number }) {
+  const { t } = useT();
   const [toasts, setToasts] = useState<Toast[]>([]);
   const keyRef = useRef(0);
 

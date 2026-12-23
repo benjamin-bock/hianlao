@@ -46,10 +46,10 @@ function McView({ ex, answered, onResolve }: ExerciseProps) {
   const { def } = useT();
   const item = V[ex.answer!] as VocabEntry;
   const lao2en = ex.dir !== 'en2lao';
-  const [sel, setSel] = useState(false);
+  const [sel, setSel] = useState<string | null>(null);
   const order = useMemo(() => shuffle(ex.ids ?? []), [ex]);
   const cls = (id: string) =>
-    `option-card${answered && id === ex.answer ? ' correct' : ''}${answered && sel && id !== ex.answer ? ' wrong' : ''}`;
+    `option-card${answered && id === ex.answer ? ' correct' : ''}${answered && sel === id && id !== ex.answer ? ' wrong' : ''}`;
   return (
     <div>
       {lao2en ? (
@@ -73,7 +73,7 @@ function McView({ ex, answered, onResolve }: ExerciseProps) {
               disabled={answered}
               onClick={(e) => {
                 if (answered) return;
-                setSel(true);
+                setSel(id);
                 if (id === ex.answer) {
                   pop(e.currentTarget);
                   const r = e.currentTarget.getBoundingClientRect();

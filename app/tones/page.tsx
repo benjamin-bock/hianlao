@@ -19,6 +19,7 @@ const QUIZ_LEN = 10;
 const XP_PER_HIT = 2;
 
 function Contour({ points, color }: { points: number[]; color: string }) {
+  const { t } = useT();
   const w = 96, h = 48, pad = 4;
   const path = points
     .map((p, i) => {
@@ -28,7 +29,7 @@ function Contour({ points, color }: { points: number[]; color: string }) {
     })
     .join(' ');
   return (
-    <svg className="tone-contour" viewBox={`0 0 ${w} ${h}`} role="img" aria-label="pitch contour">
+    <svg className="tone-contour" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={t('label_pitch_contour')}>
       <line x1={pad} y1={h - pad} x2={w - pad} y2={h - pad} className="tone-axis" />
       <path d={path} fill="none" stroke={color} strokeWidth={3} strokeLinecap="round" />
     </svg>
@@ -36,6 +37,7 @@ function Contour({ points, color }: { points: number[]; color: string }) {
 }
 
 function PlayWord({ ex, size = 18 }: { ex: ToneExample; size?: number }) {
+  const { t } = useT();
   const [playing, setPlaying] = useState(false);
   const v = ex.vocabId ? (VOCAB_BY_ID[ex.vocabId] as VocabEntry | undefined) : undefined;
   const speakIt = async () => {
@@ -54,8 +56,8 @@ function PlayWord({ ex, size = 18 }: { ex: ToneExample; size?: number }) {
   return (
     <button
       className={`icon-btn speak-btn${playing ? ' playing' : ''}`}
-      title="Listen"
-      aria-label={`Listen: ${ex.lao}`}
+      title={t('title_play_audio')}
+      aria-label={`${t('title_play_audio')}: ${ex.lao}`}
       onClick={speakIt}
     >
       <Play size={size} />
