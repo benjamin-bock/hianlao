@@ -30,7 +30,7 @@ import { sfx, buzz, pop, shake, burstAt, confettiBurst } from '@/lib/fx';
 import { H } from '@/components/H';
 import { esc } from '@/components/lesson/Screens';
 import TracePad from '@/components/alphabet/TracePad';
-import { ALPHA_GROUPS, CONSONANT_GROUPS, VOWEL_GROUPS, ALL_LETTERS, type AlphaGroup, type AlphaLetter } from '@/data/alphabet';
+import { ALPHA_GROUPS, CONSONANT_GROUPS, VOWEL_GROUPS, ALL_LETTERS, CLASS_META, displayRoman, type AlphaGroup, type AlphaLetter } from '@/data/alphabet';
 import { ALPHA_EXAMPLE_WORDS } from '@/data/alphabet-words';
 import { mixOptions } from '@/data/alpha-mix';
 import {
@@ -99,6 +99,24 @@ function LvBar({ lv }: { lv: number }) {
       title={t('alpha_lv_aria').replace('{x}', String(lv)).replace('{y}', String(MAX_LV))}
     >
       {Array.from({ length: MAX_LV }, (_, i) => <i key={i} className={i < lv ? 'f' : ''} />)}
+    </span>
+  );
+}
+
+// Tone class badge — colored pill showing high/mid/low class for consonants.
+// Critical for homophone letters (ຂ/ຄ both "kh"): the badge + disambiguated
+// romanization ("kh · high" vs "kh · low") make them visually distinct.
+function ClassBadge({ letter, lang }: { letter: AlphaLetter; lang: string }) {
+  if (!letter.class) return null;
+  const meta = CLASS_META[letter.class];
+  const label = lang === 'fr' ? meta.fr : lang === 'lo' ? meta.lao : meta.en;
+  return (
+    <span
+      className="alpha-class-badge"
+      style={{ ['--class-color' as string]: meta.color }}
+      title={`${label} class`}
+    >
+      {label}
     </span>
   );
 }
@@ -503,7 +521,8 @@ function ShowcaseCard({ gid, n, letter, note }: { gid: string; n: number; letter
     <div className="big-word card intro-card">
       <span className="alpha-new-chip">{t('alpha_new_letter')}</span>
       <div className="alpha-glyph-lg lao" ref={glyphRef}>{letter.lao}</div>
-      <div className="word-romanization">{letter.roman}</div>
+      <div className="word-romanization">{displayRoman(letter, ALL_LETTERS)}</div>
+      <ClassBadge letter={letter} lang={lang} />
       {note ? <p className="alpha-note">{note}</p> : null}
       <AlphaExample gid={gid} n={n} letter={letter} lang={lang} />
       {!hasExample ? (
@@ -547,8 +566,8 @@ function Drill({ current, queue, totalQ, picked, mixed, label, onAnswer, onNext 
       ? t('alpha_q_char_sound').replace('{c}', letter.lao)
       : t('alpha_q_syl_roman').replace('{c}', letter.lao)
     : consonants
-      ? t('alpha_q_sound_char').replace('{s}', letter.roman)
-      : t('alpha_q_roman_syl').replace('{s}', letter.roman);
+      ? t('alpha_q_sound_char').replace('{s}', displayRoman(letter, ALL_LETTERS))
+      : t('alpha_q_roman_syl').replace('{s}', displayRoman(letter, ALL_LETTERS));
 
   return (
     <div className="fx-stage" key={`${current.gid}-${current.n}-${current.tries}-${answered}`}>
@@ -604,7 +623,7 @@ function Drill({ current, queue, totalQ, picked, mixed, label, onAnswer, onNext 
             >
               {current.dir === 'roman'
                 ? <span className="lao glyph-only">{o.lao}</span>
-                : <span className="roman-only">{o.roman}</span>}
+                : <span className="roman-only">{displayRoman(o, ALL_LETTERS)}</span>}
               <span className="kbd" aria-hidden="true">{i + 1}</span>
             </button>
           );
@@ -615,9 +634,9 @@ function Drill({ current, queue, totalQ, picked, mixed, label, onAnswer, onNext 
         <div className={`feedback ${isRight ? 'ok' : 'bad'}`}>
           <div className="feedback-icon" aria-hidden="true">{isRight ? <CircleCheck /> : <CircleX />}</div>
           {isRight ? (
-            <H as="p" html={`${esc(pickVariant(tRaw('fb_ok_variants')))} ${esc(pickVariant(tRaw('fb_praise')))} · ${esc(letter.lao)} — ${esc(letter.roman)}`} />
+            <H as="p" html={`${esc(pickVariant(tRaw('fb_ok_variants')))} ${esc(pickVariant(tRaw('fb_praise')))} · ${esc(letter.lao)} — ${esc(displayRoman(letter, ALL_LETTERS))}`} />
           ) : (
-            <H as="p" html={`${esc(t('fb_bad'))} ${t('fb_correct_answer').replace('{x}', esc(`${letter.lao} — ${letter.roman}`))}`} />
+            <H as="p" html={`${esc(t('fb_bad'))} ${t('fb_correct_answer').replace('{x}', esc(`${letter.lao} — ${displayRoman(letter, ALL_LETTERS)}`))}`} />
           )}
         </div>
       ) : null}
@@ -639,7 +658,8 @@ function RefCard({ gid, n, letter, lang, lv }: { gid: string; n: number; letter:
     <div className="alpha-tile card">
       <div className="alpha-glyph lao">{letter.lao}</div>
       <div className="alpha-tile-sound">
-        <div className="word-romanization">{letter.roman}</div>
+        <div className="word-romanization">{displayRoman(letter, ALL_LETTERS)}</div>
+        <ClassBadge letter={letter} lang={lang} />
         {!hasExample ? (
           <button
             className="icon-btn speak-btn alpha-tile-speak"
@@ -732,9 +752,9 @@ function MixDrill({ step, cLetter, vLetter, store, answered, totalQ, label, onRi
 
       {/* scaffold: the two known letters, then the question */}
       <div className="alpha-mix-parts">
-        <span className="alpha-mix-part card"><span className="lao">{cLetter.lao}</span><span className="word-romanization">{cLetter.roman}</span></span>
+        <span className="alpha-mix-part card"><span className="lao">{cLetter.lao}</span><span className="word-romanization">{displayRoman(cLetter, ALL_LETTERS)}</span></span>
         <span className="alpha-mix-plus">+</span>
-        <span className="alpha-mix-part card"><span className="lao">{vLetter.lao}</span><span className="word-romanization">{vLetter.roman}</span></span>
+        <span className="alpha-mix-part card"><span className="lao">{vLetter.lao}</span><span className="word-romanization">{displayRoman(vLetter, ALL_LETTERS)}</span></span>
       </div>
 
       <p className="drill-prompt">{read ? t('alpha_mix_read') : t('alpha_mix_build')}</p>
@@ -742,7 +762,7 @@ function MixDrill({ step, cLetter, vLetter, store, answered, totalQ, label, onRi
       {read ? (
         <div className="big-word card drill-card alpha-mix-word">
           <div className="alpha-glyph-lg lao">{syll.lao}</div>
-          <span className="word-romanization">{t('alpha_mix_parts').replace('{a}', cLetter.roman).replace('{b}', vLetter.roman)}</span>
+          <span className="word-romanization">{t('alpha_mix_parts').replace('{a}', displayRoman(cLetter, ALL_LETTERS)).replace('{b}', displayRoman(vLetter, ALL_LETTERS))}</span>
         </div>
       ) : (
         <div className="big-word card drill-card">
